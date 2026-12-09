@@ -20,10 +20,11 @@ This project follows [Semantic Versioning](https://semver.org/).
     `ValidationSchema`.
   - Conservative weakest-premise grade propagation in `materialize_datalog!` and
     provenance preservation across `copy`, `subgraph`, and `BBNetModel` / `bbnet_to_kg`.
-- 100% entity- and edge-level `EntryProvenance` coverage (with `require_provenance = true`)
-  across all 9 built-in ecological knowledge graphs (`marine_food_web_kg`,
-  `ash_dieback_kg`, `bbnet_to_kg(rocky_shore_bbnet())` / `bbnet_to_kg(mpa_bbnet())`,
-  `oak_woodland_kg`, `flowering_and_seed_kg`, `shield_amphibian_holobiont_kg`,
+- 100% entity- and edge-level `EntryProvenance` coverage (with `require_provenance = true`,
+  totalling 1,127 attributed entities and directed edges) across all 10 built-in
+  ecological knowledge graphs (`marine_food_web_kg`, `ash_dieback_kg`,
+  `bbnet_to_kg(rocky_shore_bbnet())`, `bbnet_to_kg(mpa_bbnet())`, `oak_woodland_kg`,
+  `flowering_and_seed_kg`, `shield_amphibian_holobiont_kg`,
   `pollinator_multistressor_kg`, `futuremoss_peatland_kg`, and `marram_dune_kg`),
   transparently distinguishing curated database facts (`:empirical`, `:meta_analysis`),
   cross-taxon/in-vitro transfers (`:proxy_taxon`), qualitative expert matrices
@@ -35,6 +36,12 @@ This project follows [Semantic Versioning](https://semver.org/).
   `export_globi`, plus per-entity and per-edge W3C PROV-O emission (`prov:wasDerivedFrom`,
   `eco:evidenceGrade`, `eco:uncertaintyAxis`, `eco:gapClass`, `eco:doi`,
   `eco:citationKey`) in `export_prov_o`, `export_turtle`, and `export_jsonld`.
+- Refactored the vignette suite into **10 standalone, single-KG executed Quarto vignettes**
+  (`01` through `10` — one built-in knowledge graph per vignette, replacing the earlier
+  mixed `bbnet` and TA1 bundles) with live per-entry provenance auditing (`provenance_audit`,
+  `provenance_audit_table`, `provenance_breakdown_plot`), lossless KGX/GloBI provenance
+  round-trips, parametric sensitivity sweeps, per-entry W3C PROV-O exports, and explicit
+  epistemic-humility / open-set multi-model triangulation sections throughout.
 
 ## [0.1.1] - 2026-12-09
 
