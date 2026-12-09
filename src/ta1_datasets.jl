@@ -148,6 +148,7 @@ function oak_woodland_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
             PropertySpec(:aod_confirmed, :WoodlandSite, Bool; required = true),
         ];
         base_iri = "https://ecorecipes.org/kg/ta1/oak_woodland/",
+        require_provenance = true,
     )
 
     ev_ledger = EvidenceLedger(
@@ -237,6 +238,81 @@ function oak_woodland_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
         commitment_ledger = com_ledger,
     )
 
+    prov_oakecol = EntryProvenance(;
+        grade = :empirical,
+        uncertainty_axis = :epistemic,
+        citation_key = "MitchellEtAl2019OakEcol",
+        doi = "10.1016/j.dib.2019.104120",
+        source = "OakEcol (Mitchell et al. 2019, Data in Brief / NERC EIDC)",
+        note = "Curated UK oak species, oak-associated biodiversity, and replacement-tree overlap dataset",
+    )
+    prov_oak_replacement = EntryProvenance(;
+        grade = :meta_analysis,
+        uncertainty_axis = :epistemic,
+        citation_key = "MitchellEtAl2019OakEcol",
+        doi = "10.1016/j.biocon.2019.03.040",
+        source = "Mitchell et al. (2019) Biological Conservation (OakEcol replacement synthesis)",
+        note = "Evaluated UK replacement-tree diversification candidate supporting partial/high oak associates",
+    )
+    prov_fungaltraits = EntryProvenance(;
+        grade = :empirical,
+        uncertainty_axis = :epistemic,
+        citation_key = "PolmeEtAl2020",
+        doi = "10.1007/s13225-020-00466-2",
+        source = "FungalTraits (Põlme et al. 2020, Fungal Diversity)",
+        note = "Curated fungal pathogen and ectomycorrhizal root symbiont guild classification",
+    )
+    prov_phibase = EntryProvenance(;
+        grade = :empirical,
+        uncertainty_axis = :epistemic,
+        citation_key = "UrbanEtAl2025",
+        doi = "10.1093/nar/gkae1084",
+        source = "PHI-base (Urban et al. 2025, Nucleic Acids Research)",
+        note = "Curated pathogen virulence effector or conserved fungal target gene family",
+    )
+    prov_ecm_ortholog = EntryProvenance(;
+        grade = :proxy_taxon,
+        uncertainty_axis = :epistemic,
+        citation_key = "UrbanEtAl2025",
+        doi = "10.1093/nar/gkae1084",
+        source = "PHI-base conserved fungal homology cross-checked against FungalTraits ectomycorrhizae",
+        note = "Cross-taxon sequence conservation proxy flagging potential ectomycorrhizal off-target homology pending species-specific dsRNA alignment",
+    )
+    prov_impulsa = EntryProvenance(;
+        grade = :expert_elicitation,
+        uncertainty_axis = :epistemic,
+        citation_key = "ARIATA1IMPULSA",
+        doi = "10.1093/nar/gkab1087",
+        source = "ARIA TA1 IMPULSA systemic immune-priming concept (PRGdb context)",
+        note = "Candidate oak systemic immune-priming intervention under active experimental evaluation",
+    )
+    prov_rnai_gap = EntryProvenance(;
+        grade = :knowledge_gap,
+        uncertainty_axis = :epistemic,
+        gap_class = :structural,
+        citation_key = "ARIATA1CardiffRNAi",
+        doi = "",
+        source = "Candidate cross-kingdom foliar dsRNA spray (not yet field-trialled in mature UK oaks)",
+        note = "Illustrative synthetic candidate RNAi intervention pending in-situ foliar-to-rhizosphere persistence and non-target symbiont field trials",
+    )
+    prov_uk_oak_site = EntryProvenance(;
+        grade = :empirical,
+        uncertainty_axis = :epistemic,
+        citation_key = "UKOakMonitoringSites",
+        doi = "",
+        source = "UK oak woodland research site gazetteer",
+        note = "Real UK oak woodland research locations and geographic coordinates",
+    )
+    prov_oak_site_pathogen_gap = EntryProvenance(;
+        grade = :knowledge_gap,
+        uncertainty_axis = :epistemic,
+        gap_class = :observational_proxy,
+        citation_key = "IllustrativeOakPathogenSurveillance",
+        doi = "",
+        source = "Illustrative site-level oak pathogen presence matrix",
+        note = "Illustrative site-level pathogen presence placeholder pending plot-level Forest Research / Observatree survey ingestion",
+    )
+
     trees = [
         (:quercus_robur, "English Oak", "Quercus robur", :focal_oak, 100.0),
         (:quercus_petraea, "Sessile Oak", "Quercus petraea", :focal_oak, 94.0),
@@ -259,10 +335,25 @@ function oak_woodland_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
                 :tree_role => role,
                 :oak_biodiversity_overlap_pct => ov,
             ),
+            provenance = prov_oakecol,
         )
         if role === :replacement
-            add_relation!(g, tid, :replacement_for, :quercus_robur; strict = true)
-            add_relation!(g, tid, :replacement_for, :quercus_petraea; strict = true)
+            add_relation!(
+                g,
+                tid,
+                :replacement_for,
+                :quercus_robur;
+                provenance = prov_oak_replacement,
+                strict = true,
+            )
+            add_relation!(
+                g,
+                tid,
+                :replacement_for,
+                :quercus_petraea;
+                provenance = prov_oak_replacement,
+                strict = true,
+            )
         end
     end
 
@@ -283,9 +374,24 @@ function oak_woodland_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
                 :latin_name => lname,
                 :fungal_guild => guild,
             ),
+            provenance = prov_fungaltraits,
         )
-        add_relation!(g, pid, :affects_tree, :quercus_robur; strict = true)
-        add_relation!(g, pid, :affects_tree, :quercus_petraea; strict = true)
+        add_relation!(
+            g,
+            pid,
+            :affects_tree,
+            :quercus_robur;
+            provenance = prov_fungaltraits,
+            strict = true,
+        )
+        add_relation!(
+            g,
+            pid,
+            :affects_tree,
+            :quercus_petraea;
+            provenance = prov_fungaltraits,
+            strict = true,
+        )
     end
 
     symbionts = [
@@ -306,9 +412,24 @@ function oak_woodland_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
                 :fungal_guild => :ectomycorrhizal,
                 :host_benefit => ben,
             ),
+            provenance = prov_fungaltraits,
         )
-        add_relation!(g, sid, :symbiont_of, :quercus_robur; strict = true)
-        add_relation!(g, sid, :symbiont_of, :quercus_petraea; strict = true)
+        add_relation!(
+            g,
+            sid,
+            :symbiont_of,
+            :quercus_robur;
+            provenance = prov_fungaltraits,
+            strict = true,
+        )
+        add_relation!(
+            g,
+            sid,
+            :symbiont_of,
+            :quercus_petraea;
+            provenance = prov_fungaltraits,
+            strict = true,
+        )
     end
 
     genes = [
@@ -329,12 +450,27 @@ function oak_woodland_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
                 :knockout_phenotype => pheno,
                 :sequence_conservation => cons,
             ),
+            provenance = prov_phibase,
         )
         for p in p_hosts
-            add_relation!(g, p, :carries_gene_family, gid; strict = true)
+            add_relation!(
+                g,
+                p,
+                :carries_gene_family,
+                gid;
+                provenance = prov_phibase,
+                strict = true,
+            )
         end
         for s in s_orths
-            add_relation!(g, s, :has_ortholog, gid; strict = true)
+            add_relation!(
+                g,
+                s,
+                :has_ortholog,
+                gid;
+                provenance = prov_ecm_ortholog,
+                strict = true,
+            )
         end
     end
 
@@ -365,11 +501,33 @@ function oak_woodland_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
                 :oak_dependency => dep,
                 :conservation_status => st,
             ),
+            provenance = prov_oakecol,
         )
-        add_relation!(g, sp_id, :depends_on_oak, :quercus_robur; strict = true)
-        add_relation!(g, sp_id, :depends_on_oak, :quercus_petraea; strict = true)
+        add_relation!(
+            g,
+            sp_id,
+            :depends_on_oak,
+            :quercus_robur;
+            provenance = prov_oakecol,
+            strict = true,
+        )
+        add_relation!(
+            g,
+            sp_id,
+            :depends_on_oak,
+            :quercus_petraea;
+            provenance = prov_oakecol,
+            strict = true,
+        )
         for rep in reps
-            add_relation!(g, sp_id, :supported_by_replacement, rep; strict = true)
+            add_relation!(
+                g,
+                sp_id,
+                :supported_by_replacement,
+                rep;
+                provenance = prov_oakecol,
+                strict = true,
+            )
         end
     end
 
@@ -382,6 +540,7 @@ function oak_woodland_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
             :mechanism => "Systemic innate immune priming for mature and juvenile oaks",
             :ta1_team => "IMPULSA (Birmingham / BIFoR)",
         ),
+        provenance = prov_impulsa,
     )
     add_entity!(
         g,
@@ -392,6 +551,7 @@ function oak_woodland_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
             :mechanism => "Foliar dsRNA silencing of fungal virulence genes",
             :ta1_team => "Cardiff RNAi",
         ),
+        provenance = prov_rnai_gap,
     )
     add_entity!(
         g,
@@ -402,13 +562,56 @@ function oak_woodland_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
             :mechanism => "Mixed-species underplanting to buffer partial/high-association taxa",
             :ta1_team => "IMPULSA / Syntato landscape baseline",
         ),
+        provenance = prov_oak_replacement,
     )
-    for iv in (:impulsa_primedmax, :rnai_effector_spray, :replacement_diversification)
-        add_relation!(g, iv, :protects_tree, :quercus_robur; strict = true)
-    end
-    add_relation!(g, :rnai_effector_spray, :targets_gene_family, :phi_csep_effector; strict = true)
-    add_relation!(g, :rnai_effector_spray, :targets_gene_family, :phi_chitin_synthase_chs1; strict = true)
-    add_relation!(g, :rnai_effector_spray, :targets_gene_family, :phi_mapk_pmk1; strict = true)
+    add_relation!(
+        g,
+        :impulsa_primedmax,
+        :protects_tree,
+        :quercus_robur;
+        provenance = prov_impulsa,
+        strict = true,
+    )
+    add_relation!(
+        g,
+        :rnai_effector_spray,
+        :protects_tree,
+        :quercus_robur;
+        provenance = prov_rnai_gap,
+        strict = true,
+    )
+    add_relation!(
+        g,
+        :replacement_diversification,
+        :protects_tree,
+        :quercus_robur;
+        provenance = prov_oak_replacement,
+        strict = true,
+    )
+    add_relation!(
+        g,
+        :rnai_effector_spray,
+        :targets_gene_family,
+        :phi_csep_effector;
+        provenance = prov_rnai_gap,
+        strict = true,
+    )
+    add_relation!(
+        g,
+        :rnai_effector_spray,
+        :targets_gene_family,
+        :phi_chitin_synthase_chs1;
+        provenance = prov_rnai_gap,
+        strict = true,
+    )
+    add_relation!(
+        g,
+        :rnai_effector_spray,
+        :targets_gene_family,
+        :phi_mapk_pmk1;
+        provenance = prov_rnai_gap,
+        strict = true,
+    )
 
     sites = [
         (:bifor_face, "BIFoR-FACE Woodland", "Staffordshire", 52.801, -2.301, :moderate, false, [:erysiphe_alphitoides]),
@@ -431,11 +634,33 @@ function oak_woodland_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
                 :drought_exposure => dr,
                 :aod_confirmed => aod,
             ),
+            provenance = prov_uk_oak_site,
         )
-        add_relation!(g, sid, :site_has_tree, :quercus_robur; strict = true)
-        add_relation!(g, sid, :site_has_tree, :quercus_petraea; strict = true)
+        add_relation!(
+            g,
+            sid,
+            :site_has_tree,
+            :quercus_robur;
+            provenance = prov_uk_oak_site,
+            strict = true,
+        )
+        add_relation!(
+            g,
+            sid,
+            :site_has_tree,
+            :quercus_petraea;
+            provenance = prov_uk_oak_site,
+            strict = true,
+        )
         for p in p_list
-            add_relation!(g, sid, :site_has_pathogen, p; strict = true)
+            add_relation!(
+                g,
+                sid,
+                :site_has_pathogen,
+                p;
+                provenance = prov_oak_site_pathogen_gap,
+                strict = true,
+            )
         end
     end
 
@@ -463,7 +688,7 @@ function oak_woodland_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
             description = "Every UK woodland site must record at least one tree species",
         ),
     ]
-    vschema = ValidationSchema(vcat(base_vs.shapes, extra_shapes))
+    vschema = ValidationSchema(vcat(base_vs.shapes, extra_shapes); require_provenance = true)
     return g, vschema
 end
 
@@ -628,6 +853,7 @@ function flowering_and_seed_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
             PropertySpec(:ta1_team, :Intervention, String; required = true),
         ];
         base_iri = "https://ecorecipes.org/kg/ta1/flowering_and_seed/",
+        require_provenance = true,
     )
 
     ev_ledger = EvidenceLedger(
@@ -703,6 +929,65 @@ function flowering_and_seed_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
         commitment_ledger = com_ledger,
     )
 
+    prov_florid_gene = EntryProvenance(;
+        grade = :empirical,
+        uncertainty_axis = :epistemic,
+        citation_key = "BoucheEtAl2016",
+        doi = "10.1093/nar/gkv1054",
+        source = "FLOR-ID (Bouché et al. 2016, Nucleic Acids Research)",
+        note = "Curated Arabidopsis thaliana flowering-time regulatory gene definition",
+    )
+    prov_florid_tree_proxy = EntryProvenance(;
+        grade = :proxy_taxon,
+        uncertainty_axis = :epistemic,
+        citation_key = "BoucheEtAl2016",
+        doi = "10.1093/nar/gkv1054",
+        source = "FLOR-ID Arabidopsis regulatory topology transferred to UK forest trees",
+        note = "Cross-species proxy transfer of Arabidopsis flowering-time interactions (on -4..+4 ordinal weights) to Quercus/Fraxinus/Betula/Pinus",
+    )
+    prov_knetminer_ortholog = EntryProvenance(;
+        grade = :proxy_taxon,
+        uncertainty_axis = :epistemic,
+        citation_key = "HassaniPakEtAl2021",
+        doi = "10.1111/pbi.13583",
+        source = "KnetMiner / FLOR-ID cross-species orthology projection",
+        note = "Conserved flowering-gene orthology mapped from model angiosperm to UK tree species",
+    )
+    prov_kew_sid = EntryProvenance(;
+        grade = :empirical,
+        uncertainty_axis = :epistemic,
+        citation_key = "KewSID",
+        doi = "10.3897/biss.3.37030",
+        source = "Kew / SER Seed Information Database (SID) & TreeGenes",
+        note = "Curated UK tree seed storage behaviour, desiccation tolerance, germination optima, and generation time",
+    )
+    prov_ft_accel_gap = EntryProvenance(;
+        grade = :knowledge_gap,
+        uncertainty_axis = :epistemic,
+        gap_class = :structural,
+        citation_key = "ARIATA1RothamstedFlowering",
+        doi = "",
+        source = "Candidate reversible FT/TFL1 flowering acceleration protocol",
+        note = "Illustrative candidate intervention pending multi-year field validation of reversible juvenile-phase shortening in UK forest trees",
+    )
+    prov_speed_orthodox = EntryProvenance(;
+        grade = :expert_elicitation,
+        uncertainty_axis = :epistemic,
+        citation_key = "ARIATA1KewSPEED",
+        doi = "10.3897/biss.3.37030",
+        source = "Kew SPEED seed-priming protocol (orthodox tree seed context)",
+        note = "Candidate pre-sowing osmopriming/hydropriming protocol for orthodox seeds; UK woodland survival calibration ongoing",
+    )
+    prov_speed_recalc_gap = EntryProvenance(;
+        grade = :knowledge_gap,
+        uncertainty_axis = :epistemic,
+        gap_class = :parametric,
+        citation_key = "ARIATA1KewSPEED",
+        doi = "10.3897/biss.3.37030",
+        source = "Kew SPEED priming candidate (recalcitrant/intermediate tree seed hydration gap)",
+        note = "Optimal hydration-dehydration priming window for recalcitrant/intermediate tree seeds remains an open empirical parameter gap",
+    )
+
     genes = [
         (:co, "CONSTANS", :photoperiod, :activator),
         (:fri, "FRIGIDA", :vernalisation, :repressor),
@@ -725,6 +1010,7 @@ function flowering_and_seed_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
                 :pathway => path,
                 :flowering_role => role,
             ),
+            provenance = prov_florid_gene,
         )
     end
 
@@ -747,7 +1033,15 @@ function flowering_and_seed_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
         (:ap1, :represses, :tfl1, -3),
     ]
     for (src, rel, dst, w) in reg_edges
-        add_relation!(g, src, rel, dst; properties = Dict{Symbol, Any}(:weight => w), strict = true)
+        add_relation!(
+            g,
+            src,
+            rel,
+            dst;
+            properties = Dict{Symbol, Any}(:weight => w),
+            provenance = prov_florid_tree_proxy,
+            strict = true,
+        )
     end
 
     trees = [
@@ -773,9 +1067,17 @@ function flowering_and_seed_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
                 :generation_time_yr => gen,
                 :speed_priming_compatible => prim,
             ),
+            provenance = prov_kew_sid,
         )
         for og in (:ft, :tfl1, :soc1, :lfy, :ap1)
-            add_relation!(g, tid, :has_ortholog_gene, og; strict = true)
+            add_relation!(
+                g,
+                tid,
+                :has_ortholog_gene,
+                og;
+                provenance = prov_knetminer_ortholog,
+                strict = true,
+            )
         end
     end
 
@@ -788,6 +1090,7 @@ function flowering_and_seed_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
             :mechanism => "Transient FT activation / TFL1 silencing to shorten tree breeding cycles",
             :ta1_team => "Rothamsted Flowering Time",
         ),
+        provenance = prov_ft_accel_gap,
     )
     add_entity!(
         g,
@@ -798,12 +1101,44 @@ function flowering_and_seed_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
             :mechanism => "Pre-sowing osmopriming / hydropriming to enhance early seedling drought survival",
             :ta1_team => "Kew SPEED",
         ),
+        provenance = prov_speed_recalc_gap,
     )
-    add_relation!(g, :reversible_ft_acceleration, :modulates_gene, :ft; strict = true)
-    add_relation!(g, :reversible_ft_acceleration, :modulates_gene, :tfl1; strict = true)
-    for (tid, _, _, _, _, _, gen, _) in trees
-        gen >= 15 && add_relation!(g, :reversible_ft_acceleration, :applicable_to_tree, tid; strict = true)
-        add_relation!(g, :speed_drought_priming, :applicable_to_tree, tid; strict = true)
+    add_relation!(
+        g,
+        :reversible_ft_acceleration,
+        :modulates_gene,
+        :ft;
+        provenance = prov_ft_accel_gap,
+        strict = true,
+    )
+    add_relation!(
+        g,
+        :reversible_ft_acceleration,
+        :modulates_gene,
+        :tfl1;
+        provenance = prov_ft_accel_gap,
+        strict = true,
+    )
+    for (tid, _, _, stor, _, _, gen, _) in trees
+        if gen >= 15
+            add_relation!(
+                g,
+                :reversible_ft_acceleration,
+                :applicable_to_tree,
+                tid;
+                provenance = prov_ft_accel_gap,
+                strict = true,
+            )
+        end
+        sp_prov = stor === :orthodox ? prov_speed_orthodox : prov_speed_recalc_gap
+        add_relation!(
+            g,
+            :speed_drought_priming,
+            :applicable_to_tree,
+            tid;
+            provenance = sp_prov,
+            strict = true,
+        )
     end
 
     base_vs = validation_schema(schema)
@@ -816,7 +1151,7 @@ function flowering_and_seed_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
             description = "Every UK tree species must map to conserved flowering-time orthologs",
         ),
     ]
-    vschema = ValidationSchema(vcat(base_vs.shapes, extra_shapes))
+    vschema = ValidationSchema(vcat(base_vs.shapes, extra_shapes); require_provenance = true)
     return g, vschema
 end
 
@@ -857,7 +1192,21 @@ function flowering_regulatory_bbnet()::BBNetModel
         nothing nothing nothing nothing nothing nothing nothing nothing 4;       # LFY
         nothing nothing nothing nothing nothing -3      nothing 2       nothing; # AP1
     ]
-    return BBNetModel(:flor_id_flowering, node_ids, node_labels, node_kinds, mat)
+    return BBNetModel(
+        :flor_id_flowering,
+        node_ids,
+        node_labels,
+        node_kinds,
+        mat;
+        entry_provenance = EntryProvenance(;
+            grade = :proxy_taxon,
+            uncertainty_axis = :epistemic,
+            citation_key = "BoucheEtAl2016",
+            doi = "10.1093/nar/gkv1054",
+            source = "FLOR-ID Arabidopsis flowering network mapped to -4..+4 UK tree proxy scale",
+            note = "Cross-species proxy transfer of Arabidopsis FLOR-ID regulatory topology onto -4..+4 ordinal BBNet scale",
+        ),
+    )
 end
 
 """
@@ -993,6 +1342,7 @@ function shield_amphibian_holobiont_kg()::Tuple{EcoKnowledgeGraph, ValidationSch
             PropertySpec(:mean_zoospore_load, :SurveillanceSite, Float64; required = true, min_value = 0.0),
         ];
         base_iri = "https://ecorecipes.org/kg/ta1/shield_holobiont/",
+        require_provenance = true,
     )
 
     ev_ledger = EvidenceLedger(
@@ -1082,6 +1432,65 @@ function shield_amphibian_holobiont_kg()::Tuple{EcoKnowledgeGraph, ValidationSch
         commitment_ledger = com_ledger,
     )
 
+    prov_chytrid = EntryProvenance(;
+        grade = :empirical,
+        uncertainty_axis = :epistemic,
+        citation_key = "KooEtAl2021",
+        doi = "10.3389/fvets.2021.728232",
+        source = "AmphibianDisease.org (Koo et al. 2021; Olson et al. 2021)",
+        note = "Curated Batrachochytrium dendrobatidis (Bd-GPL) and B. salamandrivorans (Bsal) thermal biology and host susceptibility",
+    )
+    prov_amphibio = EntryProvenance(;
+        grade = :empirical,
+        uncertainty_axis = :epistemic,
+        citation_key = "OliveiraEtAl2017",
+        doi = "10.1038/sdata.2017.123",
+        source = "AmphiBIO (Oliveira et al. 2017, Scientific Data)",
+        note = "Curated European amphibian host life-history traits and regional distribution",
+    )
+    prov_mibig = EntryProvenance(;
+        grade = :empirical,
+        uncertainty_axis = :epistemic,
+        citation_key = "ZdoucEtAl2025",
+        doi = "10.1093/nar/gkae1115",
+        source = "MIBiG 4.0 (Zdouc et al. 2025, Nucleic Acids Research)",
+        note = "Curated natural antifungal biosynthetic gene cluster and metabolite record",
+    )
+    prov_woodhams_emp = EntryProvenance(;
+        grade = :empirical,
+        uncertainty_axis = :epistemic,
+        citation_key = "WoodhamsEtAl2015",
+        doi = "10.1890/14-1837.1",
+        source = "Woodhams et al. (2015) Ecology Antifungal Isolates DB",
+        note = "Assayed wild amphibian skin bacterial isolate, source host, and curated metabolite production",
+    )
+    prov_woodhams_proxy = EntryProvenance(;
+        grade = :proxy_taxon,
+        uncertainty_axis = :epistemic,
+        citation_key = "WoodhamsEtAl2015",
+        doi = "10.1890/14-1837.1",
+        source = "Woodhams et al. (2015) Ecology in-vitro antifungal challenge assays",
+        note = "Laboratory in-vitro zoospore inhibition extrapolated to wild amphibian skin holobiont protection",
+    )
+    prov_shield_engineered_gap = EntryProvenance(;
+        grade = :knowledge_gap,
+        uncertainty_axis = :epistemic,
+        gap_class = :structural,
+        citation_key = "IllustrativeSHIELDEngineered",
+        doi = "",
+        source = "Hypothetical engineered SHIELD probiotic lineage / synthetic AMP (not yet field-trialled)",
+        note = "Illustrative synthetic placeholder pending mesocosm persistence, biosafety, and wild-pond efficacy validation",
+    )
+    prov_shield_site_gap = EntryProvenance(;
+        grade = :knowledge_gap,
+        uncertainty_axis = :mixed,
+        gap_class = :observational_proxy,
+        citation_key = "IllustrativeChytridSurveillance",
+        doi = "10.3389/fvets.2021.728232",
+        source = "Illustrative surveillance site metrics patterned on AmphibianDisease.org",
+        note = "Illustrative synthetic site prevalence and zoospore-load placeholder pending site-specific qPCR surveillance ingestion",
+    )
+
     add_entity!(
         g,
         :bd_gpl,
@@ -1092,6 +1501,7 @@ function shield_amphibian_holobiont_kg()::Tuple{EcoKnowledgeGraph, ValidationSch
             :latin_name => "Batrachochytrium dendrobatidis",
             :thermal_opt_c => 19.0,
         ),
+        provenance = prov_chytrid,
     )
     add_entity!(
         g,
@@ -1103,6 +1513,7 @@ function shield_amphibian_holobiont_kg()::Tuple{EcoKnowledgeGraph, ValidationSch
             :latin_name => "Batrachochytrium salamandrivorans",
             :thermal_opt_c => 12.5,
         ),
+        provenance = prov_chytrid,
     )
 
     hosts = [
@@ -1128,9 +1539,10 @@ function shield_amphibian_holobiont_kg()::Tuple{EcoKnowledgeGraph, ValidationSch
                 :iucn_status => iucn,
                 :thermal_pref_c => tpref,
             ),
+            provenance = prov_amphibio,
         )
         for p in paths
-            add_relation!(g, hid, :susceptible_to, p; strict = true)
+            add_relation!(g, hid, :susceptible_to, p; provenance = prov_chytrid, strict = true)
         end
     end
 
@@ -1142,6 +1554,9 @@ function shield_amphibian_holobiont_kg()::Tuple{EcoKnowledgeGraph, ValidationSch
         (:engineered_antichyt_amp, "Engineered Anti-Chytrid AMP", "SHIELD:AMP01", "Synthetic antifungal peptide", [:bd_gpl, :bsal]),
     ]
     for (mid, lbl, bgc, cls, targets) in metabolites
+        is_eng = mid === :engineered_antichyt_amp
+        m_prov = is_eng ? prov_shield_engineered_gap : prov_mibig
+        inh_prov = is_eng ? prov_shield_engineered_gap : prov_woodhams_proxy
         add_entity!(
             g,
             mid,
@@ -1151,9 +1566,17 @@ function shield_amphibian_holobiont_kg()::Tuple{EcoKnowledgeGraph, ValidationSch
                 :mibig_bgc_id => bgc,
                 :chemical_class => cls,
             ),
+            provenance = m_prov,
         )
         for t in targets
-            add_relation!(g, mid, :metabolite_inhibits, t; strict = true)
+            add_relation!(
+                g,
+                mid,
+                :metabolite_inhibits,
+                t;
+                provenance = inh_prov,
+                strict = true,
+            )
         end
     end
 
@@ -1167,6 +1590,9 @@ function shield_amphibian_holobiont_kg()::Tuple{EcoKnowledgeGraph, ValidationSch
         (:shield_pflu_bsal2, "Shield_Pflu_Bsal2", :engineered_shield, 0.88, 0.95, 4.0, 22.0, :contained_trial, [:dapg_2_4, :engineered_antichyt_amp], [:bd_gpl, :bsal], :salamandra_salamandra),
     ]
     for (iid, lname, orig, bds, bsals, tmin, tmax, bstat, mets, inh, host) in isolates
+        is_eng = orig === :engineered_shield
+        iso_prov = is_eng ? prov_shield_engineered_gap : prov_woodhams_emp
+        inh_prov = is_eng ? prov_shield_engineered_gap : prov_woodhams_proxy
         add_entity!(
             g,
             iid,
@@ -1181,13 +1607,31 @@ function shield_amphibian_holobiont_kg()::Tuple{EcoKnowledgeGraph, ValidationSch
                 :max_temp_c => tmax,
                 :biosafety_status => bstat,
             ),
+            provenance = iso_prov,
         )
-        add_relation!(g, iid, :isolated_from, host; strict = true)
+        add_relation!(g, iid, :isolated_from, host; provenance = iso_prov, strict = true)
         for m in mets
-            add_relation!(g, iid, :produces_metabolite, m; strict = true)
+            m_edge_prov = (is_eng || m === :engineered_antichyt_amp) ?
+                prov_shield_engineered_gap :
+                prov_woodhams_emp
+            add_relation!(
+                g,
+                iid,
+                :produces_metabolite,
+                m;
+                provenance = m_edge_prov,
+                strict = true,
+            )
         end
         for p in inh
-            add_relation!(g, iid, :inhibits_pathogen, p; strict = true)
+            add_relation!(
+                g,
+                iid,
+                :inhibits_pathogen,
+                p;
+                provenance = inh_prov,
+                strict = true,
+            )
         end
     end
 
@@ -1214,12 +1658,27 @@ function shield_amphibian_holobiont_kg()::Tuple{EcoKnowledgeGraph, ValidationSch
                 :bsal_detected => bsal_f,
                 :mean_zoospore_load => zload,
             ),
+            provenance = prov_shield_site_gap,
         )
         for h in h_list
-            add_relation!(g, h, :occurs_at_site, sid; strict = true)
+            add_relation!(
+                g,
+                h,
+                :occurs_at_site,
+                sid;
+                provenance = prov_amphibio,
+                strict = true,
+            )
         end
         for p in p_list
-            add_relation!(g, p, :pathogen_detected_at, sid; strict = true)
+            add_relation!(
+                g,
+                p,
+                :pathogen_detected_at,
+                sid;
+                provenance = prov_shield_site_gap,
+                strict = true,
+            )
         end
     end
 
@@ -1241,7 +1700,7 @@ function shield_amphibian_holobiont_kg()::Tuple{EcoKnowledgeGraph, ValidationSch
             description = "Surveillance site metadata contract",
         ),
     ]
-    vschema = ValidationSchema(vcat(base_vs.shapes, extra_shapes))
+    vschema = ValidationSchema(vcat(base_vs.shapes, extra_shapes); require_provenance = true)
     return g, vschema
 end
 
@@ -1441,6 +1900,7 @@ function pollinator_multistressor_kg()::Tuple{EcoKnowledgeGraph, ValidationSchem
             ),
         ];
         base_iri = "https://ecorecipes.org/kg/ta1/pollinator_multistressor/",
+        require_provenance = true,
     )
 
     ev_ledger = EvidenceLedger(
@@ -1519,6 +1979,65 @@ function pollinator_multistressor_kg()::Tuple{EcoKnowledgeGraph, ValidationSchem
         commitment_ledger = com_ledger,
     )
 
+    prov_dopi = EntryProvenance(;
+        grade = :empirical,
+        uncertainty_axis = :epistemic,
+        citation_key = "BalfourEtAl2022",
+        doi = "10.1002/ecy.3801",
+        source = "DoPI (Balfour et al. 2022, Ecology / University of Sussex)",
+        note = "Curated British pollinator, floral resource, and plant-pollinator visitation record",
+    )
+    prov_virushost = EntryProvenance(;
+        grade = :empirical,
+        uncertainty_axis = :epistemic,
+        citation_key = "MiharaEtAl2016",
+        doi = "10.3390/v8030066",
+        source = "Virus-Host DB (Mihara et al. 2016, Viruses)",
+        note = "Curated invertebrate RNA virus taxonomy, carrier status, and host susceptibility",
+    )
+    prov_ppdb = EntryProvenance(;
+        grade = :empirical,
+        uncertainty_axis = :epistemic,
+        citation_key = "LewisEtAl2016",
+        doi = "10.1080/10807039.2016.1169661",
+        source = "PPDB / US EPA ECOTOX (Lewis et al. 2016; Olker et al. 2022)",
+        note = "Curated Apis mellifera acute oral LD50 and sublethal immune toxicity profile",
+    )
+    prov_crop_exposure = EntryProvenance(;
+        grade = :expert_elicitation,
+        uncertainty_axis = :epistemic,
+        citation_key = "LewisEtAl2016",
+        doi = "10.1080/10807039.2016.1169661",
+        source = "UK agricultural crop agrochemical exposure context",
+        note = "Representative arable crop exposure pathway (subject to UK regulatory / emergency derogation status)",
+    )
+    prov_dramp = EntryProvenance(;
+        grade = :empirical,
+        uncertainty_axis = :epistemic,
+        citation_key = "MaEtAl2025",
+        doi = "10.1093/nar/gkae1046",
+        source = "DRAMP 4.0 / DBAASP v4 (Ma et al. 2025, Nucleic Acids Research)",
+        note = "Curated hymenopteran antimicrobial peptide innate-immunity record",
+    )
+    prov_dip_gap = EntryProvenance(;
+        grade = :knowledge_gap,
+        uncertainty_axis = :epistemic,
+        gap_class = :structural,
+        citation_key = "ARIATA1PennStateDIP",
+        doi = "",
+        source = "Candidate DWV defective interfering particle intervention (not yet field-trialled)",
+        note = "Illustrative synthetic antiviral DIP candidate pending wild-bee colony efficacy and biosafety validation",
+    )
+    prov_pollinator_site_gap = EntryProvenance(;
+        grade = :knowledge_gap,
+        uncertainty_axis = :mixed,
+        gap_class = :observational_proxy,
+        citation_key = "IllustrativePollinatorLandscape",
+        doi = "",
+        source = "Illustrative UK agricultural landscape monitoring scenarios",
+        note = "Illustrative synthetic regional site composition and chemical-use placeholder pending farm-scale residue and pollinator transect ingestion",
+    )
+
     pollinators = [
         (:apis_mellifera, "Western Honeybee", "Apis mellifera", :managed_bee, :eusocial),
         (:bombus_terrestris, "Buff-tailed Bumblebee", "Bombus terrestris", :wild_bumblebee, :eusocial),
@@ -1540,6 +2059,7 @@ function pollinator_multistressor_kg()::Tuple{EcoKnowledgeGraph, ValidationSchem
                 :guild => guild,
                 :sociality => soc,
             ),
+            provenance = prov_dopi,
         )
     end
 
@@ -1562,6 +2082,7 @@ function pollinator_multistressor_kg()::Tuple{EcoKnowledgeGraph, ValidationSchem
                 :latin_name => lname,
                 :habitat_type => htype,
             ),
+            provenance = prov_dopi,
         )
     end
 
@@ -1583,6 +2104,7 @@ function pollinator_multistressor_kg()::Tuple{EcoKnowledgeGraph, ValidationSchem
                 :virus_family => fam,
                 :virulence_tier => vir,
             ),
+            provenance = prov_virushost,
         )
     end
 
@@ -1605,9 +2127,17 @@ function pollinator_multistressor_kg()::Tuple{EcoKnowledgeGraph, ValidationSchem
                 :sublethal_immune_suppression => supp,
                 :hazard_tier => haz,
             ),
+            provenance = prov_ppdb,
         )
         for cr in crops
-            add_relation!(g, cid, :applied_to_crop, cr; strict = true)
+            add_relation!(
+                g,
+                cid,
+                :applied_to_crop,
+                cr;
+                provenance = prov_crop_exposure,
+                strict = true,
+            )
         end
     end
 
@@ -1619,6 +2149,7 @@ function pollinator_multistressor_kg()::Tuple{EcoKnowledgeGraph, ValidationSchem
         (:dwv_defective_interfering, "DWV Defective Interfering Particle", "Penn State Viral Resilience", :antiviral_dip, [:apis_mellifera, :bombus_terrestris], [:dwv_a, :dwv_b]),
     ]
     for (did, lbl, db, dcls, hosts, targets) in defences
+        d_prov = dcls === :antiviral_dip ? prov_dip_gap : prov_dramp
         add_entity!(
             g,
             did,
@@ -1628,12 +2159,13 @@ function pollinator_multistressor_kg()::Tuple{EcoKnowledgeGraph, ValidationSchem
                 :database_source => db,
                 :defence_class => dcls,
             ),
+            provenance = d_prov,
         )
         for h in hosts
-            add_relation!(g, h, :expresses_defence, did; strict = true)
+            add_relation!(g, h, :expresses_defence, did; provenance = d_prov, strict = true)
         end
         for v in targets
-            add_relation!(g, did, :counteracts_virus, v; strict = true)
+            add_relation!(g, did, :counteracts_virus, v; provenance = d_prov, strict = true)
         end
     end
 
@@ -1648,21 +2180,56 @@ function pollinator_multistressor_kg()::Tuple{EcoKnowledgeGraph, ValidationSchem
     ]
     for (pol, plist) in visits
         for pl in plist
-            add_relation!(g, pol, :visits_flower, pl; strict = true)
+            add_relation!(g, pol, :visits_flower, pl; provenance = prov_dopi, strict = true)
         end
     end
 
     for v in (:dwv_a, :dwv_b, :bqcv, :sbv, :abpv)
-        add_relation!(g, :apis_mellifera, :carries_virus, v; strict = true)
-        add_relation!(g, :apis_mellifera, :susceptible_to_virus, v; strict = true)
+        add_relation!(
+            g,
+            :apis_mellifera,
+            :carries_virus,
+            v;
+            provenance = prov_virushost,
+            strict = true,
+        )
+        add_relation!(
+            g,
+            :apis_mellifera,
+            :susceptible_to_virus,
+            v;
+            provenance = prov_virushost,
+            strict = true,
+        )
     end
     for b in (:bombus_terrestris, :bombus_pascuorum, :bombus_lapidarius)
         for v in (:dwv_a, :dwv_b, :bqcv, :abpv)
-            add_relation!(g, b, :susceptible_to_virus, v; strict = true)
+            add_relation!(
+                g,
+                b,
+                :susceptible_to_virus,
+                v;
+                provenance = prov_virushost,
+                strict = true,
+            )
         end
     end
-    add_relation!(g, :osmia_bicornis, :susceptible_to_virus, :dwv_b; strict = true)
-    add_relation!(g, :osmia_bicornis, :susceptible_to_virus, :sbv; strict = true)
+    add_relation!(
+        g,
+        :osmia_bicornis,
+        :susceptible_to_virus,
+        :dwv_b;
+        provenance = prov_virushost,
+        strict = true,
+    )
+    add_relation!(
+        g,
+        :osmia_bicornis,
+        :susceptible_to_virus,
+        :sbv;
+        provenance = prov_virushost,
+        strict = true,
+    )
 
     sites = [
         (:devon_arable_margin, "Devon Arable Margin", "South West England", 50.72, -3.53, :mixed, [:apis_mellifera, :bombus_terrestris, :bombus_pascuorum, :osmia_bicornis], [:brassica_napus, :rubus_fruticosus, :trifolium_pratense], [:sulfoxaflor, :azoxystrobin]),
@@ -1683,15 +2250,37 @@ function pollinator_multistressor_kg()::Tuple{EcoKnowledgeGraph, ValidationSchem
                 :longitude => lon,
                 :agricultural_intensity => intens,
             ),
+            provenance = prov_pollinator_site_gap,
         )
         for p in pols
-            add_relation!(g, p, :forages_at, sid; strict = true)
+            add_relation!(
+                g,
+                p,
+                :forages_at,
+                sid;
+                provenance = prov_pollinator_site_gap,
+                strict = true,
+            )
         end
         for pl in pls
-            add_relation!(g, sid, :site_has_plant, pl; strict = true)
+            add_relation!(
+                g,
+                sid,
+                :site_has_plant,
+                pl;
+                provenance = prov_pollinator_site_gap,
+                strict = true,
+            )
         end
         for ch in chs
-            add_relation!(g, sid, :site_uses_chemical, ch; strict = true)
+            add_relation!(
+                g,
+                sid,
+                :site_uses_chemical,
+                ch;
+                provenance = prov_pollinator_site_gap,
+                strict = true,
+            )
         end
     end
 
@@ -1712,7 +2301,7 @@ function pollinator_multistressor_kg()::Tuple{EcoKnowledgeGraph, ValidationSchem
             description = "Every landscape site must record at least one forage plant",
         ),
     ]
-    vschema = ValidationSchema(vcat(base_vs.shapes, extra_shapes))
+    vschema = ValidationSchema(vcat(base_vs.shapes, extra_shapes); require_provenance = true)
     return g, vschema
 end
 
@@ -1884,6 +2473,7 @@ function futuremoss_peatland_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
             PropertySpec(:peat_depth_m, :PeatlandSite, Float64; required = true, min_value = 0.1, max_value = 15.0),
         ];
         base_iri = "https://ecorecipes.org/kg/ta1/futuremoss_peatland/",
+        require_provenance = true,
     )
 
     ev_ledger = EvidenceLedger(
@@ -1960,6 +2550,48 @@ function futuremoss_peatland_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
         commitment_ledger = com_ledger,
     )
 
+    prov_envo = EntryProvenance(;
+        grade = :empirical,
+        uncertainty_axis = :epistemic,
+        citation_key = "ButtigiegEtAl2013",
+        doi = "10.1186/2041-1480-4-43",
+        source = "Environment Ontology (ENVO; Buttigieg et al. 2013)",
+        note = "Standard ENVO peatland microhabitat and bog biome ontology classes",
+    )
+    prov_bengtsson = EntryProvenance(;
+        grade = :empirical,
+        uncertainty_axis = :epistemic,
+        citation_key = "BengtssonEtAl2016",
+        doi = "10.5061/dryad.0p36h",
+        source = "BRYOATT & Bengtsson et al. (2016, 2018, 2020) Sphagnum trait datasets",
+        note = "Curated Ellenberg moisture/pH scores and Holarctic Sphagnum drought/decay functional traits",
+    )
+    prov_peat_microbe_meta = EntryProvenance(;
+        grade = :meta_analysis,
+        uncertainty_axis = :epistemic,
+        citation_key = "BengtssonEtAl2018",
+        doi = "10.5061/dryad.4f8d2",
+        source = "Peatland Sphagnum microbiome functional synthesis",
+        note = "Functional carbon/nitrogen roles of peatland methanotrophs, diazotrophs, and saprotrophic fungi",
+    )
+    prov_peat_microbe_proxy = EntryProvenance(;
+        grade = :proxy_taxon,
+        uncertainty_axis = :epistemic,
+        citation_key = "BengtssonEtAl2020",
+        doi = "10.5061/dryad.1ns1rn8rm",
+        source = "Microtopography-based Sphagnum-microbe functional guild association",
+        note = "Guild-level host-microbe association generalised across hummock, lawn, and hollow Sphagnum species",
+    )
+    prov_peat_site_gap = EntryProvenance(;
+        grade = :knowledge_gap,
+        uncertainty_axis = :mixed,
+        gap_class = :observational_proxy,
+        citation_key = "IllustrativePeatlandSites",
+        doi = "",
+        source = "Illustrative UK peatland restoration site profiles",
+        note = "Real UK bog locations paired with illustrative summary peat-depth and species-presence placeholders pending site-level quadrat inventory",
+    )
+
     habitats = [
         (:hummock, "Sphagnum Hummock", "ENVO:01000253", -26.0, [:raised_bog, :blanket_bog]),
         (:lawn, "Sphagnum Lawn", "ENVO:01000254", -12.0, [:raised_bog, :blanket_bog]),
@@ -1977,11 +2609,12 @@ function futuremoss_peatland_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
                 :envo_id => envo,
                 :mean_water_table_cm => wt,
             ),
+            provenance = prov_envo,
         )
     end
     for (hid, _, _, _, parents) in habitats
         for p in parents
-            add_relation!(g, hid, :habitat_part_of, p; strict = true)
+            add_relation!(g, hid, :habitat_part_of, p; provenance = prov_envo, strict = true)
         end
     end
 
@@ -1997,9 +2630,17 @@ function futuremoss_peatland_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
             :MicrobialGuild;
             label = lbl,
             properties = Dict{Symbol, Any}(:carbon_effect => eff),
+            provenance = prov_peat_microbe_meta,
         )
         for h in habs
-            add_relation!(g, mid, :microbe_active_in, h; strict = true)
+            add_relation!(
+                g,
+                mid,
+                :microbe_active_in,
+                h;
+                provenance = prov_peat_microbe_meta,
+                strict = true,
+            )
         end
     end
 
@@ -2030,10 +2671,25 @@ function futuremoss_peatland_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
                 :desiccation_recovery_pct => rec,
                 :decay_resistance_index => dec,
             ),
+            provenance = prov_bengtsson,
         )
-        add_relation!(g, sid, :occupies_microhabitat, topo; strict = true)
+        add_relation!(
+            g,
+            sid,
+            :occupies_microhabitat,
+            topo;
+            provenance = prov_bengtsson,
+            strict = true,
+        )
         for m in mlist
-            add_relation!(g, sid, :associates_with_microbe, m; strict = true)
+            add_relation!(
+                g,
+                sid,
+                :associates_with_microbe,
+                m;
+                provenance = prov_peat_microbe_proxy,
+                strict = true,
+            )
         end
     end
 
@@ -2058,12 +2714,20 @@ function futuremoss_peatland_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
                 :drought_risk => drsk,
                 :peat_depth_m => depth,
             ),
+            provenance = prov_peat_site_gap,
         )
         for h in habs
-            add_relation!(g, sid, :site_has_habitat, h; strict = true)
+            add_relation!(g, sid, :site_has_habitat, h; provenance = prov_envo, strict = true)
         end
         for sp in sps
-            add_relation!(g, sp, :present_at_site, sid; strict = true)
+            add_relation!(
+                g,
+                sp,
+                :present_at_site,
+                sid;
+                provenance = prov_peat_site_gap,
+                strict = true,
+            )
         end
     end
 
@@ -2084,7 +2748,7 @@ function futuremoss_peatland_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
             description = "Every UK peatland site must link to at least one ENVO peatland habitat",
         ),
     ]
-    vschema = ValidationSchema(vcat(base_vs.shapes, extra_shapes))
+    vschema = ValidationSchema(vcat(base_vs.shapes, extra_shapes); require_provenance = true)
     return g, vschema
 end
 
@@ -2253,6 +2917,7 @@ function marram_dune_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
             PropertySpec(:enhances_clonal_spread, :DeploymentProposal, Bool; required = true),
         ];
         base_iri = "https://ecorecipes.org/kg/ta1/marram_dune/",
+        require_provenance = true,
     )
 
     ev_ledger = EvidenceLedger(
@@ -2327,6 +2992,65 @@ function marram_dune_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
         commitment_ledger = com_ledger,
     )
 
+    prov_dune_envo = EntryProvenance(;
+        grade = :empirical,
+        uncertainty_axis = :epistemic,
+        citation_key = "ButtigiegEtAl2013",
+        doi = "10.1186/2041-1480-4-43",
+        source = "Environment Ontology (ENVO) coastal sand-dune zonation",
+        note = "Standard ENVO coastal sand-dune successional zone classes",
+    )
+    prov_gisd_range = EntryProvenance(;
+        grade = :empirical,
+        uncertainty_axis = :epistemic,
+        citation_key = "SabatiniEtAl2021",
+        doi = "10.1111/geb.13346",
+        source = "IUCN GISD & sPlotOpen global coastal distribution records",
+        note = "Documented native European vs invasive Pacific NW, Australian, and New Zealand biogeographic range status",
+    )
+    prov_try_leda = EntryProvenance(;
+        grade = :empirical,
+        uncertainty_axis = :epistemic,
+        citation_key = "KattgeEtAl2020",
+        doi = "10.1111/gcb.14904",
+        source = "TRY v5, LEDA Traitbase & PLANTATT (Kattge et al. 2020; Kleyer et al. 2008)",
+        note = "Curated coastal dune plant burial tolerance, salinity, clonal spread, and SLA traits",
+    )
+    prov_dune_zone_meta = EntryProvenance(;
+        grade = :meta_analysis,
+        uncertainty_axis = :epistemic,
+        citation_key = "KleyerEtAl2008",
+        doi = "10.1111/j.1365-2745.2008.01430.x",
+        source = "LEDA Traitbase & European coastal dune phytosociology",
+        note = "Documented successional dune-zone stabilisation roles across coastal species",
+    )
+    prov_coastal_site = EntryProvenance(;
+        grade = :empirical,
+        uncertainty_axis = :epistemic,
+        citation_key = "UKCoastalDuneGazetteer",
+        doi = "",
+        source = "UK coastal dune NNR locations",
+        note = "Real UK coastal dune monitoring sites and geographic coordinates",
+    )
+    prov_dune_occurrence_gap = EntryProvenance(;
+        grade = :knowledge_gap,
+        uncertainty_axis = :epistemic,
+        gap_class = :observational_proxy,
+        citation_key = "IllustrativeDuneSurveys",
+        doi = "",
+        source = "Illustrative UK coastal dune species presence matrix",
+        note = "Illustrative site-level species presence placeholder pending plot-level NVC coastal dune survey ingestion",
+    )
+    prov_ta5_proposal_gap = EntryProvenance(;
+        grade = :knowledge_gap,
+        uncertainty_axis = :epistemic,
+        gap_class = :governance_value_frame,
+        citation_key = "IllustrativeTA5Governance",
+        doi = "",
+        source = "Hypothetical TA5 deployment governance test proposals",
+        note = "Illustrative synthetic deployment proposal used to test TA5 geographic containment guardrails; not an authorised release",
+    )
+
     zones = [
         (:embryo_dune, "Embryo Dune", "ENVO:01000270", :high, :extreme),
         (:foredune, "Mobile Foredune", "ENVO:00000170", :high, :extreme),
@@ -2345,6 +3069,7 @@ function marram_dune_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
                 :sand_mobility => mob,
                 :storm_surge_exposure => surg,
             ),
+            provenance = prov_dune_envo,
         )
     end
 
@@ -2366,6 +3091,7 @@ function marram_dune_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
                 :hemisphere => hemi,
                 :ta5_containment_zone => cont,
             ),
+            provenance = prov_gisd_range,
         )
     end
 
@@ -2391,15 +3117,30 @@ function marram_dune_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
                 :clonal_spread_m_yr => cln,
                 :sla_mm2_mg => sla,
             ),
+            provenance = prov_try_leda,
         )
         for z in zlist
-            add_relation!(g, pid, :stabilises_zone, z; strict = true)
+            add_relation!(
+                g,
+                pid,
+                :stabilises_zone,
+                z;
+                provenance = prov_dune_zone_meta,
+                strict = true,
+            )
         end
         for nj in nats
-            add_relation!(g, pid, :native_in, nj; strict = true)
+            add_relation!(g, pid, :native_in, nj; provenance = prov_gisd_range, strict = true)
         end
         for ij in invs
-            add_relation!(g, pid, :invasive_in, ij; strict = true)
+            add_relation!(
+                g,
+                pid,
+                :invasive_in,
+                ij;
+                provenance = prov_gisd_range,
+                strict = true,
+            )
         end
     end
 
@@ -2421,10 +3162,25 @@ function marram_dune_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
                 :longitude => lon,
                 :erosion_pressure => er,
             ),
+            provenance = prov_coastal_site,
         )
-        add_relation!(g, sid, :site_in_jurisdiction, :uk_atlantic; strict = true)
+        add_relation!(
+            g,
+            sid,
+            :site_in_jurisdiction,
+            :uk_atlantic;
+            provenance = prov_coastal_site,
+            strict = true,
+        )
         for p in plist
-            add_relation!(g, p, :occurs_at_coastal_site, sid; strict = true)
+            add_relation!(
+                g,
+                p,
+                :occurs_at_coastal_site,
+                sid;
+                provenance = prov_dune_occurrence_gap,
+                strict = true,
+            )
         end
     end
 
@@ -2441,9 +3197,24 @@ function marram_dune_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
             :DeploymentProposal;
             label = lbl,
             properties = Dict{Symbol, Any}(:enhances_clonal_spread => enh),
+            provenance = prov_ta5_proposal_gap,
         )
-        add_relation!(g, prid, :proposes_species, sp; strict = true)
-        add_relation!(g, prid, :targets_jurisdiction, jur; strict = true)
+        add_relation!(
+            g,
+            prid,
+            :proposes_species,
+            sp;
+            provenance = prov_ta5_proposal_gap,
+            strict = true,
+        )
+        add_relation!(
+            g,
+            prid,
+            :targets_jurisdiction,
+            jur;
+            provenance = prov_ta5_proposal_gap,
+            strict = true,
+        )
     end
 
     base_vs = validation_schema(schema)
@@ -2465,7 +3236,7 @@ function marram_dune_kg()::Tuple{EcoKnowledgeGraph, ValidationSchema}
             description = "Every TA5 deployment proposal must specify one species and one target jurisdiction",
         ),
     ]
-    vschema = ValidationSchema(vcat(base_vs.shapes, extra_shapes))
+    vschema = ValidationSchema(vcat(base_vs.shapes, extra_shapes); require_provenance = true)
     return g, vschema
 end
 

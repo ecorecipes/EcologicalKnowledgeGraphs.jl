@@ -1,64 +1,4 @@
-# Typed errors, ecological knowledge graph schema, entities, edges, and indexed graph store.
-
-# ─── Typed Error Hierarchy ────────────────────────────────────────────────────
-
-"""
-    KGError <: Exception
-
-Abstract root exception type for all errors raised by `EcologicalKnowledgeGraphs.jl`.
-"""
-abstract type KGError <: Exception end
-
-"""
-    KGSchemaError(message::String) <: KGError
-
-Thrown when a schema definition, entity lookup, or relation insertion violates schema
-or structural integrity (for example, duplicate schema declarations, unknown entity
-reference, or conflicting entity kind).
-"""
-struct KGSchemaError <: KGError
-    message::String
-end
-
-Base.showerror(io::IO, e::KGSchemaError) = print(io, "KGSchemaError: ", e.message)
-
-"""
-    KGValidationError(message::String) <: KGError
-
-Thrown when an ecological knowledge graph, `BBNetModel`, or conversion constraint fails
-strict structural or domain validation (for example, interaction weights outside `-4:4`
-or cyclic graphs passed to an acyclic-only compiler).
-"""
-struct KGValidationError <: KGError
-    message::String
-end
-
-Base.showerror(io::IO, e::KGValidationError) = print(io, "KGValidationError: ", e.message)
-
-"""
-    MissingKGExtensionError(fn::Symbol, pkg::Symbol) <: KGError
-
-Thrown when an optional weak-dependency extension entry point `fn` is called before the
-corresponding companion package `pkg` has been loaded with `using`.
-"""
-struct MissingKGExtensionError <: KGError
-    fn::Symbol
-    pkg::Symbol
-end
-
-function Base.showerror(io::IO, e::MissingKGExtensionError)
-    print(
-        io,
-        "MissingKGExtensionError: `",
-        e.fn,
-        "` requires the optional extension for `",
-        e.pkg,
-        "`. Load it first with `using ",
-        e.pkg,
-        "`.",
-    )
-    return nothing
-end
+# Ecological knowledge graph schema, entities, edges, and indexed graph store.
 
 # ─── Schema Specifications ────────────────────────────────────────────────────
 
@@ -237,11 +177,15 @@ end
               entities::AbstractVector{EntitySpec},
               relations::AbstractVector{RelationSpec},
               properties::AbstractVector{PropertySpec};
-              base_iri::AbstractString = "https://ecorecipes.org/kg/")
+              base_iri::AbstractString = "https://ecorecipes.org/kg/",
+              require_provenance::Bool = false)
 
 Schema defining the entity kinds, typed relations, and typed properties of an
 [`EcoKnowledgeGraph`](@ref). Enforces unique entity kinds, unique relation names, unique
-`(domain, property)` pairs, and declared domain/range kinds (or `:Any`).
+`(domain, property)` pairs, and declared domain/range kinds (or `:Any`). When
+`require_provenance == true`, [`validation_schema`](@ref) derives a
+[`ValidationSchema`](@ref) requiring non-`nothing` [`EntryProvenance`](@ref) on every
+entity and edge.
 """
 struct EcoSchema
     name::Symbol
@@ -252,6 +196,7 @@ struct EcoSchema
     entity_index::Dict{Symbol, EntitySpec}
     relation_index::Dict{Symbol, RelationSpec}
     property_index::Dict{Tuple{Symbol, Symbol}, PropertySpec}
+    require_provenance::Bool
 
     function EcoSchema(
             name::Symbol,
@@ -259,6 +204,7 @@ struct EcoSchema
             relations::AbstractVector{RelationSpec},
             properties::AbstractVector{PropertySpec};
             base_iri::AbstractString = "https://ecorecipes.org/kg/",
+            require_provenance::Bool = false,
         )
         e_vec = EntitySpec[e for e in entities]
         r_vec = RelationSpec[r for r in relations]
@@ -310,7 +256,17 @@ struct EcoSchema
             p_idx[key] = p
         end
 
-        return new(name, String(base_iri), e_vec, r_vec, p_vec, e_idx, r_idx, p_idx)
+        return new(
+            name,
+            String(base_iri),
+            e_vec,
+            r_vec,
+            p_vec,
+            e_idx,
+            r_idx,
+            p_idx,
+            require_provenance,
+        )
     end
 end
 
@@ -358,17 +314,32 @@ function _to_prop_dict(props)::Dict{Symbol, Any}
 end
 
 """
-    EcoEntity(id::Symbol, kind::Symbol, label::String, properties::Dict{Symbol, Any})
-    EcoEntity(id::Symbol, kind::Symbol; label::AbstractString = String(id), properties = nothing)
+    EcoEntity(id::Symbol, kind::Symbol, label::String, properties::Dict{Symbol, Any},
+              provenance::Union{Nothing, EntryProvenance} = nothing)
+    EcoEntity(id::Symbol, kind::Symbol;
+              label::AbstractString = String(id),
+              properties = nothing,
+              provenance::Union{Nothing, EntryProvenance} = nothing)
 
 A typed node in an [`EcoKnowledgeGraph`](@ref) carrying a unique identifier `id`, entity
-class `kind`, human-readable `label`, and mutable property map `properties`.
+class `kind`, human-readable `label`, mutable property map `properties`, and optional
+per-entry [`EntryProvenance`](@ref) annotation `provenance`.
 """
 struct EcoEntity
     id::Symbol
     kind::Symbol
     label::String
     properties::Dict{Symbol, Any}
+    provenance::Union{Nothing, EntryProvenance}
+end
+
+function EcoEntity(
+        id::Symbol,
+        kind::Symbol,
+        label::String,
+        properties::Dict{Symbol, Any},
+    )
+    return EcoEntity(id, kind, label, properties, nothing)
 end
 
 function EcoEntity(
@@ -376,17 +347,19 @@ function EcoEntity(
         kind::Symbol;
         label::AbstractString = String(id),
         properties = nothing,
+        provenance::Union{Nothing, EntryProvenance} = nothing,
     )
-    return EcoEntity(id, kind, String(label), _to_prop_dict(properties))
+    return EcoEntity(id, kind, String(label), _to_prop_dict(properties), provenance)
 end
 
-Base.copy(e::EcoEntity) = EcoEntity(e.id, e.kind, e.label, copy(e.properties))
+Base.copy(e::EcoEntity) = EcoEntity(e.id, e.kind, e.label, copy(e.properties), e.provenance)
 
 function Base.:(==)(a::EcoEntity, b::EcoEntity)
     return a.id === b.id &&
         a.kind === b.kind &&
         a.label == b.label &&
-        a.properties == b.properties
+        a.properties == b.properties &&
+        a.provenance == b.provenance
 end
 
 function Base.show(io::IO, e::EcoEntity)
@@ -400,23 +373,42 @@ function Base.show(io::IO, e::EcoEntity)
         repr(e.label),
         ", ",
         length(e.properties),
-        " props)",
+        " props",
     )
+    if e.provenance !== nothing
+        print(io, ", grade=:", e.provenance.grade)
+    end
+    print(io, ")")
     return nothing
 end
 
 """
-    EcoEdge(subject::Symbol, relation::Symbol, object::Symbol, properties::Dict{Symbol, Any})
-    EcoEdge(subject::Symbol, relation::Symbol, object::Symbol; properties = nothing)
+    EcoEdge(subject::Symbol, relation::Symbol, object::Symbol,
+            properties::Dict{Symbol, Any},
+            provenance::Union{Nothing, EntryProvenance} = nothing)
+    EcoEdge(subject::Symbol, relation::Symbol, object::Symbol;
+            properties = nothing,
+            provenance::Union{Nothing, EntryProvenance} = nothing)
 
 A directed typed relation `subject --relation--> object` in an [`EcoKnowledgeGraph`](@ref),
-optionally annotated with edge properties (such as interaction weights or dates).
+optionally annotated with edge properties (such as interaction weights or dates) and
+per-entry [`EntryProvenance`](@ref) `provenance`.
 """
 struct EcoEdge
     subject::Symbol
     relation::Symbol
     object::Symbol
     properties::Dict{Symbol, Any}
+    provenance::Union{Nothing, EntryProvenance}
+end
+
+function EcoEdge(
+        subject::Symbol,
+        relation::Symbol,
+        object::Symbol,
+        properties::Dict{Symbol, Any},
+    )
+    return EcoEdge(subject, relation, object, properties, nothing)
 end
 
 function EcoEdge(
@@ -424,22 +416,28 @@ function EcoEdge(
         relation::Symbol,
         object::Symbol;
         properties = nothing,
+        provenance::Union{Nothing, EntryProvenance} = nothing,
     )
-    return EcoEdge(subject, relation, object, _to_prop_dict(properties))
+    return EcoEdge(subject, relation, object, _to_prop_dict(properties), provenance)
 end
 
-Base.copy(e::EcoEdge) = EcoEdge(e.subject, e.relation, e.object, copy(e.properties))
+Base.copy(e::EcoEdge) =
+    EcoEdge(e.subject, e.relation, e.object, copy(e.properties), e.provenance)
 
 function Base.:(==)(a::EcoEdge, b::EcoEdge)
     return a.subject === b.subject &&
         a.relation === b.relation &&
         a.object === b.object &&
-        a.properties == b.properties
+        a.properties == b.properties &&
+        a.provenance == b.provenance
 end
 
 function Base.show(io::IO, e::EcoEdge)
     print(io, "EcoEdge(:", e.subject, " --:", e.relation, "--> :", e.object)
     isempty(e.properties) || print(io, ", ", length(e.properties), " props")
+    if e.provenance !== nothing
+        print(io, ", grade=:", e.provenance.grade)
+    end
     print(io, ")")
     return nothing
 end
@@ -515,7 +513,14 @@ function Base.copy(g::EcoKnowledgeGraph)::EcoKnowledgeGraph
         add_entity!(out, copy(g.entities[id]))
     end
     for e in g.edges
-        _insert_directed_edge!(out, e.subject, e.relation, e.object, copy(e.properties))
+        _insert_directed_edge!(
+            out,
+            e.subject,
+            e.relation,
+            e.object,
+            copy(e.properties),
+            e.provenance,
+        )
     end
     return out
 end
@@ -540,10 +545,11 @@ end
     add_entity!(g::EcoKnowledgeGraph, id::Symbol, kind::Symbol;
                 label::AbstractString = String(id),
                 properties = nothing,
+                provenance::Union{Nothing, EntryProvenance} = nothing,
                 strict::Bool = false) -> EcoEntity
     add_entity!(g::EcoKnowledgeGraph, e::EcoEntity; strict::Bool = false) -> EcoEntity
 
-Insert (or idempotently update properties of) an entity in `g`. Throws
+Insert (or idempotently update properties and provenance of) an entity in `g`. Throws
 [`KGSchemaError`](@ref) if an entity with the same `id` already exists with a different
 `kind`, or if `strict == true` and `kind` is not declared in `g.schema`.
 """
@@ -572,7 +578,8 @@ function add_entity!(
         for (k, v) in e.properties
             merged[k] = v
         end
-        updated = EcoEntity(e.id, e.kind, e.label, merged)
+        resolved_prov = e.provenance !== nothing ? e.provenance : existing.provenance
+        updated = EcoEntity(e.id, e.kind, e.label, merged, resolved_prov)
         g.entities[e.id] = updated
         return updated
     end
@@ -591,30 +598,51 @@ function add_entity!(
         kind::Symbol;
         label::AbstractString = String(id),
         properties = nothing,
+        provenance::Union{Nothing, EntryProvenance} = nothing,
         strict::Bool = false,
     )::EcoEntity
     return add_entity!(
         g,
-        EcoEntity(id, kind; label = label, properties = properties);
+        EcoEntity(id, kind; label = label, properties = properties, provenance = provenance);
         strict = strict,
     )
 end
 
 """
-    add_entities!(g::EcoKnowledgeGraph, items; strict::Bool = false) -> Vector{EcoEntity}
+    add_entities!(g::EcoKnowledgeGraph, items;
+                  provenance::Union{Nothing, EntryProvenance} = nothing,
+                  strict::Bool = false) -> Vector{EcoEntity}
 
 Batch-insert an iterable of [`EcoEntity`](@ref) values or `(id, kind)`, `(id, kind, label)`,
-or `(id, kind, label, properties)` tuples into `g`.
+`(id, kind, label, properties)`, or `(id, kind, label, properties, provenance)` tuples into
+`g`, optionally applying default `provenance` to entries without per-item provenance.
 """
-function add_entities!(g::EcoKnowledgeGraph, items; strict::Bool = false)::Vector{EcoEntity}
+function add_entities!(
+        g::EcoKnowledgeGraph,
+        items;
+        provenance::Union{Nothing, EntryProvenance} = nothing,
+        strict::Bool = false,
+    )::Vector{EcoEntity}
     added = EcoEntity[]
     for item in items
         if item isa EcoEntity
-            push!(added, add_entity!(g, item; strict = strict))
+            e_to_add = (item.provenance === nothing && provenance !== nothing) ?
+                EcoEntity(item.id, item.kind, item.label, item.properties, provenance) :
+                item
+            push!(added, add_entity!(g, e_to_add; strict = strict))
         elseif item isa Tuple
             n = length(item)
             if n == 2
-                push!(added, add_entity!(g, Symbol(item[1]), Symbol(item[2]); strict = strict))
+                push!(
+                    added,
+                    add_entity!(
+                        g,
+                        Symbol(item[1]),
+                        Symbol(item[2]);
+                        provenance = provenance,
+                        strict = strict,
+                    ),
+                )
             elseif n == 3
                 push!(
                     added,
@@ -623,6 +651,7 @@ function add_entities!(g::EcoKnowledgeGraph, items; strict::Bool = false)::Vecto
                         Symbol(item[1]),
                         Symbol(item[2]);
                         label = String(item[3]),
+                        provenance = provenance,
                         strict = strict,
                     ),
                 )
@@ -635,11 +664,26 @@ function add_entities!(g::EcoKnowledgeGraph, items; strict::Bool = false)::Vecto
                         Symbol(item[2]);
                         label = String(item[3]),
                         properties = item[4],
+                        provenance = provenance,
+                        strict = strict,
+                    ),
+                )
+            elseif n == 5
+                item_prov = item[5] === nothing ? provenance : item[5]::EntryProvenance
+                push!(
+                    added,
+                    add_entity!(
+                        g,
+                        Symbol(item[1]),
+                        Symbol(item[2]);
+                        label = String(item[3]),
+                        properties = item[4],
+                        provenance = item_prov,
                         strict = strict,
                     ),
                 )
             else
-                throw(KGSchemaError("Tuple in add_entities! must have 2, 3, or 4 elements"))
+                throw(KGSchemaError("Tuple in add_entities! must have 2, 3, 4, or 5 elements"))
             end
         else
             throw(
@@ -658,6 +702,7 @@ function _insert_directed_edge!(
         relation::Symbol,
         object::Symbol,
         props::Dict{Symbol, Any},
+        prov::Union{Nothing, EntryProvenance} = nothing,
     )::EcoEdge
     key = (subject, relation, object)
     existing_idx = get(g.edge_index, key, 0)
@@ -667,11 +712,12 @@ function _insert_directed_edge!(
         for (k, v) in props
             merged[k] = v
         end
-        updated = EcoEdge(subject, relation, object, merged)
+        resolved_prov = prov !== nothing ? prov : old.provenance
+        updated = EcoEdge(subject, relation, object, merged, resolved_prov)
         g.edges[existing_idx] = updated
         return updated
     end
-    edge = EcoEdge(subject, relation, object, props)
+    edge = EcoEdge(subject, relation, object, props, prov)
     push!(g.edges, edge)
     g.edge_index[key] = length(g.edges)
     out_map = get!(Dict{Symbol, Vector{Symbol}}, g.out_adj, subject)
@@ -683,12 +729,16 @@ end
 
 """
     add_relation!(g::EcoKnowledgeGraph, subject::Symbol, relation::Symbol, object::Symbol;
-                  properties = nothing, strict::Bool = false) -> EcoEdge
+                  properties = nothing,
+                  provenance::Union{Nothing, EntryProvenance} = nothing,
+                  strict::Bool = false) -> EcoEdge
 
-Add a directed relation `subject --relation--> object` between existing entities in `g`.
-If `g.schema` marks `relation` as `symmetric = true`, the reverse edge
-`object --relation--> subject` is inserted automatically. Throws [`KGSchemaError`](@ref)
-if either endpoint is absent or (when `strict == true`) if the relation violates `g.schema`.
+Add a directed relation `subject --relation--> object` between existing entities in `g`,
+optionally attaching per-entry [`EntryProvenance`](@ref) `provenance`. If `g.schema`
+marks `relation` as `symmetric = true`, the reverse edge `object --relation--> subject`
+is inserted automatically with the same properties and provenance. Throws
+[`KGSchemaError`](@ref) if either endpoint is absent or (when `strict == true`) if the
+relation violates `g.schema`.
 """
 function add_relation!(
         g::EcoKnowledgeGraph,
@@ -696,6 +746,7 @@ function add_relation!(
         relation::Symbol,
         object::Symbol;
         properties = nothing,
+        provenance::Union{Nothing, EntryProvenance} = nothing,
         strict::Bool = false,
     )::EcoEdge
     haskey(g.entities, subject) ||
@@ -738,9 +789,9 @@ function add_relation!(
     end
 
     pdict = _to_prop_dict(properties)
-    edge = _insert_directed_edge!(g, subject, relation, object, pdict)
+    edge = _insert_directed_edge!(g, subject, relation, object, pdict, provenance)
     if is_sym && subject !== object
-        _insert_directed_edge!(g, object, relation, subject, copy(pdict))
+        _insert_directed_edge!(g, object, relation, subject, copy(pdict), provenance)
     end
     return edge
 end
@@ -1032,7 +1083,14 @@ function subgraph(
     end
     for e in kept_edges
         if has_entity(sub, e.subject) && has_entity(sub, e.object)
-            _insert_directed_edge!(sub, e.subject, e.relation, e.object, e.properties)
+            _insert_directed_edge!(
+                sub,
+                e.subject,
+                e.relation,
+                e.object,
+                e.properties,
+                e.provenance,
+            )
         end
     end
     return sub

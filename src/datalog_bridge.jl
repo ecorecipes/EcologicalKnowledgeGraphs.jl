@@ -137,16 +137,58 @@ function reason_datalog(
     )
 end
 
+function _collect_derivation_premise_provenance(
+        g::EcoKnowledgeGraph,
+        result::Datalog.DatalogResult,
+        predicate::Symbol,
+        s::Symbol,
+        o::Symbol,
+    )::Vector{EntryProvenance}
+    tree = explain_derivation(result, predicate, s, o)
+    tree === nothing && return EntryProvenance[]
+    leaves = Datalog.edb_leaves(tree)
+    out = EntryProvenance[]
+    for leaf in leaves
+        nargs = length(leaf.args)
+        if nargs == 2 && leaf.args[1] isa Symbol && leaf.args[2] isa Symbol
+            a = leaf.args[1]::Symbol
+            b = leaf.args[2]::Symbol
+            idx = get(g.edge_index, (a, leaf.predicate, b), 0)
+            if idx != 0
+                ep = g.edges[idx].provenance
+                ep !== nothing && push!(out, ep)
+                continue
+            end
+        end
+        if nargs >= 1 && leaf.args[1] isa Symbol
+            a = leaf.args[1]::Symbol
+            ent = get(g.entities, a, nothing)
+            if ent !== nothing && ent.provenance !== nothing
+                push!(out, ent.provenance)
+            end
+        end
+    end
+    return out
+end
+
 """
     materialize_datalog!(g::EcoKnowledgeGraph,
                          result::Datalog.DatalogResult,
                          predicate::Symbol;
                          relation_name::Symbol = predicate,
-                         only_derived::Bool = true) -> Int
+                         only_derived::Bool = true,
+                         provenance::Union{Nothing, EntryProvenance} = nothing) -> Int
 
 Write binary tuples `(subject, object)` derived under `predicate` in `result` back into
 `g` as edges `subject --relation_name--> object` (for pairs where both endpoints exist as
 `Symbol` entity IDs in `g`). Returns the number of newly added edges.
+
+Every newly materialized edge receives an explicit [`EntryProvenance`](@ref):
+- If `provenance` is provided, it is attached directly.
+- Otherwise, when derivation proof trees were tracked (`track_provenance = true`), each
+  edge inherits the most conservative (weakest) evidence grade across its contributing EDB
+  premises in `g` (`source = "Datalog derivation"`), or defaults to
+  `grade = :expert_elicitation` when no attributed premises are available.
 """
 function materialize_datalog!(
         g::EcoKnowledgeGraph,
@@ -154,6 +196,7 @@ function materialize_datalog!(
         predicate::Symbol;
         relation_name::Symbol = predicate,
         only_derived::Bool = true,
+        provenance::Union{Nothing, EntryProvenance} = nothing,
     )::Int
     tuples = only_derived ?
         Datalog.derived_facts(result, predicate; arity = 2) :
@@ -164,7 +207,13 @@ function materialize_datalog!(
         s, o = tup[1], tup[2]
         if s isa Symbol && o isa Symbol && has_entity(g, s) && has_entity(g, o)
             if !has_relation(g, s, relation_name, o)
-                add_relation!(g, s, relation_name, o)
+                edge_prov = if provenance !== nothing
+                    provenance
+                else
+                    prem = _collect_derivation_premise_provenance(g, result, predicate, s, o)
+                    _combine_premise_provenance(prem, predicate)
+                end
+                add_relation!(g, s, relation_name, o; provenance = edge_prov)
                 added += 1
             end
         end

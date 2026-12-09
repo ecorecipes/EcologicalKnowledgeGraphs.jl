@@ -108,11 +108,110 @@ function _json_scalar(val)::String
     end
 end
 
+function _append_turtle_prov_predicates!(
+        preds::Vector{String},
+        prov_curie::String,
+        p::EntryProvenance,
+    )::Nothing
+    push!(preds, "prov:wasDerivedFrom " * prov_curie)
+    push!(preds, "eco:evidenceGrade \"" * _escape_rdf_string(String(p.grade)) * "\"")
+    push!(
+        preds,
+        "eco:uncertaintyAxis \"" * _escape_rdf_string(String(p.uncertainty_axis)) * "\"",
+    )
+    if p.gap_class !== nothing
+        push!(preds, "eco:gapClass \"" * _escape_rdf_string(String(p.gap_class)) * "\"")
+    end
+    if !isempty(p.citation_key)
+        push!(preds, "eco:citationKey \"" * _escape_rdf_string(p.citation_key) * "\"")
+    end
+    if !isempty(p.doi)
+        push!(preds, "eco:doi \"" * _escape_rdf_string(p.doi) * "\"")
+    end
+    if !isempty(p.source)
+        push!(preds, "eco:source \"" * _escape_rdf_string(p.source) * "\"")
+    end
+    if !isempty(p.note)
+        push!(preds, "eco:note \"" * _escape_rdf_string(p.note) * "\"")
+    end
+    return nothing
+end
+
+function _write_turtle_prov_record!(
+        io::IO,
+        prov_curie::String,
+        p::EntryProvenance,
+    )::Nothing
+    preds = String[
+        "a prov:Entity, eco:EntryProvenance",
+        "eco:evidenceGrade \"" * _escape_rdf_string(String(p.grade)) * "\"",
+        "eco:uncertaintyAxis \"" * _escape_rdf_string(String(p.uncertainty_axis)) * "\"",
+    ]
+    if p.gap_class !== nothing
+        push!(preds, "eco:gapClass \"" * _escape_rdf_string(String(p.gap_class)) * "\"")
+    end
+    if !isempty(p.citation_key)
+        push!(preds, "eco:citationKey \"" * _escape_rdf_string(p.citation_key) * "\"")
+    end
+    if !isempty(p.doi)
+        push!(preds, "eco:doi \"" * _escape_rdf_string(p.doi) * "\"")
+    end
+    if !isempty(p.source)
+        push!(preds, "eco:source \"" * _escape_rdf_string(p.source) * "\"")
+    end
+    if !isempty(p.note)
+        push!(preds, "eco:note \"" * _escape_rdf_string(p.note) * "\"")
+    end
+    println(io, prov_curie, " ", join(preds, " ;\n    "), " .")
+    println(io)
+    return nothing
+end
+
+function _append_jsonld_prov_fields!(
+        fields::Vector{String},
+        prov_curie::String,
+        p::EntryProvenance,
+    )::Nothing
+    push!(fields, "      \"prov:wasDerivedFrom\": {\"@id\": \"" * prov_curie * "\"}")
+    push!(
+        fields,
+        "      \"eco:evidenceGrade\": \"" * _escape_json_string(String(p.grade)) * "\"",
+    )
+    push!(
+        fields,
+        "      \"eco:uncertaintyAxis\": \"" *
+            _escape_json_string(String(p.uncertainty_axis)) * "\"",
+    )
+    if p.gap_class !== nothing
+        push!(
+            fields,
+            "      \"eco:gapClass\": \"" * _escape_json_string(String(p.gap_class)) * "\"",
+        )
+    end
+    if !isempty(p.citation_key)
+        push!(
+            fields,
+            "      \"eco:citationKey\": \"" * _escape_json_string(p.citation_key) * "\"",
+        )
+    end
+    if !isempty(p.doi)
+        push!(fields, "      \"eco:doi\": \"" * _escape_json_string(p.doi) * "\"")
+    end
+    if !isempty(p.source)
+        push!(fields, "      \"eco:source\": \"" * _escape_json_string(p.source) * "\"")
+    end
+    if !isempty(p.note)
+        push!(fields, "      \"eco:note\": \"" * _escape_json_string(p.note) * "\"")
+    end
+    return nothing
+end
+
 """
     export_turtle(g::EcoKnowledgeGraph; base_iri::Union{Nothing, AbstractString} = nothing) -> String
 
-Serialize `g` to valid W3C Turtle 1.1 with `@prefix` declarations (`ekg:`, `rdf:`,
-`rdfs:`, `xsd:`), typed XSD literals, entity labels, properties, and relations.
+Serialize `g` to valid W3C Turtle 1.1 with `@prefix` declarations (`ekg:`, `eco:`, `prov:`,
+`rdf:`, `rdfs:`, `xsd:`), typed XSD literals, entity labels, properties, relations, and
+per-entity / per-edge W3C PROV-O annotations when [`EntryProvenance`](@ref) is attached.
 """
 function export_turtle(
         g::EcoKnowledgeGraph;
@@ -121,6 +220,8 @@ function export_turtle(
     base = _resolve_base_iri(g, base_iri)
     io = IOBuffer()
     println(io, "@prefix ekg: <", base, "> .")
+    println(io, "@prefix eco: <https://ecorecipes.org/vocab/> .")
+    println(io, "@prefix prov: <http://www.w3.org/ns/prov#> .")
     println(io, "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .")
     println(io, "@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .")
     println(io, "@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .")
@@ -143,9 +244,32 @@ function export_turtle(
                 push!(preds, r_curie * " ekg:" * _iri_local(dst))
             end
         end
+        if ent.provenance !== nothing
+            _append_turtle_prov_predicates!(
+                preds,
+                "ekg:prov_entity_" * _iri_local(ent.id),
+                ent.provenance,
+            )
+        end
         println(io, subj, " ", join(preds, " ;\n    "), " .")
         println(io)
     end
+
+    for (idx, e) in enumerate(g.edges)
+        e.provenance === nothing && continue
+        eid = "ekg:edge_$(idx)"
+        preds = String[
+            "rdf:type rdf:Statement",
+            "rdf:type prov:Entity",
+            "rdf:subject ekg:" * _iri_local(e.subject),
+            "rdf:predicate ekg:" * _iri_local(e.relation),
+            "rdf:object ekg:" * _iri_local(e.object),
+        ]
+        _append_turtle_prov_predicates!(preds, "ekg:prov_edge_$(idx)", e.provenance)
+        println(io, eid, " ", join(preds, " ;\n    "), " .")
+        println(io)
+    end
+
     return String(take!(io))
 end
 
@@ -190,7 +314,8 @@ end
     export_jsonld(g::EcoKnowledgeGraph; base_iri::Union{Nothing, AbstractString} = nothing) -> String
 
 Serialize `g` to valid JSON-LD 1.1 (`@context` + `@graph`) with zero external JSON
-dependencies.
+dependencies, including per-entity and per-edge W3C PROV-O annotations when
+[`EntryProvenance`](@ref) is attached.
 """
 function export_jsonld(
         g::EcoKnowledgeGraph;
@@ -201,12 +326,15 @@ function export_jsonld(
     println(io, "{")
     println(io, "  \"@context\": {")
     println(io, "    \"ekg\": \"", _escape_json_string(base), "\",")
+    println(io, "    \"eco\": \"https://ecorecipes.org/vocab/\",")
+    println(io, "    \"prov\": \"http://www.w3.org/ns/prov#\",")
+    println(io, "    \"rdf\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#\",")
     println(io, "    \"rdfs\": \"http://www.w3.org/2000/01/rdf-schema#\"")
     println(io, "  },")
     println(io, "  \"@graph\": [")
 
-    n = length(g.entity_order)
-    for (idx, id) in enumerate(g.entity_order)
+    nodes_json = String[]
+    for id in g.entity_order
         ent = g.entities[id]
         fields = String[
             "      \"@id\": \"ekg:" * _iri_local(ent.id) * "\"",
@@ -237,10 +365,31 @@ function export_jsonld(
                 )
             end
         end
-        println(io, "    {")
-        println(io, join(fields, ",\n"))
-        print(io, "    }")
-        println(io, idx < n ? "," : "")
+        if ent.provenance !== nothing
+            _append_jsonld_prov_fields!(
+                fields,
+                "ekg:prov_entity_" * _iri_local(ent.id),
+                ent.provenance,
+            )
+        end
+        push!(nodes_json, "    {\n" * join(fields, ",\n") * "\n    }")
+    end
+
+    for (idx, e) in enumerate(g.edges)
+        e.provenance === nothing && continue
+        fields = String[
+            "      \"@id\": \"ekg:edge_$(idx)\"",
+            "      \"@type\": [\"rdf:Statement\", \"prov:Entity\"]",
+            "      \"rdf:subject\": {\"@id\": \"ekg:" * _iri_local(e.subject) * "\"}",
+            "      \"rdf:predicate\": {\"@id\": \"ekg:" * _iri_local(e.relation) * "\"}",
+            "      \"rdf:object\": {\"@id\": \"ekg:" * _iri_local(e.object) * "\"}",
+        ]
+        _append_jsonld_prov_fields!(fields, "ekg:prov_edge_$(idx)", e.provenance)
+        push!(nodes_json, "    {\n" * join(fields, ",\n") * "\n    }")
+    end
+
+    if !isempty(nodes_json)
+        println(io, join(nodes_json, ",\n"))
     end
 
     println(io, "  ]")
@@ -251,7 +400,9 @@ end
 """
     export_prov_o(g::EcoKnowledgeGraph; base_iri::Union{Nothing, AbstractString} = nothing) -> String
 
-Export W3C PROV-O provenance metadata for `g` in Turtle format, integrating all attached
+Export W3C PROV-O provenance metadata for `g` in Turtle format, integrating per-entity and
+per-edge [`EntryProvenance`](@ref) annotations (`prov:wasDerivedFrom`, `eco:evidenceGrade`,
+`eco:uncertaintyAxis`, `eco:gapClass`, `eco:doi`, `eco:citationKey`) alongside all attached
 `ModelProvenance.EvidenceLedger` parameters, knowledge gaps, and citation keys as well as
 all `ModelProvenance.CommitmentLedger` substantive, representational, and technical
 commitments.
@@ -263,7 +414,9 @@ function export_prov_o(
     base = _resolve_base_iri(g, base_iri)
     io = IOBuffer()
     println(io, "@prefix ekg: <", base, "> .")
+    println(io, "@prefix eco: <https://ecorecipes.org/vocab/> .")
     println(io, "@prefix prov: <http://www.w3.org/ns/prov#> .")
+    println(io, "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .")
     println(io, "@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .")
     println(io, "@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .")
     println(io)
@@ -350,6 +503,39 @@ function export_prov_o(
             println(io, "    ekg:dataResolvable ", _turtle_literal(c.data_resolvable), " .")
             println(io)
         end
+    end
+
+    for id in g.entity_order
+        ent = g.entities[id]
+        p = ent.provenance
+        p === nothing && continue
+        ent_curie = "ekg:" * _iri_local(ent.id)
+        prov_curie = "ekg:prov_entity_" * _iri_local(ent.id)
+        preds = String[
+            "a prov:Entity",
+            "rdfs:label \"" * _escape_rdf_string(ent.label) * "\"",
+        ]
+        _append_turtle_prov_predicates!(preds, prov_curie, p)
+        println(io, ent_curie, " ", join(preds, " ;\n    "), " .")
+        println(io)
+        _write_turtle_prov_record!(io, prov_curie, p)
+    end
+
+    for (idx, e) in enumerate(g.edges)
+        p = e.provenance
+        p === nothing && continue
+        edge_curie = "ekg:edge_$(idx)"
+        prov_curie = "ekg:prov_edge_$(idx)"
+        preds = String[
+            "a prov:Entity, rdf:Statement",
+            "rdf:subject ekg:" * _iri_local(e.subject),
+            "rdf:predicate ekg:" * _iri_local(e.relation),
+            "rdf:object ekg:" * _iri_local(e.object),
+        ]
+        _append_turtle_prov_predicates!(preds, prov_curie, p)
+        println(io, edge_curie, " ", join(preds, " ;\n    "), " .")
+        println(io)
+        _write_turtle_prov_record!(io, prov_curie, p)
     end
 
     return String(take!(io))

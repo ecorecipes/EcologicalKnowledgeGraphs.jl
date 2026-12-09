@@ -403,6 +403,68 @@ end
 
 # ─── Biolink KGX Importer & Exporter ─────────────────────────────────────────
 
+function _extract_doi_from_strings(items::Vector{String})::String
+    for raw in items
+        s = strip(raw)
+        isempty(s) && continue
+        low = lowercase(s)
+        if startswith(low, "doi:")
+            return String(strip(SubString(s, nextind(s, 4))))
+        elseif startswith(low, "https://doi.org/")
+            return String(strip(SubString(s, nextind(s, 16))))
+        elseif startswith(low, "http://doi.org/")
+            return String(strip(SubString(s, nextind(s, 15))))
+        elseif startswith(s, "10.") && occursin('/', s)
+            return String(s)
+        end
+    end
+    return ""
+end
+
+function _parse_optional_grade(raw::AbstractString)::Union{Nothing, Symbol}
+    s = lowercase(strip(raw))
+    isempty(s) && return nothing
+    sym = Symbol(s)
+    return sym in VALID_EVIDENCE_GRADES ? sym : nothing
+end
+
+function _parse_optional_axis(raw::AbstractString)::Symbol
+    s = lowercase(strip(raw))
+    isempty(s) && return :epistemic
+    sym = Symbol(s)
+    return sym in VALID_UNCERTAINTY_AXES ? sym : :epistemic
+end
+
+function _parse_optional_gap_class(raw::AbstractString)::Union{Nothing, Symbol}
+    s = lowercase(strip(raw))
+    isempty(s) && return nothing
+    sym = Symbol(s)
+    return sym in VALID_GAP_CLASSES ? sym : nothing
+end
+
+function _kgx_knowledge_level_to_grade(
+        kl::AbstractString,
+        has_pubs::Bool,
+        has_source::Bool,
+    )::Tuple{Symbol, Union{Nothing, Symbol}}
+    low = lowercase(strip(kl))
+    if low == "knowledge_assertion" || low == "observation"
+        return (:empirical, nothing)
+    elseif low == "statistical_association" || low == "meta_analysis"
+        return (:meta_analysis, nothing)
+    elseif low == "prediction" || low == "logical_entailment"
+        return (:proxy_taxon, nothing)
+    elseif low == "not_provided"
+        return (:knowledge_gap, :observational_proxy)
+    elseif isempty(low)
+        has_pubs && return (:empirical, nothing)
+        has_source && return (:meta_analysis, nothing)
+        return (:knowledge_gap, :observational_proxy)
+    else
+        return (:expert_elicitation, nothing)
+    end
+end
+
 const _KGX_STANDARD_NODE_COLS = Set{String}(
     [
         "id",
@@ -412,6 +474,13 @@ const _KGX_STANDARD_NODE_COLS = Set{String}(
         "provided_by",
         "xref",
         "same_as",
+        "ecorecipes_evidence_grade",
+        "ecorecipes_uncertainty_axis",
+        "ecorecipes_gap_class",
+        "ecorecipes_citation_key",
+        "ecorecipes_doi",
+        "ecorecipes_source",
+        "ecorecipes_note",
     ]
 )
 
@@ -427,6 +496,13 @@ const _KGX_STANDARD_EDGE_COLS = Set{String}(
         "publications",
         "knowledge_level",
         "agent_type",
+        "ecorecipes_evidence_grade",
+        "ecorecipes_uncertainty_axis",
+        "ecorecipes_gap_class",
+        "ecorecipes_citation_key",
+        "ecorecipes_doi",
+        "ecorecipes_source",
+        "ecorecipes_note",
     ]
 )
 
@@ -484,7 +560,12 @@ Both `nodes_src` and `edges_src` may independently be a file path (`AbstractStri
 - **Missing nodes:** When an edge references a node absent from `nodes_src`, `strict_nodes = false`
   creates a `:synthesised_entity` with `:synthesised => true`; `strict_nodes = true` throws
   [`KGValidationError`](@ref).
-- **Provenance:** When `include_provenance = true`, attaches a
+- **Provenance:** When `include_provenance = true`, attaches per-entry
+  [`EntryProvenance`](@ref) to every imported entity and edge (mapping KGX
+  `knowledge_level` values such as `knowledge_assertion`, `observation`, `prediction`,
+  `logical_entailment`, and `not_provided` onto `ModelProvenance.VALID_EVIDENCE_GRADES`, or
+  restoring explicit `ecorecipes_evidence_grade` / `ecorecipes_gap_class` /
+  `ecorecipes_citation_key` / `ecorecipes_doi` round-trip columns) AND attaches a
   `ModelProvenance.EvidenceLedger` populated from `provided_by`,
   `primary_knowledge_source`, `knowledge_source`, and `publications`.
 """
@@ -521,6 +602,13 @@ function import_kgx(
     pby_idx = get(n_col, "provided_by", 0)
     xref_idx = get(n_col, "xref", 0)
     same_idx = get(n_col, "same_as", 0)
+    n_eg_idx = get(n_col, "ecorecipes_evidence_grade", 0)
+    n_ua_idx = get(n_col, "ecorecipes_uncertainty_axis", 0)
+    n_gc_idx = get(n_col, "ecorecipes_gap_class", 0)
+    n_ck_idx = get(n_col, "ecorecipes_citation_key", 0)
+    n_doi_idx = get(n_col, "ecorecipes_doi", 0)
+    n_src_idx = get(n_col, "ecorecipes_source", 0)
+    n_note_idx = get(n_col, "ecorecipes_note", 0)
 
     extra_node_cols = Tuple{Int, Symbol}[]
     for (idx, h) in enumerate(n_headers)
@@ -550,6 +638,7 @@ function import_kgx(
             d = _cell_to_string(row[desc_idx])
             isempty(d) || (props[:description] = d)
         end
+        pby_list = String[]
         if pby_idx > 0
             pby_list = _split_pipe_list(row[pby_idx])
             if length(pby_list) == 1
@@ -575,7 +664,54 @@ function import_kgx(
             pval === nothing || (props[psym] = pval)
         end
 
-        add_entity!(g, sym_id, kind; label = lbl, properties = props)
+        node_prov::Union{Nothing, EntryProvenance} = nothing
+        if include_provenance
+            exp_grade = n_eg_idx > 0 ? _parse_optional_grade(_cell_to_string(row[n_eg_idx])) :
+                nothing
+            if exp_grade !== nothing
+                axis = n_ua_idx > 0 ? _parse_optional_axis(_cell_to_string(row[n_ua_idx])) :
+                    :epistemic
+                gcls = n_gc_idx > 0 ?
+                    _parse_optional_gap_class(_cell_to_string(row[n_gc_idx])) : nothing
+                ckey = n_ck_idx > 0 ? _cell_to_string(row[n_ck_idx]) : ""
+                isempty(ckey) && !isempty(pby_list) && (ckey = pby_list[1])
+                doi_s = n_doi_idx > 0 ? _cell_to_string(row[n_doi_idx]) : ""
+                isempty(doi_s) && (doi_s = _extract_doi_from_strings(pby_list))
+                src_s = n_src_idx > 0 ? _cell_to_string(row[n_src_idx]) : ""
+                isempty(src_s) && !isempty(pby_list) && (src_s = join(pby_list, "; "))
+                note_s = n_note_idx > 0 ? _cell_to_string(row[n_note_idx]) : ""
+                node_prov = EntryProvenance(;
+                    grade = exp_grade,
+                    uncertainty_axis = axis,
+                    gap_class = gcls,
+                    citation_key = ckey,
+                    doi = doi_s,
+                    source = src_s,
+                    note = note_s,
+                )
+            elseif !isempty(pby_list)
+                node_prov = EntryProvenance(;
+                    grade = :empirical,
+                    uncertainty_axis = :epistemic,
+                    citation_key = pby_list[1],
+                    doi = _extract_doi_from_strings(pby_list),
+                    source = join(pby_list, "; "),
+                    note = "Imported from Biolink KGX node table",
+                )
+            else
+                node_prov = EntryProvenance(;
+                    grade = :knowledge_gap,
+                    uncertainty_axis = :epistemic,
+                    gap_class = :observational_proxy,
+                    citation_key = "KGXUnattributedNode",
+                    doi = "",
+                    source = "Biolink KGX node table",
+                    note = "KGX node lacks provided_by provenance metadata",
+                )
+            end
+        end
+
+        add_entity!(g, sym_id, kind; label = lbl, properties = props, provenance = node_prov)
     end
 
     subj_idx = e_col["subject"]
@@ -588,6 +724,13 @@ function import_kgx(
     pub_idx = get(e_col, "publications", 0)
     kl_idx = get(e_col, "knowledge_level", 0)
     at_idx = get(e_col, "agent_type", 0)
+    e_eg_idx = get(e_col, "ecorecipes_evidence_grade", 0)
+    e_ua_idx = get(e_col, "ecorecipes_uncertainty_axis", 0)
+    e_gc_idx = get(e_col, "ecorecipes_gap_class", 0)
+    e_ck_idx = get(e_col, "ecorecipes_citation_key", 0)
+    e_doi_idx = get(e_col, "ecorecipes_doi", 0)
+    e_src_idx = get(e_col, "ecorecipes_source", 0)
+    e_note_idx = get(e_col, "ecorecipes_note", 0)
 
     extra_edge_cols = Tuple{Int, Symbol}[]
     for (idx, h) in enumerate(e_headers)
@@ -596,6 +739,16 @@ function import_kgx(
         isempty(lh) && continue
         push!(extra_edge_cols, (idx, _camel_to_snake(Symbol(h))))
     end
+
+    synth_prov = include_provenance ? EntryProvenance(;
+            grade = :knowledge_gap,
+            uncertainty_axis = :epistemic,
+            gap_class = :structural,
+            citation_key = "KGXSynthesisedNode",
+            doi = "",
+            source = "KGX edge reference (undeclared node)",
+            note = "Synthesised placeholder node absent from KGX nodes table",
+        ) : nothing
 
     for (r_num, row) in enumerate(e_rows)
         raw_s = _cell_to_string(row[subj_idx])
@@ -622,6 +775,7 @@ function import_kgx(
                 :synthesised_entity;
                 label = raw_s,
                 properties = Dict{Symbol, Any}(:original_id => raw_s, :synthesised => true),
+                provenance = synth_prov,
             )
             raw_to_sym[raw_s] = s_sym
         end
@@ -639,6 +793,7 @@ function import_kgx(
                 :synthesised_entity;
                 label = raw_o,
                 properties = Dict{Symbol, Any}(:original_id => raw_o, :synthesised => true),
+                provenance = synth_prov,
             )
             raw_to_sym[raw_o] = o_sym
         end
@@ -650,6 +805,7 @@ function import_kgx(
             rval = _cell_to_string(row[rel_idx])
             isempty(rval) || (eprops[:relation] = rval)
         end
+        pks = ""
         if pks_idx > 0
             pks = _cell_to_string(row[pks_idx])
             if !isempty(pks)
@@ -657,6 +813,7 @@ function import_kgx(
                 push!(prov_sources, pks)
             end
         end
+        ks_list = String[]
         if ks_idx > 0
             ks_list = _split_pipe_list(row[ks_idx])
             if length(ks_list) == 1
@@ -678,6 +835,7 @@ function import_kgx(
                 end
             end
         end
+        pubs = String[]
         if pub_idx > 0
             pubs = _split_pipe_list(row[pub_idx])
             if !isempty(pubs)
@@ -687,6 +845,7 @@ function import_kgx(
                 end
             end
         end
+        kl = ""
         if kl_idx > 0
             kl = _cell_to_string(row[kl_idx])
             isempty(kl) || (eprops[:knowledge_level] = kl)
@@ -700,7 +859,63 @@ function import_kgx(
             pval === nothing || (eprops[psym] = pval)
         end
 
-        add_relation!(g, s_sym, rel_sym, o_sym; properties = eprops)
+        edge_prov::Union{Nothing, EntryProvenance} = nothing
+        if include_provenance
+            exp_grade = e_eg_idx > 0 ? _parse_optional_grade(_cell_to_string(row[e_eg_idx])) :
+                nothing
+            if exp_grade !== nothing
+                axis = e_ua_idx > 0 ? _parse_optional_axis(_cell_to_string(row[e_ua_idx])) :
+                    :epistemic
+                gcls = e_gc_idx > 0 ?
+                    _parse_optional_gap_class(_cell_to_string(row[e_gc_idx])) : nothing
+                ckey = e_ck_idx > 0 ? _cell_to_string(row[e_ck_idx]) : ""
+                if isempty(ckey)
+                    ckey = !isempty(pubs) ? pubs[1] :
+                        (!isempty(pks) ? pks : (!isempty(ks_list) ? ks_list[1] : ""))
+                end
+                doi_s = e_doi_idx > 0 ? _cell_to_string(row[e_doi_idx]) : ""
+                isempty(doi_s) && (doi_s = _extract_doi_from_strings(pubs))
+                src_s = e_src_idx > 0 ? _cell_to_string(row[e_src_idx]) : ""
+                if isempty(src_s)
+                    src_s = !isempty(pks) ? pks :
+                        (!isempty(ks_list) ? join(ks_list, "; ") : "Biolink KGX edge table")
+                end
+                note_s = e_note_idx > 0 ? _cell_to_string(row[e_note_idx]) : ""
+                edge_prov = EntryProvenance(;
+                    grade = exp_grade,
+                    uncertainty_axis = axis,
+                    gap_class = gcls,
+                    citation_key = ckey,
+                    doi = doi_s,
+                    source = src_s,
+                    note = note_s,
+                )
+            else
+                gr, gcls = _kgx_knowledge_level_to_grade(
+                    kl,
+                    !isempty(pubs),
+                    !isempty(pks) || !isempty(ks_list),
+                )
+                doi_s = _extract_doi_from_strings(pubs)
+                ckey = !isempty(pubs) ? pubs[1] :
+                    (!isempty(pks) ? pks : (!isempty(ks_list) ? ks_list[1] : "KGXUnattributedEdge"))
+                src_s = !isempty(pks) ? pks :
+                    (!isempty(ks_list) ? join(ks_list, "; ") : "Biolink KGX edge table")
+                note_s = isempty(kl) ? "Imported from Biolink KGX edge table" :
+                    "Imported from Biolink KGX (knowledge_level=$(kl))"
+                edge_prov = EntryProvenance(;
+                    grade = gr,
+                    uncertainty_axis = :epistemic,
+                    gap_class = gcls,
+                    citation_key = ckey,
+                    doi = doi_s,
+                    source = src_s,
+                    note = note_s,
+                )
+            end
+        end
+
+        add_relation!(g, s_sym, rel_sym, o_sym; properties = eprops, provenance = edge_prov)
     end
 
     g.schema = _build_dynamic_schema(name, g, base_iri)
@@ -755,6 +970,7 @@ function export_kgx(
     )::NamedTuple{(:nodes, :edges), Tuple{String, String}}
     src_str = String(source_name)
 
+    has_node_prov = any(id -> g.entities[id].provenance !== nothing, g.entity_order)
     extra_node_props = Set{Symbol}()
     for id in g.entity_order
         ent = g.entities[id]
@@ -764,8 +980,19 @@ function export_kgx(
     end
     sorted_node_extras = sort!(collect(extra_node_props))
 
+    node_prov_cols = has_node_prov ?
+        String[
+            "ecorecipes_evidence_grade",
+            "ecorecipes_uncertainty_axis",
+            "ecorecipes_gap_class",
+            "ecorecipes_citation_key",
+            "ecorecipes_doi",
+            "ecorecipes_source",
+            "ecorecipes_note",
+        ] : String[]
     node_cols = vcat(
         String["id", "category", "name", "description", "provided_by", "xref", "same_as"],
+        node_prov_cols,
         String[String(k) for k in sorted_node_extras],
     )
     nodes_io = IOBuffer()
@@ -784,12 +1011,30 @@ function export_kgx(
             _format_tsv_value(get(ent.properties, :xref, "")),
             _format_tsv_value(get(ent.properties, :same_as, "")),
         ]
+        if has_node_prov
+            p = ent.provenance
+            if p === nothing
+                append!(fields, String["", "", "", "", "", "", ""])
+            else
+                push!(fields, _escape_tsv_field(String(p.grade)))
+                push!(fields, _escape_tsv_field(String(p.uncertainty_axis)))
+                push!(
+                    fields,
+                    p.gap_class === nothing ? "" : _escape_tsv_field(String(p.gap_class)),
+                )
+                push!(fields, _escape_tsv_field(p.citation_key))
+                push!(fields, _escape_tsv_field(p.doi))
+                push!(fields, _escape_tsv_field(p.source))
+                push!(fields, _escape_tsv_field(p.note))
+            end
+        end
         for k in sorted_node_extras
             push!(fields, _format_tsv_value(get(ent.properties, k, "")))
         end
         println(nodes_io, join(fields, '\t'))
     end
 
+    has_edge_prov = any(e -> e.provenance !== nothing, g.edges)
     extra_edge_props = Set{Symbol}()
     for e in g.edges
         for k in keys(e.properties)
@@ -798,6 +1043,16 @@ function export_kgx(
     end
     sorted_edge_extras = sort!(collect(extra_edge_props))
 
+    edge_prov_cols = has_edge_prov ?
+        String[
+            "ecorecipes_evidence_grade",
+            "ecorecipes_uncertainty_axis",
+            "ecorecipes_gap_class",
+            "ecorecipes_citation_key",
+            "ecorecipes_doi",
+            "ecorecipes_source",
+            "ecorecipes_note",
+        ] : String[]
     edge_cols = vcat(
         String[
             "subject",
@@ -811,6 +1066,7 @@ function export_kgx(
             "knowledge_level",
             "agent_type",
         ],
+        edge_prov_cols,
         String[String(k) for k in sorted_edge_extras],
     )
     edges_io = IOBuffer()
@@ -822,6 +1078,10 @@ function export_kgx(
         o_id = string(get(o_ent.properties, :original_id, String(o_ent.id)))
         pred = string(get(e.properties, :biolink_predicate, "biolink:" * String(e.relation)))
         pks = get(e.properties, :primary_knowledge_source, src_str)
+        pubs_val = get(e.properties, :publications, nothing)
+        if pubs_val === nothing && e.provenance !== nothing && !isempty(e.provenance.doi)
+            pubs_val = "DOI:" * e.provenance.doi
+        end
         fields = String[
             _escape_tsv_field(s_id),
             _escape_tsv_field(pred),
@@ -830,10 +1090,27 @@ function export_kgx(
             _format_tsv_value(pks),
             _format_tsv_value(get(e.properties, :knowledge_source, "")),
             _format_tsv_value(get(e.properties, :aggregator_knowledge_source, "")),
-            _format_tsv_value(get(e.properties, :publications, "")),
+            _format_tsv_value(pubs_val === nothing ? "" : pubs_val),
             _format_tsv_value(get(e.properties, :knowledge_level, "")),
             _format_tsv_value(get(e.properties, :agent_type, "")),
         ]
+        if has_edge_prov
+            p = e.provenance
+            if p === nothing
+                append!(fields, String["", "", "", "", "", "", ""])
+            else
+                push!(fields, _escape_tsv_field(String(p.grade)))
+                push!(fields, _escape_tsv_field(String(p.uncertainty_axis)))
+                push!(
+                    fields,
+                    p.gap_class === nothing ? "" : _escape_tsv_field(String(p.gap_class)),
+                )
+                push!(fields, _escape_tsv_field(p.citation_key))
+                push!(fields, _escape_tsv_field(p.doi))
+                push!(fields, _escape_tsv_field(p.source))
+                push!(fields, _escape_tsv_field(p.note))
+            end
+        end
         for k in sorted_edge_extras
             push!(fields, _format_tsv_value(get(e.properties, k, "")))
         end
@@ -893,6 +1170,13 @@ const _GLOBI_STANDARD_COLS = Set{String}(
         "referencedoi",
         "sourcecitation",
         "sourcearchiveuri",
+        "ecorecipesevidencegrade",
+        "ecorecipesuncertaintyaxis",
+        "ecorecipesgapclass",
+        "ecorecipescitationkey",
+        "ecorecipesdoi",
+        "ecorecipessource",
+        "ecorecipesnote",
     ]
 )
 
@@ -922,6 +1206,7 @@ function _upsert_globi_taxon!(
         raw_name::String,
         raw_rank::String,
         raw_path::Vector{String},
+        prov::Union{Nothing, EntryProvenance},
     )::Symbol
     sym_id = if !isempty(raw_tid) && haskey(tid_to_sym, raw_tid)
         tid_to_sym[raw_tid]
@@ -943,7 +1228,16 @@ function _upsert_globi_taxon!(
     isempty(raw_rank) || (props[:taxon_rank] = raw_rank)
     isempty(raw_path) || (props[:taxon_path_names] = raw_path)
 
-    add_entity!(g, sym_id, :Taxon; label = lbl, properties = props)
+    resolved_prov = prov
+    existing = get(g.entities, sym_id, nothing)
+    if existing !== nothing && existing.provenance !== nothing && prov !== nothing
+        # Retain stronger (lower-rank) provenance if taxon already has cited attribution.
+        if _evidence_grade_rank(existing.provenance.grade) < _evidence_grade_rank(prov.grade)
+            resolved_prov = existing.provenance
+        end
+    end
+
+    add_entity!(g, sym_id, :Taxon; label = lbl, properties = props, provenance = resolved_prov)
     return sym_id
 end
 
@@ -970,8 +1264,11 @@ Parse a canonical Global Biotic Interactions (GloBI; Poelen et al. 2014,
   `:ro_uri`).
 - Spatial, temporal & citation metadata: `localityName`, `decimalLatitude`,
   `decimalLongitude`, `eventDate`, `referenceCitation`, `referenceDoi`, `sourceCitation`,
-  and `sourceArchiveURI` attached to edges and aggregated into a
-  `ModelProvenance.EvidenceLedger` when `include_provenance = true`.
+  and `sourceArchiveURI` attached to edges. When `include_provenance = true`, attaches
+  per-entry [`EntryProvenance`](@ref) to every imported taxon and interaction edge
+  (`:empirical` when a DOI or citation is present, `:knowledge_gap` when absent, or
+  losslessly restored from `ecorecipesEvidenceGrade` round-trip columns) AND populates a
+  `ModelProvenance.EvidenceLedger`.
 """
 function import_globi(
         src;
@@ -1016,6 +1313,13 @@ function import_globi(
     c_rdoi = get(col_map, "referencedoi", 0)
     c_scit = get(col_map, "sourcecitation", 0)
     c_suri = get(col_map, "sourcearchiveuri", 0)
+    c_eg = get(col_map, "ecorecipesevidencegrade", 0)
+    c_ua = get(col_map, "ecorecipesuncertaintyaxis", 0)
+    c_gc = get(col_map, "ecorecipesgapclass", 0)
+    c_ck = get(col_map, "ecorecipescitationkey", 0)
+    c_edoi = get(col_map, "ecorecipesdoi", 0)
+    c_esrc = get(col_map, "ecorecipessource", 0)
+    c_enote = get(col_map, "ecorecipesnote", 0)
 
     extra_cols = Tuple{Int, Symbol}[]
     for (idx, h) in enumerate(headers)
@@ -1045,9 +1349,6 @@ function import_globi(
         t_rk = c_ttrk > 0 ? _cell_to_string(row[c_ttrk]) : ""
         t_pt = c_ttpt > 0 ? _split_pipe_list(row[c_ttpt]) : String[]
 
-        s_sym = _upsert_globi_taxon!(g, tid_to_sym, name_to_sym, s_tid, s_nm, s_rk, s_pt)
-        t_sym = _upsert_globi_taxon!(g, tid_to_sym, name_to_sym, t_tid, t_nm, t_rk, t_pt)
-
         rel_sym = _camel_to_snake(Symbol(raw_itype))
         _, default_ro = _globi_default_ro(rel_sym)
         ro_uri = c_itid > 0 ? _cell_to_string(row[c_itid]) : ""
@@ -1073,25 +1374,28 @@ function import_globi(
             v = _cell_to_string(row[c_date])
             isempty(v) || (eprops[:event_date] = v)
         end
+        ref_cit = ""
         if c_rcit > 0
-            v = _cell_to_string(row[c_rcit])
-            if !isempty(v)
-                eprops[:reference_citation] = v
-                push!(prov_cites, v)
+            ref_cit = _cell_to_string(row[c_rcit])
+            if !isempty(ref_cit)
+                eprops[:reference_citation] = ref_cit
+                push!(prov_cites, ref_cit)
             end
         end
+        ref_doi = ""
         if c_rdoi > 0
-            v = _cell_to_string(row[c_rdoi])
-            if !isempty(v)
-                eprops[:reference_doi] = v
-                push!(prov_cites, v)
+            ref_doi = _cell_to_string(row[c_rdoi])
+            if !isempty(ref_doi)
+                eprops[:reference_doi] = ref_doi
+                push!(prov_cites, ref_doi)
             end
         end
+        src_cit = ""
         if c_scit > 0
-            v = _cell_to_string(row[c_scit])
-            if !isempty(v)
-                eprops[:source_citation] = v
-                push!(prov_cites, v)
+            src_cit = _cell_to_string(row[c_scit])
+            if !isempty(src_cit)
+                eprops[:source_citation] = src_cit
+                push!(prov_cites, src_cit)
             end
         end
         if c_suri > 0
@@ -1106,12 +1410,72 @@ function import_globi(
             pval === nothing || (eprops[psym] = pval)
         end
 
+        row_prov::Union{Nothing, EntryProvenance} = nothing
+        if include_provenance
+            exp_grade = c_eg > 0 ? _parse_optional_grade(_cell_to_string(row[c_eg])) :
+                nothing
+            clean_doi = _extract_doi_from_strings(String[ref_doi])
+            if exp_grade !== nothing
+                axis = c_ua > 0 ? _parse_optional_axis(_cell_to_string(row[c_ua])) :
+                    :epistemic
+                gcls = c_gc > 0 ? _parse_optional_gap_class(_cell_to_string(row[c_gc])) :
+                    nothing
+                ckey = c_ck > 0 ? _cell_to_string(row[c_ck]) : ""
+                if isempty(ckey)
+                    ckey = !isempty(ref_cit) ? ref_cit :
+                        (!isempty(ref_doi) ? ref_doi : src_cit)
+                end
+                doi_s = c_edoi > 0 ? _cell_to_string(row[c_edoi]) : ""
+                isempty(doi_s) && (doi_s = clean_doi)
+                src_s = c_esrc > 0 ? _cell_to_string(row[c_esrc]) : ""
+                if isempty(src_s)
+                    src_s = !isempty(src_cit) ? src_cit :
+                        (!isempty(ref_cit) ? ref_cit : "GloBI interaction record")
+                end
+                note_s = c_enote > 0 ? _cell_to_string(row[c_enote]) : ""
+                row_prov = EntryProvenance(;
+                    grade = exp_grade,
+                    uncertainty_axis = axis,
+                    gap_class = gcls,
+                    citation_key = ckey,
+                    doi = doi_s,
+                    source = src_s,
+                    note = note_s,
+                )
+            elseif !isempty(ref_doi) || !isempty(ref_cit) || !isempty(src_cit)
+                ckey = !isempty(ref_cit) ? ref_cit : (!isempty(ref_doi) ? ref_doi : src_cit)
+                src_s = !isempty(src_cit) ? src_cit :
+                    (!isempty(ref_cit) ? ref_cit : "GloBI interaction record")
+                row_prov = EntryProvenance(;
+                    grade = :empirical,
+                    uncertainty_axis = :epistemic,
+                    citation_key = ckey,
+                    doi = clean_doi,
+                    source = src_s,
+                    note = "Imported from GloBI biotic interaction record with citation/DOI",
+                )
+            else
+                row_prov = EntryProvenance(;
+                    grade = :knowledge_gap,
+                    uncertainty_axis = :epistemic,
+                    gap_class = :observational_proxy,
+                    citation_key = "GloBIUnattributed",
+                    doi = "",
+                    source = "GloBI interaction record (missing citation/DOI)",
+                    note = "GloBI interaction lacks referenceDoi, referenceCitation, and sourceCitation",
+                )
+            end
+        end
+
+        s_sym = _upsert_globi_taxon!(g, tid_to_sym, name_to_sym, s_tid, s_nm, s_rk, s_pt, row_prov)
+        t_sym = _upsert_globi_taxon!(g, tid_to_sym, name_to_sym, t_tid, t_nm, t_rk, t_pt, row_prov)
+
         existing_idx = get(g.edge_index, (s_sym, rel_sym, t_sym), 0)
         if existing_idx != 0
             old_count = Int(get(g.edges[existing_idx].properties, :observation_count, 1))
             eprops[:observation_count] = old_count + 1
         end
-        add_relation!(g, s_sym, rel_sym, t_sym; properties = eprops)
+        add_relation!(g, s_sym, rel_sym, t_sym; properties = eprops, provenance = row_prov)
     end
 
     g.schema = _build_dynamic_schema(name, g, "https://globalbioticinteractions.org/terms/")
@@ -1140,14 +1504,19 @@ end
 Serialize directed ecological interactions from `g` (optionally filtered to `relations`)
 into a canonical Global Biotic Interactions (GloBI; Poelen et al. 2014) TSV string,
 mapping ecological relations to camelCase `interactionTypeName` values and standard OBO
-Relations Ontology (`RO_*`) `interactionTypeId` URIs with lossless round-trip support via
-[`import_globi`](@ref).
+Relations Ontology (`RO_*`) `interactionTypeId` URIs with lossless per-entry
+[`EntryProvenance`](@ref) round-trip support via [`import_globi`](@ref).
 """
 function export_globi(
         g::EcoKnowledgeGraph;
         relations = nothing,
     )::String
     rel_filter = relations === nothing ? nothing : Set{Symbol}(Symbol(r) for r in relations)
+    selected_edges = EcoEdge[
+        e for e in g.edges if (rel_filter === nothing || e.relation in rel_filter)
+    ]
+    has_prov = any(e -> e.provenance !== nothing, selected_edges)
+
     header = String[
         "sourceTaxonId",
         "sourceTaxonName",
@@ -1168,11 +1537,22 @@ function export_globi(
         "sourceCitation",
         "sourceArchiveURI",
     ]
+    if has_prov
+        append!(
+            header,
+            String[
+                "ecorecipesEvidenceGrade",
+                "ecorecipesUncertaintyAxis",
+                "ecorecipesGapClass",
+                "ecorecipesCitationKey",
+                "ecorecipesNote",
+            ],
+        )
+    end
     io = IOBuffer()
     println(io, join(header, '\t'))
 
-    for e in g.edges
-        rel_filter !== nothing && !(e.relation in rel_filter) && continue
+    for e in selected_edges
         s_ent = g.entities[e.subject]
         o_ent = g.entities[e.object]
 
@@ -1190,6 +1570,20 @@ function export_globi(
         o_trk = string(get(o_ent.properties, :taxon_rank, ""))
         o_tpt = _format_tsv_value(get(o_ent.properties, :taxon_path_names, ""))
 
+        p = e.provenance
+        ref_cit_val = get(e.properties, :reference_citation, nothing)
+        if ref_cit_val === nothing && p !== nothing
+            ref_cit_val = p.citation_key
+        end
+        ref_doi_val = get(e.properties, :reference_doi, nothing)
+        if ref_doi_val === nothing && p !== nothing
+            ref_doi_val = p.doi
+        end
+        src_cit_val = get(e.properties, :source_citation, nothing)
+        if src_cit_val === nothing && p !== nothing
+            src_cit_val = p.source
+        end
+
         fields = String[
             _escape_tsv_field(s_tid),
             _escape_tsv_field(s_tnm),
@@ -1205,11 +1599,25 @@ function export_globi(
             _format_tsv_value(get(e.properties, :decimal_latitude, "")),
             _format_tsv_value(get(e.properties, :decimal_longitude, "")),
             _format_tsv_value(get(e.properties, :event_date, "")),
-            _format_tsv_value(get(e.properties, :reference_citation, "")),
-            _format_tsv_value(get(e.properties, :reference_doi, "")),
-            _format_tsv_value(get(e.properties, :source_citation, "")),
+            _format_tsv_value(ref_cit_val === nothing ? "" : ref_cit_val),
+            _format_tsv_value(ref_doi_val === nothing ? "" : ref_doi_val),
+            _format_tsv_value(src_cit_val === nothing ? "" : src_cit_val),
             _format_tsv_value(get(e.properties, :source_archive_uri, "")),
         ]
+        if has_prov
+            if p === nothing
+                append!(fields, String["", "", "", "", ""])
+            else
+                push!(fields, _escape_tsv_field(String(p.grade)))
+                push!(fields, _escape_tsv_field(String(p.uncertainty_axis)))
+                push!(
+                    fields,
+                    p.gap_class === nothing ? "" : _escape_tsv_field(String(p.gap_class)),
+                )
+                push!(fields, _escape_tsv_field(p.citation_key))
+                push!(fields, _escape_tsv_field(p.note))
+            end
+        end
         println(io, join(fields, '\t'))
     end
 

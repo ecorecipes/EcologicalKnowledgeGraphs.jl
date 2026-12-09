@@ -1,6 +1,6 @@
 name = "EcologicalKnowledgeGraphs"
 uuid = "35b5beb2-7309-4924-8a38-ba25f0a14f42"
-version = "0.1.1"
+version = "0.1.2"
 authors = ["Simon Frost <sdwfrost@gmail.com>"]
 
 [deps]

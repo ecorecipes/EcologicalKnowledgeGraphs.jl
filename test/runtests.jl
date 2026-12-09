@@ -7,6 +7,7 @@ using Test
     include("test_extension_stubs.jl")
 
     include("test_core_graph_tabular_validation_queries.jl")
+    include("test_provenance.jl")
     include("test_datalog_problog_bbnet_export.jl")
     include("test_importers.jl")
     include("test_ta1_datasets.jl")

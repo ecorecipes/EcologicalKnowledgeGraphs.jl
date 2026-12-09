@@ -3,6 +3,39 @@
 All notable changes to `EcologicalKnowledgeGraphs.jl` are documented in this file.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.1.2] - 2026-12-09
+
+### Added
+
+- Structured, auditable **per-entry scientific provenance** (`src/provenance.jl` and
+  `src/provenance_audit.jl`) grounded directly in `ModelProvenance`'s controlled
+  vocabularies (`VALID_EVIDENCE_GRADES`, `VALID_UNCERTAINTY_AXES`, `VALID_GAP_CLASSES`):
+  - Immutable `EntryProvenance` attached optionally to every `EcoEntity` and `EcoEdge`
+    (with 100% backward-compatible constructors, `entity_provenance`, `edge_provenance`,
+    `set_entity_provenance!`, `set_edge_provenance!`, and `TableMapping` /
+    `ingest_table!` support via `default_provenance` and per-row `provenance_col`).
+  - Per-entry completeness auditing via `ProvenanceAudit`, `provenance_audit`,
+    `assert_complete_provenance`, and `Tables.jl`-compatible `provenance_summary_table`,
+    plus opt-in `require_provenance::Bool` enforcement on `EcoSchema` and
+    `ValidationSchema`.
+  - Conservative weakest-premise grade propagation in `materialize_datalog!` and
+    provenance preservation across `copy`, `subgraph`, and `BBNetModel` / `bbnet_to_kg`.
+- 100% entity- and edge-level `EntryProvenance` coverage (with `require_provenance = true`)
+  across all 9 built-in ecological knowledge graphs (`marine_food_web_kg`,
+  `ash_dieback_kg`, `bbnet_to_kg(rocky_shore_bbnet())` / `bbnet_to_kg(mpa_bbnet())`,
+  `oak_woodland_kg`, `flowering_and_seed_kg`, `shield_amphibian_holobiont_kg`,
+  `pollinator_multistressor_kg`, `futuremoss_peatland_kg`, and `marram_dune_kg`),
+  transparently distinguishing curated database facts (`:empirical`, `:meta_analysis`),
+  cross-taxon/in-vitro transfers (`:proxy_taxon`), qualitative expert matrices
+  (`:expert_elicitation`), and illustrative surveys or hypothetical interventions
+  (`:knowledge_gap`).
+- Lossless per-entry provenance round-tripping in `import_kgx` / `export_kgx`
+  (`ecorecipes_evidence_grade`, `ecorecipes_gap_class`, `ecorecipes_citation_key`,
+  `ecorecipes_doi`, plus Biolink `knowledge_level` mapping) and `import_globi` /
+  `export_globi`, plus per-entity and per-edge W3C PROV-O emission (`prov:wasDerivedFrom`,
+  `eco:evidenceGrade`, `eco:uncertaintyAxis`, `eco:gapClass`, `eco:doi`,
+  `eco:citationKey`) in `export_prov_o`, `export_turtle`, and `export_jsonld`.
+
 ## [0.1.1] - 2026-12-09
 
 ### Added

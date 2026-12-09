@@ -18,6 +18,11 @@ DOT export.
   [`has_entity`](@ref), [`has_relation`](@ref), [`neighbors`](@ref),
   [`predecessors`](@ref), [`subgraph`](@ref), [`graph_summary`](@ref),
   [`entity_profile`](@ref).
+- **Per-Entry Scientific Provenance & Auditing:** [`EntryProvenance`](@ref),
+  [`ProvenanceAudit`](@ref), [`entity_provenance`](@ref), [`edge_provenance`](@ref),
+  [`set_entity_provenance!`](@ref), [`set_edge_provenance!`](@ref),
+  [`provenance_audit`](@ref), [`assert_complete_provenance`](@ref),
+  [`provenance_summary_table`](@ref).
 - **Tabular Survey Ingestion & Open-Interchange I/O:** [`ColumnBinding`](@ref),
   [`EntityRefCol`](@ref), [`PropertyCol`](@ref), [`TableMapping`](@ref),
   [`IngestionReport`](@ref), [`ingest_table!`](@ref), [`export_entity_table`](@ref),
@@ -65,12 +70,18 @@ module EcologicalKnowledgeGraphs
 using Datalog: Datalog
 using EcologicalInterfaces: EcologicalInterfaces
 using ModelProvenance: CommitmentLedger, ConceptualCommitment, EvidenceLedger,
-    KnowledgeGap, LiteratureParameter
+    KnowledgeGap, LiteratureParameter, VALID_EVIDENCE_GRADES, VALID_GAP_CLASSES,
+    VALID_UNCERTAINTY_AXES
 using ProbLog: ProbLog
 using Tables: Tables
 
 # Typed errors
 export KGError, KGSchemaError, KGValidationError, MissingKGExtensionError
+
+# Per-entry scientific provenance & completeness auditing
+export EntryProvenance, ProvenanceAudit
+export entity_provenance, edge_provenance, set_entity_provenance!, set_edge_provenance!,
+    provenance_audit, assert_complete_provenance, provenance_summary_table
 
 # Schema & core knowledge graph
 export EntitySpec, RelationSpec, PropertySpec, EcoSchema
@@ -121,7 +132,10 @@ export export_turtle, export_ntriples, export_jsonld, export_prov_o, to_dot
 export kg_decision_problem, to_causal_loop_diagram, to_ranked_causal_loop_diagram,
     to_boolean_network, to_signed_ranked_network, to_bayesian_network
 
+include("errors.jl")
+include("provenance.jl")
 include("graph.jl")
+include("provenance_audit.jl")
 include("tabular.jl")
 include("validation.jl")
 include("queries.jl")

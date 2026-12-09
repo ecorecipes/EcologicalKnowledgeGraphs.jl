@@ -6,11 +6,13 @@
                node_ids::AbstractVector{Symbol},
                node_labels::AbstractVector{<:AbstractString},
                node_kinds::AbstractVector{Symbol},
-               interaction_matrix::AbstractMatrix{<:Union{Nothing, Integer}})
+               interaction_matrix::AbstractMatrix{<:Union{Nothing, Integer}};
+               entry_provenance::Union{Nothing, EntryProvenance} = nothing)
 
 Structured representation of a Stafford et al. (2015) `bbnet` ecological interaction
 network with integer interaction weights strictly in `-4:4` (negative = suppression,
-positive = facilitation, `0` = confirmed neutral, `nothing` = absent link).
+positive = facilitation, `0` = confirmed neutral, `nothing` = absent link), optionally
+carrying per-entry [`EntryProvenance`](@ref) metadata propagated by [`bbnet_to_kg`](@ref).
 
 `interaction_matrix[i, j]` encodes the directed effect of source node `i` on target node
 `j`, matching the `[src, dst]` convention of Stafford et al. (2015) and
@@ -22,13 +24,15 @@ struct BBNetModel
     node_labels::Vector{String}
     node_kinds::Vector{Symbol}
     interaction_matrix::Matrix{Union{Nothing, Int}}
+    entry_provenance::Union{Nothing, EntryProvenance}
 
     function BBNetModel(
             name::Symbol,
             node_ids::AbstractVector{Symbol},
             node_labels::AbstractVector{<:AbstractString},
             node_kinds::AbstractVector{Symbol},
-            interaction_matrix::AbstractMatrix,
+            interaction_matrix::AbstractMatrix;
+            entry_provenance::Union{Nothing, EntryProvenance} = nothing,
         )
         ids = Symbol[id for id in node_ids]
         labels = String[String(l) for l in node_labels]
@@ -66,7 +70,7 @@ struct BBNetModel
                 )
             end
         end
-        return new(name, ids, labels, kinds, mat)
+        return new(name, ids, labels, kinds, mat, entry_provenance)
     end
 end
 
@@ -356,7 +360,8 @@ function EcologicalInterfaces.with_parameters(prob::BBNetProblem, theta)::BBNetP
         prob.model.node_ids,
         prob.model.node_labels,
         prob.model.node_kinds,
-        new_mat,
+        new_mat;
+        entry_provenance = prob.model.entry_provenance,
     )
     return BBNetProblem(new_model, new_priors; iterations = new_iters)
 end
@@ -501,7 +506,8 @@ function acyclic_bbnet(
         model.node_ids,
         model.node_labels,
         model.node_kinds,
-        mat,
+        mat;
+        entry_provenance = model.entry_provenance,
     )
     return out_model, dropped
 end
@@ -509,7 +515,9 @@ end
 # ─── KG & Sign-Corrected ProbLog Lowering ─────────────────────────────────────
 
 """
-    bbnet_to_kg(model::BBNetModel) -> EcoKnowledgeGraph
+    bbnet_to_kg(model::BBNetModel;
+                entry_provenance::Union{Nothing, EntryProvenance} = nothing)
+        -> EcoKnowledgeGraph
 
 Convert a [`BBNetModel`](@ref) into a schema-validated [`EcoKnowledgeGraph`](@ref) with:
 - `:Node` entities carrying `:role` properties,
@@ -518,9 +526,30 @@ Convert a [`BBNetModel`](@ref) into a schema-validated [`EcoKnowledgeGraph`](@re
 - direct `:interacts_with`, `:facilitates` (`w > 0`), and `:suppresses` (`w < 0`) edges so
   multi-hop path queries and Datalog rules run directly without boilerplate.
 
-The attached [`EcoSchema`](@ref) enforces `-4 <= weight <= 4` via [`validate_graph`](@ref).
+Every entity and edge receives `entry_provenance` (falling back to `model.entry_provenance`,
+or an explicit `:expert_elicitation` Stafford et al. (2015) `-4..+4` provenance record).
+The attached [`EcoSchema`](@ref) enforces `-4 <= weight <= 4` and complete per-entry
+provenance (`require_provenance = true`) via [`validate_graph`](@ref).
 """
-function bbnet_to_kg(model::BBNetModel)::EcoKnowledgeGraph
+function bbnet_to_kg(
+        model::BBNetModel;
+        entry_provenance::Union{Nothing, EntryProvenance} = nothing,
+    )::EcoKnowledgeGraph
+    prov = if entry_provenance !== nothing
+        entry_provenance
+    elseif model.entry_provenance !== nothing
+        model.entry_provenance
+    else
+        EntryProvenance(;
+            grade = :expert_elicitation,
+            uncertainty_axis = :epistemic,
+            citation_key = "StaffordEtAl2015",
+            doi = "10.1111/2041-210X.12411",
+            source = "BBNetModel :$(model.name) (-4..+4 qualitative interaction matrix)",
+            note = "Expert-elicited qualitative interaction scores on Stafford et al. (2015) -4..+4 ordinal scale",
+        )
+    end
+
     schema = EcoSchema(
         Symbol(model.name, :_schema),
         EntitySpec[
@@ -546,6 +575,7 @@ function bbnet_to_kg(model::BBNetModel)::EcoKnowledgeGraph
             ),
         ];
         base_iri = "https://ecorecipes.org/kg/$(model.name)/",
+        require_provenance = true,
     )
 
     g = EcoKnowledgeGraph(model.name; schema = schema)
@@ -557,6 +587,7 @@ function bbnet_to_kg(model::BBNetModel)::EcoKnowledgeGraph
             :Node;
             label = model.node_labels[i],
             properties = Dict{Symbol, Any}(:role => model.node_kinds[i]),
+            provenance = prov,
         )
     end
 
@@ -575,20 +606,36 @@ function bbnet_to_kg(model::BBNetModel)::EcoKnowledgeGraph
             :Interaction;
             label = "$(model.node_labels[i]) -> $(model.node_labels[j]) ($(w))",
             properties = Dict{Symbol, Any}(:weight => w, :direction => dir_str),
+            provenance = prov,
         )
-        add_relation!(g, iid, :from_node, src)
-        add_relation!(g, iid, :to_node, dst)
+        add_relation!(g, iid, :from_node, src; provenance = prov)
+        add_relation!(g, iid, :to_node, dst; provenance = prov)
         add_relation!(
             g,
             src,
             :interacts_with,
             dst;
             properties = Dict{Symbol, Any}(:weight => w, :direction => dir_str),
+            provenance = prov,
         )
         if w > 0
-            add_relation!(g, src, :facilitates, dst; properties = Dict{Symbol, Any}(:weight => w))
+            add_relation!(
+                g,
+                src,
+                :facilitates,
+                dst;
+                properties = Dict{Symbol, Any}(:weight => w),
+                provenance = prov,
+            )
         elseif w < 0
-            add_relation!(g, src, :suppresses, dst; properties = Dict{Symbol, Any}(:weight => w))
+            add_relation!(
+                g,
+                src,
+                :suppresses,
+                dst;
+                properties = Dict{Symbol, Any}(:weight => w),
+                provenance = prov,
+            )
         end
     end
 

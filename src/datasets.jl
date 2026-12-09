@@ -54,7 +54,21 @@ function rocky_shore_bbnet()::BBNetModel
         nothing   nothing  nothing  nothing  nothing  nothing  nothing  nothing  nothing; # Coralline Algae
         nothing   nothing  nothing  nothing  nothing  nothing  nothing  nothing  nothing; # Fucoid Algae
     ]
-    return BBNetModel(:rocky_shore, node_ids, node_labels, node_kinds, mat)
+    return BBNetModel(
+        :rocky_shore,
+        node_ids,
+        node_labels,
+        node_kinds,
+        mat;
+        entry_provenance = EntryProvenance(;
+            grade = :expert_elicitation,
+            uncertainty_axis = :epistemic,
+            citation_key = "StaffordEtAl2015",
+            doi = "10.1111/2041-210X.12411",
+            source = "Stafford et al. (2015) Methods in Ecology and Evolution (bbnet::my_BBN)",
+            note = "Expert-elicited qualitative rocky shore intertidal interaction scores on -4..+4 ordinal scale",
+        ),
+    )
 end
 
 """
@@ -136,7 +150,21 @@ function mpa_bbnet()::BBNetModel
         3        nothing nothing nothing nothing nothing 3       3       3       nothing nothing; # Algae
         nothing  nothing nothing nothing nothing nothing nothing nothing nothing nothing nothing; # Revenue
     ]
-    return BBNetModel(:mpa_management, node_ids, node_labels, node_kinds, mat)
+    return BBNetModel(
+        :mpa_management,
+        node_ids,
+        node_labels,
+        node_kinds,
+        mat;
+        entry_provenance = EntryProvenance(;
+            grade = :expert_elicitation,
+            uncertainty_axis = :epistemic,
+            citation_key = "StaffordEtAl2015",
+            doi = "10.1111/2041-210X.12411",
+            source = "Stafford et al. (2015) Methods in Ecology and Evolution (bbnet::MPANetwork)",
+            note = "Expert-elicited qualitative Marine Protected Area socio-ecological interaction scores on -4..+4 ordinal scale",
+        ),
+    )
 end
 
 """
@@ -227,6 +255,7 @@ function marine_food_web_kg()::EcoKnowledgeGraph
             PropertySpec(:date, :Observation, String; required = true),
         ];
         base_iri = "https://ecorecipes.org/kg/marine/",
+        require_provenance = true,
     )
 
     ev_ledger = EvidenceLedger(
@@ -310,6 +339,73 @@ function marine_food_web_kg()::EcoKnowledgeGraph
         commitment_ledger = com_ledger,
     )
 
+    prov_trophic_cat = EntryProvenance(;
+        grade = :meta_analysis,
+        uncertainty_axis = :epistemic,
+        citation_key = "EstesPalmisano1974",
+        doi = "10.1126/science.185.4156.1058",
+        source = "Nearshore temperate marine trophic-cascade framework",
+        note = "Standard discrete trophic-level categories for coastal food-web aggregation",
+    )
+    prov_habitat = EntryProvenance(;
+        grade = :empirical,
+        uncertainty_axis = :epistemic,
+        citation_key = "EstesPalmisano1974",
+        doi = "10.1126/science.185.4156.1058",
+        source = "Temperate coastal and nearshore habitat typology",
+        note = "Broad intertidal and subtidal NE Atlantic habitat zones",
+    )
+    prov_species = EntryProvenance(;
+        grade = :empirical,
+        uncertainty_axis = :epistemic,
+        citation_key = "NEAtlanticMarineTaxonomy",
+        doi = "",
+        source = "NE Atlantic coastal marine fauna and flora reference traits",
+        note = "Representative NE Atlantic taxon identity, habitat affinity, and typical adult size",
+    )
+    prov_plankton_guild = EntryProvenance(;
+        grade = :proxy_taxon,
+        uncertainty_axis = :epistemic,
+        citation_key = "NEAtlanticMarineTaxonomy",
+        doi = "",
+        source = "Aggregated pelagic plankton functional group",
+        note = "Coarse multi-species functional guild standing in for individual planktonic taxa",
+    )
+    prov_orca_gap = EntryProvenance(;
+        grade = :knowledge_gap,
+        uncertainty_axis = :epistemic,
+        gap_class = :structural,
+        citation_key = "NEAtlanticMarineTaxonomy",
+        doi = "",
+        source = "NE Atlantic killer whale ecotype status",
+        note = "IUCN Data Deficient; NE Atlantic ecotype abundance and dietary specialization remain unresolved",
+    )
+    prov_kelp_urchin = EntryProvenance(;
+        grade = :proxy_taxon,
+        uncertainty_axis = :epistemic,
+        citation_key = "EstesPalmisano1974",
+        doi = "10.1126/science.185.4156.1058",
+        source = "Estes & Palmisano (1974) Science kelp-urchin grazing paradigm transferred to NE Atlantic",
+        note = "Temperate kelp-urchin trophic grazing interaction generalised across northern hemisphere reefs",
+    )
+    prov_foodweb_edge = EntryProvenance(;
+        grade = :expert_elicitation,
+        uncertainty_axis = :epistemic,
+        citation_key = "NEAtlanticFoodWebSynthesis",
+        doi = "",
+        source = "Qualitative NE Atlantic coastal food-web topology",
+        note = "Binary life-stage-aggregated trophic or competitive interaction used for structural reasoning",
+    )
+    prov_illustrative_survey = EntryProvenance(;
+        grade = :knowledge_gap,
+        uncertainty_axis = :mixed,
+        gap_class = :observational_proxy,
+        citation_key = "IllustrativeMarineSurvey",
+        doi = "",
+        source = "Illustrative synthetic Scottish east-coast survey table",
+        note = "Illustrative synthetic placeholder counts for St Andrews, Arbroath, Bell Rock, and Crail pending empirical field survey ingestion",
+    )
+
     for (tl, lbl) in [
             (:producer, "Producer"),
             (:primary_consumer, "Primary Consumer"),
@@ -317,7 +413,7 @@ function marine_food_web_kg()::EcoKnowledgeGraph
             (:tertiary_consumer, "Tertiary Consumer"),
             (:apex_predator, "Apex Predator"),
         ]
-        add_entity!(g, tl, :TrophicLevel; label = lbl)
+        add_entity!(g, tl, :TrophicLevel; label = lbl, provenance = prov_trophic_cat)
     end
 
     for (hid, desc) in [
@@ -333,6 +429,7 @@ function marine_food_web_kg()::EcoKnowledgeGraph
             :Habitat;
             label = replace(String(hid), '_' => ' '),
             properties = Dict{Symbol, Any}(:description => desc),
+            provenance = prov_habitat,
         )
     end
 
@@ -354,6 +451,15 @@ function marine_food_web_kg()::EcoKnowledgeGraph
     ]
 
     for (sid, cname, tl, status, sz, habs) in species_data
+        sp_prov = if sid === :orca
+            prov_orca_gap
+        elseif sid === :zooplankton || sid === :phytoplankton
+            prov_plankton_guild
+        else
+            prov_species
+        end
+        link_prov = (sid === :zooplankton || sid === :phytoplankton) ? prov_plankton_guild :
+            prov_species
         add_entity!(
             g,
             sid,
@@ -364,10 +470,11 @@ function marine_food_web_kg()::EcoKnowledgeGraph
                 :conservation_status => status,
                 :typical_size_cm => sz,
             ),
+            provenance = sp_prov,
         )
-        add_relation!(g, sid, :has_trophic_level, tl)
+        add_relation!(g, sid, :has_trophic_level, tl; provenance = link_prov)
         for h in habs
-            add_relation!(g, sid, :inhabits, h)
+            add_relation!(g, sid, :inhabits, h; provenance = link_prov)
         end
     end
 
@@ -392,11 +499,12 @@ function marine_food_web_kg()::EcoKnowledgeGraph
         :common_limpet => :coralline_algae,
     ]
     for (pred, prey) in food_web
-        add_relation!(g, pred, :feeds_on, prey)
+        eprov = pred === :sea_urchin ? prov_kelp_urchin : prov_foodweb_edge
+        add_relation!(g, pred, :feeds_on, prey; provenance = eprov)
     end
 
-    add_relation!(g, :blue_mussel, :competes_with, :barnacle)
-    add_relation!(g, :sea_urchin, :competes_with, :common_limpet)
+    add_relation!(g, :blue_mussel, :competes_with, :barnacle; provenance = prov_foodweb_edge)
+    add_relation!(g, :sea_urchin, :competes_with, :common_limpet; provenance = prov_foodweb_edge)
 
     surveys = [
         (id = 1, species = "blue_mussel", site = "St Andrews", count = 342, method = "quadrat", date = "2024-06-15"),
@@ -432,6 +540,7 @@ function marine_food_web_kg()::EcoKnowledgeGraph
             PropertyCol(:method, :method),
             PropertyCol(:date, :date),
         ],
+        default_provenance = prov_illustrative_survey,
     )
     ingest_table!(g, surveys, mapping; strict = true)
 
@@ -509,6 +618,7 @@ function ash_dieback_kg()::EcoKnowledgeGraph
             PropertySpec(:surveyor, :SurveyObservation, String; required = true),
         ];
         base_iri = "https://ecorecipes.org/kg/ashdieback/",
+        require_provenance = true,
     )
 
     ev_ledger = EvidenceLedger(
@@ -579,6 +689,64 @@ function ash_dieback_kg()::EcoKnowledgeGraph
         commitment_ledger = com_ledger,
     )
 
+    prov_ash_pathology = EntryProvenance(;
+        grade = :empirical,
+        uncertainty_axis = :epistemic,
+        citation_key = "MitchellEtAl2014",
+        doi = "10.1016/j.biocon.2014.04.019",
+        source = "Mitchell et al. (2014) Biological Conservation (AshEcol review)",
+        note = "Documented UK ash dieback causal pathology, symptoms, and host susceptibility",
+    )
+    prov_ash_resistance = EntryProvenance(;
+        grade = :empirical,
+        uncertainty_axis = :epistemic,
+        citation_key = "StocksEtAl2019",
+        doi = "10.1038/s41559-019-1036-6",
+        source = "Stocks et al. (2019) Nature Ecology & Evolution; Mitchell et al. (2014)",
+        note = "Differential Fraxinus host resistance to Hymenoscyphus fraxineus",
+    )
+    prov_secondary_armillaria = EntryProvenance(;
+        grade = :meta_analysis,
+        uncertainty_axis = :epistemic,
+        citation_key = "MitchellEtAl2014",
+        doi = "10.1016/j.biocon.2014.04.019",
+        source = "Mitchell et al. (2014) Biological Conservation",
+        note = "European and UK synthesis of secondary Armillaria colonisation in stressed ash stands",
+    )
+    prov_ash_replacement = EntryProvenance(;
+        grade = :meta_analysis,
+        uncertainty_axis = :epistemic,
+        citation_key = "MitchellEtAl2014",
+        doi = "10.1016/j.biocon.2014.04.019",
+        source = "Mitchell et al. (2014) AshEcol replacement tree assessment",
+        note = "Candidate UK replacement tree species evaluated for supporting ash-associated biodiversity",
+    )
+    prov_ash_assoc = EntryProvenance(;
+        grade = :empirical,
+        uncertainty_axis = :epistemic,
+        citation_key = "MitchellEtAl2014",
+        doi = "10.1016/j.biocon.2014.04.019",
+        source = "Mitchell et al. (2014) Biological Conservation (AshEcol 955-species context)",
+        note = "Curated UK ash-associated species host-specificity tier and conservation status",
+    )
+    prov_uk_woodland_site = EntryProvenance(;
+        grade = :empirical,
+        uncertainty_axis = :epistemic,
+        citation_key = "UKWoodlandGazetteer",
+        doi = "",
+        source = "UK and Irish woodland geographic coordinates",
+        note = "Real UK/Irish woodland locations serving as spatial anchors for surveillance records",
+    )
+    prov_illustrative_ash_survey = EntryProvenance(;
+        grade = :knowledge_gap,
+        uncertainty_axis = :mixed,
+        gap_class = :observational_proxy,
+        citation_key = "IllustrativeAshSurvey",
+        doi = "",
+        source = "Illustrative synthetic 2023-2024 UK ash survey table",
+        note = "Illustrative synthetic placeholder survey counts, crown-loss percentages, and surveyor records pending empirical Forest Research plot data ingestion",
+    )
+
     add_entity!(
         g,
         :hymenoscyphus_fraxineus,
@@ -588,6 +756,7 @@ function ash_dieback_kg()::EcoKnowledgeGraph
             :common_name => "Ash dieback fungus",
             :latin_name => "Hymenoscyphus fraxineus",
         ),
+        provenance = prov_ash_pathology,
     )
     add_entity!(
         g,
@@ -598,6 +767,7 @@ function ash_dieback_kg()::EcoKnowledgeGraph
             :common_name => "Honey fungus",
             :latin_name => "Armillaria mellea",
         ),
+        provenance = prov_secondary_armillaria,
     )
 
     for (tid, cname, lname, spec) in [
@@ -605,6 +775,7 @@ function ash_dieback_kg()::EcoKnowledgeGraph
             (:fraxinus_angustifolia, "Narrow-leaved Ash", "Fraxinus angustifolia", "primary"),
             (:fraxinus_ornus, "Manna Ash", "Fraxinus ornus", "resistant"),
         ]
+        tprov = spec == "resistant" ? prov_ash_resistance : prov_ash_pathology
         add_entity!(
             g,
             tid,
@@ -615,10 +786,17 @@ function ash_dieback_kg()::EcoKnowledgeGraph
                 :latin_name => lname,
                 :host_specificity => spec,
             ),
+            provenance = tprov,
         )
-        add_relation!(g, :hymenoscyphus_fraxineus, :affects, tid)
+        add_relation!(g, :hymenoscyphus_fraxineus, :affects, tid; provenance = tprov)
     end
-    add_relation!(g, :armillaria_mellea, :secondary_pathogen, :fraxinus_excelsior)
+    add_relation!(
+        g,
+        :armillaria_mellea,
+        :secondary_pathogen,
+        :fraxinus_excelsior;
+        provenance = prov_secondary_armillaria,
+    )
 
     for (tid, cname, lname) in [
             (:quercus_robur, "Pedunculate Oak", "Quercus robur"),
@@ -633,8 +811,15 @@ function ash_dieback_kg()::EcoKnowledgeGraph
             :TreeSpecies;
             label = cname,
             properties = Dict{Symbol, Any}(:common_name => cname, :latin_name => lname),
+            provenance = prov_ash_assoc,
         )
-        add_relation!(g, tid, :replacement_for, :fraxinus_excelsior)
+        add_relation!(
+            g,
+            tid,
+            :replacement_for,
+            :fraxinus_excelsior;
+            provenance = prov_ash_replacement,
+        )
     end
 
     for (stg, desc) in [
@@ -650,6 +835,7 @@ function ash_dieback_kg()::EcoKnowledgeGraph
             :DiseaseStage;
             label = String(stg),
             properties = Dict{Symbol, Any}(:description => desc),
+            provenance = prov_ash_pathology,
         )
     end
 
@@ -661,12 +847,30 @@ function ash_dieback_kg()::EcoKnowledgeGraph
             :epicormic_growth,
             :basal_lesion,
         ]
-        add_entity!(g, sym, :Symptom; label = replace(String(sym), '_' => ' '))
-        add_relation!(g, :hymenoscyphus_fraxineus, :causes, sym)
+        add_entity!(
+            g,
+            sym,
+            :Symptom;
+            label = replace(String(sym), '_' => ' '),
+            provenance = prov_ash_pathology,
+        )
+        add_relation!(
+            g,
+            :hymenoscyphus_fraxineus,
+            :causes,
+            sym;
+            provenance = prov_ash_pathology,
+        )
     end
 
     for st in [:critical, :endangered, :vulnerable, :least_concern]
-        add_entity!(g, st, :ConservationStatus; label = replace(String(st), '_' => ' '))
+        add_entity!(
+            g,
+            st,
+            :ConservationStatus;
+            label = replace(String(st), '_' => ' '),
+            provenance = prov_ash_assoc,
+        )
     end
 
     associated = [
@@ -697,9 +901,10 @@ function ash_dieback_kg()::EcoKnowledgeGraph
                 :taxon_group => grp,
                 :host_specificity => spec,
             ),
+            provenance = prov_ash_assoc,
         )
-        add_relation!(g, sp_id, :depends_on, :fraxinus_excelsior)
-        add_relation!(g, sp_id, :has_status, status)
+        add_relation!(g, sp_id, :depends_on, :fraxinus_excelsior; provenance = prov_ash_assoc)
+        add_relation!(g, sp_id, :has_status, status; provenance = prov_ash_assoc)
     end
 
     sites = [
@@ -725,6 +930,7 @@ function ash_dieback_kg()::EcoKnowledgeGraph
                 :longitude => lon,
                 :grid_ref => gref,
             ),
+            provenance = prov_uk_woodland_site,
         )
     end
 
@@ -758,6 +964,7 @@ function ash_dieback_kg()::EcoKnowledgeGraph
             PropertyCol(:survey_date, :date),
             PropertyCol(:surveyor, :surveyor),
         ],
+        default_provenance = prov_illustrative_ash_survey,
     )
     ingest_table!(g, surveys, mapping; strict = true)
 

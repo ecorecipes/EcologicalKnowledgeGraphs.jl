@@ -4,7 +4,7 @@ message: >-
   the metadata below.
 title: "EcologicalKnowledgeGraphs.jl: Typed ecological knowledge graphs, SHACL-style validation, stratified Datalog reasoning, exact ProbLog cascades, and Stafford bbnet triangulation"
 type: software
-version: 0.1.1
+version: 0.1.2
 license: MIT
 repository-code: "https://github.com/ecorecipes/EcologicalKnowledgeGraphs.jl"
 url: "https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/"

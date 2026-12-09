@@ -65,10 +65,16 @@ end
                  id_prefix::AbstractString = "",
                  label_col::Union{Nothing, Symbol} = nothing,
                  relations::AbstractVector{EntityRefCol} = EntityRefCol[],
-                 properties::AbstractVector{<:PropertyCol} = PropertyCol[])
+                 properties::AbstractVector{<:PropertyCol} = PropertyCol[],
+                 default_provenance::Union{Nothing, EntryProvenance} = nothing,
+                 provenance_col::Union{Nothing, Symbol} = nothing)
 
 Declarative mapping specifying how rows of any `Tables.jl`-compatible table are ingested
 into an [`EcoKnowledgeGraph`](@ref) via [`ingest_table!`](@ref).
+
+When `provenance_col` is supplied, per-row [`EntryProvenance`](@ref) values in that column
+are attached to the ingested entity and its outgoing relations; rows with `missing`/`nothing`
+(or mappings without `provenance_col`) fall back to `default_provenance`.
 """
 struct TableMapping
     entity_kind::Symbol
@@ -77,6 +83,8 @@ struct TableMapping
     label_col::Union{Nothing, Symbol}
     relations::Vector{EntityRefCol}
     properties::Vector{PropertyCol}
+    default_provenance::Union{Nothing, EntryProvenance}
+    provenance_col::Union{Nothing, Symbol}
     function TableMapping(
             entity_kind::Symbol,
             id_col::Symbol;
@@ -84,6 +92,8 @@ struct TableMapping
             label_col::Union{Nothing, Symbol} = nothing,
             relations::AbstractVector{EntityRefCol} = EntityRefCol[],
             properties::AbstractVector{<:PropertyCol} = PropertyCol[],
+            default_provenance::Union{Nothing, EntryProvenance} = nothing,
+            provenance_col::Union{Nothing, Symbol} = nothing,
         )
         return new(
             entity_kind,
@@ -92,6 +102,8 @@ struct TableMapping
             label_col,
             EntityRefCol[r for r in relations],
             PropertyCol[p for p in properties],
+            default_provenance,
+            provenance_col,
         )
     end
 end
@@ -142,20 +154,24 @@ end
 
 """
     ingest_table!(g::EcoKnowledgeGraph, table, mapping::TableMapping;
-                  strict::Bool = false) -> IngestionReport
+                  strict::Bool = false,
+                  default_provenance::Union{Nothing, EntryProvenance} = nothing)
+        -> IngestionReport
 
 Ingest any `Tables.jl`-compatible `table` (such as a `Vector{<:NamedTuple}`, column
 `NamedTuple`, or `DataFrame`) into `g` according to `mapping`.
 
 Cell values equal to `missing` or `nothing` are skipped gracefully (and counted in
 `skipped_missing`) so incomplete survey rows can be audited downstream by
-[`validate_graph`](@ref).
+[`validate_graph`](@ref). Per-row provenance from `mapping.provenance_col` takes precedence
+over `default_provenance`, which in turn overrides `mapping.default_provenance`.
 """
 function ingest_table!(
         g::EcoKnowledgeGraph,
         table,
         mapping::TableMapping;
         strict::Bool = false,
+        default_provenance::Union{Nothing, EntryProvenance} = nothing,
     )::IngestionReport
     rows_iter = Tables.rows(table)
     n_rows = 0
@@ -163,6 +179,9 @@ function ingest_table!(
     n_rel_before = length(g.edges)
     props_set = 0
     skipped = 0
+    fallback_prov = default_provenance !== nothing ?
+        default_provenance :
+        mapping.default_provenance
 
     for row in rows_iter
         n_rows += 1
@@ -182,7 +201,28 @@ function ingest_table!(
             String(eid)
         end
 
-        add_entity!(g, eid, mapping.entity_kind; label = lbl, strict = strict)
+        row_prov::Union{Nothing, EntryProvenance} = fallback_prov
+        if mapping.provenance_col !== nothing
+            raw_prov = Tables.getcolumn(row, mapping.provenance_col)
+            if raw_prov isa EntryProvenance
+                row_prov = raw_prov
+            elseif raw_prov !== missing && raw_prov !== nothing
+                throw(
+                    KGSchemaError(
+                        "Row $(n_rows) provenance column :$(mapping.provenance_col) must hold EntryProvenance, nothing, or missing; got $(typeof(raw_prov))",
+                    ),
+                )
+            end
+        end
+
+        add_entity!(
+            g,
+            eid,
+            mapping.entity_kind;
+            label = lbl,
+            provenance = row_prov,
+            strict = strict,
+        )
 
         for pcol in mapping.properties
             val = Tables.getcolumn(row, pcol.column)
@@ -209,6 +249,7 @@ function ingest_table!(
                         target_id,
                         rcol.target_kind;
                         label = string(val),
+                        provenance = row_prov,
                         strict = strict,
                     )
                 else
@@ -219,7 +260,14 @@ function ingest_table!(
                     )
                 end
             end
-            add_relation!(g, eid, rcol.relation, target_id; strict = strict)
+            add_relation!(
+                g,
+                eid,
+                rcol.relation,
+                target_id;
+                provenance = row_prov,
+                strict = strict,
+            )
         end
     end
 

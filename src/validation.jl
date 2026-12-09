@@ -113,28 +113,41 @@ struct NodeShape
 end
 
 """
-    ValidationSchema(shapes::AbstractVector{NodeShape})
+    ValidationSchema(shapes::AbstractVector{NodeShape};
+                     require_provenance::Bool = false)
 
 Collection of [`NodeShape`](@ref) data contracts evaluated against an
-[`EcoKnowledgeGraph`](@ref) by [`validate_graph`](@ref).
+[`EcoKnowledgeGraph`](@ref) by [`validate_graph`](@ref). When `require_provenance == true`,
+[`validate_graph`](@ref) additionally requires every entity and every directed edge to
+carry a non-`nothing` [`EntryProvenance`](@ref).
 """
 struct ValidationSchema
     shapes::Vector{NodeShape}
-    function ValidationSchema(shapes::AbstractVector{NodeShape})
-        return new(NodeShape[s for s in shapes])
+    require_provenance::Bool
+    function ValidationSchema(
+            shapes::AbstractVector{NodeShape};
+            require_provenance::Bool = false,
+        )
+        return new(NodeShape[s for s in shapes], require_provenance)
     end
 end
 
 """
-    validation_schema(schema::EcoSchema) -> ValidationSchema
+    validation_schema(schema::EcoSchema;
+                      require_provenance::Bool = schema.require_provenance)
+        -> ValidationSchema
 
 Automatically derive a [`ValidationSchema`](@ref) from an [`EcoSchema`](@ref):
 - Every [`PropertySpec`](@ref) becomes a [`PropertyConstraint`](@ref) enforcing
   `required`, `value_type`, `min_value`, `max_value`, and `allowed_values`.
 - Every [`RelationSpec`](@ref) with a concrete `domain` and `range` becomes a
   [`RelationConstraint`](@ref) enforcing `target_kind = range`.
+- Inherits `require_provenance` from `schema.require_provenance` unless overridden.
 """
-function validation_schema(schema::EcoSchema)::ValidationSchema
+function validation_schema(
+        schema::EcoSchema;
+        require_provenance::Bool = schema.require_provenance,
+    )::ValidationSchema
     rels_by_kind = Dict{Symbol, Vector{RelationConstraint}}()
     props_by_kind = Dict{Symbol, Vector{PropertyConstraint}}()
 
@@ -179,7 +192,7 @@ function validation_schema(schema::EcoSchema)::ValidationSchema
             )
         end
     end
-    return ValidationSchema(shapes)
+    return ValidationSchema(shapes; require_provenance = require_provenance)
 end
 
 """
@@ -405,6 +418,37 @@ function validate_graph(
                         ent.properties[pc.property],
                     )
                 end
+            end
+        end
+    end
+
+    if vschema.require_provenance
+        for id in g.entity_order
+            ent = g.entities[id]
+            if ent.provenance === nothing
+                push!(
+                    violations,
+                    ValidationViolation(
+                        ent.id,
+                        ent.kind,
+                        :provenance,
+                        "Entity :$(ent.id) is missing required EntryProvenance",
+                    ),
+                )
+            end
+        end
+        for e in g.edges
+            if e.provenance === nothing
+                s_kind = g.entities[e.subject].kind
+                push!(
+                    violations,
+                    ValidationViolation(
+                        e.subject,
+                        s_kind,
+                        :provenance,
+                        "Edge (:$(e.subject) --:$(e.relation)--> :$(e.object)) is missing required EntryProvenance",
+                    ),
+                )
             end
         end
     end
