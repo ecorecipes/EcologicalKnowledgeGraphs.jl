@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: >-
+  If you use EcologicalKnowledgeGraphs.jl in research or software, please cite it using
+  the metadata below.
+title: "EcologicalKnowledgeGraphs.jl: Typed ecological knowledge graphs, SHACL-style validation, stratified Datalog reasoning, exact ProbLog cascades, and Stafford bbnet triangulation"
+type: software
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/ecorecipes/EcologicalKnowledgeGraphs.jl"
+url: "https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/"
+authors:
+  - family-names: Frost
+    given-names: Simon
+    email: sdwfrost@gmail.com
+abstract: >-
+  A pure-Julia, MIT-licensed, Catlab-free Julia 1.13 package for typed ecological
+  knowledge graphs. Combines schema-backed entity-relation-property graphs, Tables.jl
+  survey ingestion and export, declarative SHACL-inspired contract validation, multi-hop
+  property-path queries, stratified semi-naive Datalog reasoning with proof trees
+  (Datalog.jl), exact ROBDD probabilistic cascades and causal do-interventions
+  (ProbLog.jl), native Stafford et al. (2015) bbnet ecological interaction modeling with
+  sign-corrected probabilistic lowering, zero-dependency W3C Turtle, N-Triples, JSON-LD,
+  PROV-O, and GraphViz DOT export, and four optional weak-dependency extensions
+  (DecisionAnalysis.jl, CausalLoopDiagrams.jl, LogicalEcologicalNetworks.jl, and
+  BayesianNetworks.jl).
+keywords:
+  - ecological knowledge graphs
+  - food webs
+  - Datalog
+  - ProbLog
+  - Bayesian belief networks
+  - bbnet
+  - SHACL validation
+  - provenance
+  - Julia

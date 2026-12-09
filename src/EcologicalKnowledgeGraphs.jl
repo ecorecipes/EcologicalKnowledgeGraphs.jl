@@ -1,0 +1,112 @@
+"""
+    EcologicalKnowledgeGraphs
+
+Pure-Julia, MIT-licensed, `Catlab`-free Julia 1.13 package for typed ecological knowledge
+graphs, declarative SHACL-inspired data-contract validation, multi-hop path queries,
+stratified semi-naive `Datalog.jl` reasoning with derivation proof trees, exact ROBDD
+`ProbLog.jl` cascades and causal `do`-interventions, Stafford et al. (2015) `bbnet`
+triangulation, and zero-dependency W3C Turtle / N-Triples / JSON-LD / PROV-O / GraphViz
+DOT export.
+
+# Core Components
+
+- **Typed Knowledge Graph & Schema:** [`EntitySpec`](@ref), [`RelationSpec`](@ref),
+  [`PropertySpec`](@ref), [`EcoSchema`](@ref), [`EcoEntity`](@ref), [`EcoEdge`](@ref),
+  [`EcoKnowledgeGraph`](@ref), [`add_entity!`](@ref), [`add_entities!`](@ref),
+  [`add_relation!`](@ref), [`set_property!`](@ref), [`remove_entity!`](@ref),
+  [`remove_relation!`](@ref), [`entity`](@ref), [`entities`](@ref), [`relations`](@ref),
+  [`has_entity`](@ref), [`has_relation`](@ref), [`neighbors`](@ref),
+  [`predecessors`](@ref), [`subgraph`](@ref), [`graph_summary`](@ref),
+  [`entity_profile`](@ref).
+- **Tabular Survey Ingestion & Export:** [`ColumnBinding`](@ref), [`EntityRefCol`](@ref),
+  [`PropertyCol`](@ref), [`TableMapping`](@ref), [`IngestionReport`](@ref),
+  [`ingest_table!`](@ref), [`export_entity_table`](@ref), [`export_relation_table`](@ref).
+- **Declarative SHACL-Style Validation:** [`RelationConstraint`](@ref),
+  [`PropertyConstraint`](@ref), [`NodeShape`](@ref), [`ValidationSchema`](@ref),
+  [`validation_schema`](@ref), [`ValidationViolation`](@ref), [`ValidationReport`](@ref),
+  [`validate_graph`](@ref).
+- **Multi-Hop Path & Pattern Queries:** [`PathExpr`](@ref), [`EdgeStep`](@ref),
+  [`InvStep`](@ref), [`PlusPath`](@ref), [`StarPath`](@ref), [`SeqPath`](@ref),
+  [`AltPath`](@ref), [`inv_step`](@ref), [`one_or_more`](@ref), [`zero_or_more`](@ref),
+  [`path_seq`](@ref), [`path_alt`](@ref), [`path_query`](@ref), [`path_pairs`](@ref),
+  [`filter_entities`](@ref), [`aggregate_by`](@ref).
+- **Datalog & ProbLog Reasoning:** [`to_datalog`](@ref), [`reason_datalog`](@ref),
+  [`materialize_datalog!`](@ref), [`explain_derivation`](@ref), [`to_problog`](@ref),
+  [`evaluate_cascade`](@ref), [`compare_policy_scenarios`](@ref).
+- **Native `bbnet` Compatibility & Built-In Ecological Datasets:** [`BBNetModel`](@ref),
+  [`BBNetProblem`](@ref), [`BBNetPropagationResult`](@ref), [`bbnet_scale_to_prob`](@ref),
+  [`bbnet_prob_to_scale`](@ref), [`bbnet_propagate`](@ref), [`acyclic_bbnet`](@ref),
+  [`bbnet_to_kg`](@ref), [`bbnet_to_problog`](@ref), [`rocky_shore_bbnet`](@ref),
+  [`rocky_shore_scenarios`](@ref), [`mpa_bbnet`](@ref), [`mpa_scenarios`](@ref),
+  [`marine_food_web_kg`](@ref), [`ash_dieback_kg`](@ref).
+- **Semantic Web, Provenance & Visual Export:** [`export_turtle`](@ref),
+  [`export_ntriples`](@ref), [`export_jsonld`](@ref), [`export_prov_o`](@ref),
+  [`to_dot`](@ref).
+- **Optional Weak-Dependency Extensions:** [`kg_decision_problem`](@ref)
+  (`DecisionAnalysis`), [`to_causal_loop_diagram`](@ref) and
+  [`to_ranked_causal_loop_diagram`](@ref) (`CausalLoopDiagrams`),
+  [`to_boolean_network`](@ref) and [`to_signed_ranked_network`](@ref)
+  (`LogicalEcologicalNetworks`), and [`to_bayesian_network`](@ref) (`BayesianNetworks`).
+"""
+module EcologicalKnowledgeGraphs
+
+using Datalog: Datalog
+using EcologicalInterfaces: EcologicalInterfaces
+using ModelProvenance: CommitmentLedger, ConceptualCommitment, EvidenceLedger,
+    KnowledgeGap, LiteratureParameter
+using ProbLog: ProbLog
+using Tables: Tables
+
+# Typed errors
+export KGError, KGSchemaError, KGValidationError, MissingKGExtensionError
+
+# Schema & core knowledge graph
+export EntitySpec, RelationSpec, PropertySpec, EcoSchema
+export EcoEntity, EcoEdge, EcoKnowledgeGraph
+export add_entity!, add_entities!, add_relation!, set_property!, remove_entity!,
+    remove_relation!, entity, entities, relations, has_entity, has_relation, neighbors,
+    predecessors, subgraph, graph_summary, entity_profile
+
+# Tabular survey ingestion & export
+export ColumnBinding, EntityRefCol, PropertyCol, TableMapping, IngestionReport
+export ingest_table!, export_entity_table, export_relation_table
+
+# Declarative SHACL-inspired validation
+export RelationConstraint, PropertyConstraint, NodeShape, ValidationSchema,
+    validation_schema, ValidationViolation, ValidationReport, validate_graph
+
+# Multi-hop path & pattern queries
+export PathExpr, EdgeStep, InvStep, PlusPath, StarPath, SeqPath, AltPath
+export inv_step, one_or_more, zero_or_more, path_seq, path_alt
+export path_query, path_pairs, filter_entities, aggregate_by
+
+# First-class Datalog.jl & ProbLog.jl bridges
+export to_datalog, reason_datalog, materialize_datalog!, explain_derivation
+export to_problog, evaluate_cascade, compare_policy_scenarios
+
+# Native bbnet compatibility & built-in ecological datasets
+export BBNetModel, BBNetProblem, BBNetPropagationResult
+export bbnet_scale_to_prob, bbnet_prob_to_scale, bbnet_propagate, acyclic_bbnet,
+    bbnet_to_kg, bbnet_to_problog
+export rocky_shore_bbnet, rocky_shore_scenarios, mpa_bbnet, mpa_scenarios,
+    marine_food_web_kg, ash_dieback_kg
+
+# Semantic web, PROV-O & DOT export
+export export_turtle, export_ntriples, export_jsonld, export_prov_o, to_dot
+
+# Weak-dependency extension entry points
+export kg_decision_problem, to_causal_loop_diagram, to_ranked_causal_loop_diagram,
+    to_boolean_network, to_signed_ranked_network, to_bayesian_network
+
+include("graph.jl")
+include("tabular.jl")
+include("validation.jl")
+include("queries.jl")
+include("datalog_bridge.jl")
+include("problog_bridge.jl")
+include("bbnet.jl")
+include("datasets.jl")
+include("export.jl")
+include("extensions.jl")
+
+end # module EcologicalKnowledgeGraphs

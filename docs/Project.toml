@@ -1,0 +1,11 @@
+[deps]
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+EcologicalKnowledgeGraphs = "35b5beb2-7309-4924-8a38-ba25f0a14f42"
+
+[sources]
+EcologicalKnowledgeGraphs = {path = ".."}
+
+[compat]
+Documenter = "1"
+EcologicalKnowledgeGraphs = "0.1"
+julia = "1.13"

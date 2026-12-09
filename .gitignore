@@ -1,0 +1,10 @@
+*.jl.cov
+*.jl.*.cov
+*.jl.mem
+Manifest.toml
+docs/Manifest.toml
+docs/build/
+vignettes/Manifest.toml
+.DS_Store
+.quarto/
+*_cache/
