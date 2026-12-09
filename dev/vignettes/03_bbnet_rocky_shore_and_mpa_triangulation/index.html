@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Stafford et al. (2015) Rocky Shore and MPA Triangulation · EcologicalKnowledgeGraphs.jl</title><meta name="title" content="Stafford et al. (2015) Rocky Shore and MPA Triangulation · EcologicalKnowledgeGraphs.jl"/><meta property="og:title" content="Stafford et al. (2015) Rocky Shore and MPA Triangulation · EcologicalKnowledgeGraphs.jl"/><meta property="twitter:title" content="Stafford et al. (2015) Rocky Shore and MPA Triangulation · EcologicalKnowledgeGraphs.jl"/><meta name="description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="og:description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="twitter:description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="og:url" content="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/03_bbnet_rocky_shore_and_mpa_triangulation/"/><meta property="twitter:url" content="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/03_bbnet_rocky_shore_and_mpa_triangulation/"/><link rel="canonical" href="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/03_bbnet_rocky_shore_and_mpa_triangulation/"/><script data-outdated-warner src="../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../assets/documenter.js"></script><script src="../../search_index.js"></script><script src="../../siteinfo.js"></script><script src="../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href="../../">EcologicalKnowledgeGraphs.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../">Home</a></li><li><a class="tocitem" href="../../guide/">User Guide</a></li><li><span class="tocitem">Vignettes</span><ul><li><a class="tocitem" href="../01_marine_food_web_knowledge_graph/">Northeastern Atlantic Marine Food Web Knowledge Graph</a></li><li><a class="tocitem" href="../02_uk_ash_dieback_knowledge_graph/">UK Ash Dieback Knowledge Graph: Disease Triage and Causal Policy</a></li><li class="is-active"><a class="tocitem" href>Stafford et al. (2015) Rocky Shore and MPA Triangulation</a><ul class="internal"><li><a class="tocitem" href="#1.-Rocky-Shore-and-MPA-Networks-as-Validated-Knowledge-Graphs"><span>1. Rocky Shore &amp; MPA Networks as Validated Knowledge Graphs</span></a></li><li><a class="tocitem" href="#2.-Fixing-the-RDFLib.jl-Vignette-20-Sign-Inversion-Bug-in-ProbLog"><span>2. Fixing the <code>RDFLib.jl</code> Vignette 20 Sign-Inversion Bug in ProbLog</span></a></li><li><a class="tocitem" href="#3.-Five-Paradigm-Triangulation-on-the-Rocky-Shore-Community"><span>3. Five-Paradigm Triangulation on the Rocky Shore Community</span></a></li><li><a class="tocitem" href="#4.-MPA-Management-Network:-No-Potting-vs-No-Take-Zone"><span>4. MPA Management Network: No Potting vs No Take Zone</span></a></li><li><a class="tocitem" href="#References"><span>References</span></a></li></ul></li></ul></li><li><a class="tocitem" href="../../api/">API Reference</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Vignettes</a></li><li class="is-active"><a href>Stafford et al. (2015) Rocky Shore and MPA Triangulation</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Stafford et al. (2015) Rocky Shore and MPA Triangulation</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/ecorecipes/EcologicalKnowledgeGraphs.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/ecorecipes/EcologicalKnowledgeGraphs.jl/blob/main/docs/src/vignettes/03_bbnet_rocky_shore_and_mpa_triangulation.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="Stafford-et-al.-(2015)-Rocky-Shore-and-MPA-Triangulation"><a class="docs-heading-anchor" href="#Stafford-et-al.-(2015)-Rocky-Shore-and-MPA-Triangulation">Stafford et al. (2015) Rocky Shore and MPA Triangulation</a><a id="Stafford-et-al.-(2015)-Rocky-Shore-and-MPA-Triangulation-1"></a><a class="docs-heading-anchor-permalink" href="#Stafford-et-al.-(2015)-Rocky-Shore-and-MPA-Triangulation" title="Permalink"></a></h1><p>Simon Frost</p><ul><li><a href="#1-rocky-shore--mpa-networks-as-validated-knowledge-graphs">1. Rocky Shore &amp; MPA Networks as Validated Knowledge Graphs</a></li><li><a href="#2-fixing-the-rdflibjl-vignette-20-sign-inversion-bug-in-problog">2. Fixing the <code>RDFLib.jl</code> Vignette 20 Sign-Inversion Bug in ProbLog</a></li><li><a href="#3-five-paradigm-triangulation-on-the-rocky-shore-community">3. Five-Paradigm Triangulation on the Rocky Shore Community</a></li><li><a href="#4-mpa-management-network-no-potting-vs-no-take-zone">4. MPA Management Network: No Potting vs No Take Zone</a></li></ul><p>In participatory marine conservation, Stafford et al. (Stafford et al. 2015) popularized an accessible <code>-4..+4</code> interaction-matrix representation (<code>bbnet</code>) for exploring how perturbations cascade through species and socio-ecological management networks. Because <code>bbnet</code>’s iterative update rule is a heuristic rather than exact Bayesian inference, robust ecological decision support demands <strong>multi-paradigm triangulation</strong>.</p><p>This vignette builds both Stafford et al. (2015) benchmarks — the <strong>9-species Rocky Shore community</strong> (19 interactions) and the <strong>11-node MPA Management Network</strong> (28 interactions) — and triangulates them side by side across <strong>five independent formalisms</strong>:</p><ol><li><strong>Typed KG + SHACL <code>-4..+4</code> contract validation + <code>Datalog.jl</code></strong>  cascades;</li><li><strong>Faithful Stafford et al. (2015) <code>bbnet_propagate</code></strong> heuristic  perturbation updates;</li><li><strong>Sign-corrected exact <code>Rational{BigInt}</code> <code>ProbLog.jl</code></strong>  (<code>bbnet_to_problog</code>), explicitly diagnosing and fixing the  sign-inversion bug of naive <code>scale_to_prob</code> encodings;</li><li><strong><code>CausalLoopDiagrams.jl</code> &amp; <code>LogicalEcologicalNetworks.jl</code></strong>  feedback-loop, order-polytope, Boolean attractor, and continuous  <code>HillCube</code> ODE dynamics; and</li><li><strong>Genuine exact Bayesian inference</strong> (<code>BayesianNetworks.jl</code> +  <code>BayesianNetworkInference.jl</code>) via calibrated logistic-odds CPTs  (<code>to_bayesian_network</code>).</li></ol><h2 id="1.-Rocky-Shore-and-MPA-Networks-as-Validated-Knowledge-Graphs"><a class="docs-heading-anchor" href="#1.-Rocky-Shore-and-MPA-Networks-as-Validated-Knowledge-Graphs">1. Rocky Shore &amp; MPA Networks as Validated Knowledge Graphs</a><a id="1.-Rocky-Shore-and-MPA-Networks-as-Validated-Knowledge-Graphs-1"></a><a class="docs-heading-anchor-permalink" href="#1.-Rocky-Shore-and-MPA-Networks-as-Validated-Knowledge-Graphs" title="Permalink"></a></h2><pre><code class="language-julia hljs">using BayesianNetworkInference: posterior
+using BayesianNetworks: do_intervention, is_acyclic, marginal
+using CausalLoopDiagrams: loops, nfactors, nlinks, order_polytope_constraints,
+    sample_rank_magnitudes, verify_rank_order
+using Datalog: Datalog
+using EcologicalKnowledgeGraphs
+using LogicalEcologicalNetworks: final_abundance, fixed_points, hill_cube,
+    realize_signed_ensemble, simulate_realization, species_trajectory
+using Random: Xoshiro
+
+rs = rocky_shore_bbnet()
+mpa = mpa_bbnet()
+
+rs_kg = bbnet_to_kg(rs)
+mpa_kg = bbnet_to_kg(mpa)
+
+println(&quot;Rocky Shore KG: &quot;, graph_summary(rs_kg).n_entities, &quot; entities, &quot;, count(!isnothing, rs.interaction_matrix), &quot; interactions; valid = &quot;, validate_graph(rs_kg).conforms)
+println(&quot;MPA Network KG: &quot;, graph_summary(mpa_kg).n_entities, &quot; entities, &quot;, count(!isnothing, mpa.interaction_matrix), &quot; interactions; valid = &quot;, validate_graph(mpa_kg).conforms)
+
+# Verify SHACL validation rejects weights outside -4..+4
+rs_bad = copy(rs_kg)
+set_property!(rs_bad, :interaction_1, :weight, -7)
+rep_bad = validate_graph(rs_bad)
+println(&quot;Out-of-range weight (-7) detected: conforms = &quot;, rep_bad.conforms, &quot; -&gt; &quot;, rep_bad.violations[1].message)</code></pre><pre><code class="nohighlight hljs">Rocky Shore KG: 28 entities, 19 interactions; valid = true
+MPA Network KG: 39 entities, 28 interactions; valid = true
+Out-of-range weight (-7) detected: conforms = false -&gt; Property :weight on :interaction_1 = -7 is below min_value -4.0</code></pre><p>Datalog immediately recovers all indirect trophic cascades with minimal-depth proofs:</p><pre><code class="language-julia hljs">dl_rs = reason_datalog(
+    rs_kg,
+    &quot;&quot;&quot;
+    indirect_benefit(X, Z) :- suppresses(X, Y), suppresses(Y, Z), X != Z.
+    three_step_suppression(X, W) :- indirect_benefit(X, Z), suppresses(Z, W), X != W.
+    &quot;&quot;&quot;;
+    track_provenance = true,
+)
+println(&quot;Dogwhelk indirect benefits: &quot;, join([t[2] for t in Datalog.facts(dl_rs, :indirect_benefit) if t[1] === :dogwhelk], &quot;, &quot;))
+println(&quot;Proof for indirect_benefit(dogwhelk, green_algae):&quot;)
+println(explain_derivation(dl_rs, :indirect_benefit, :dogwhelk, :green_algae))</code></pre><pre><code class="nohighlight hljs">Dogwhelk indirect benefits: biofilm, green_algae, limpet, periwinkle, topshell
+Proof for indirect_benefit(dogwhelk, green_algae):
+indirect_benefit(dogwhelk, green_algae) [rule 1]
+  suppresses(dogwhelk, topshell) [EDB]
+  suppresses(topshell, green_algae) [EDB]</code></pre><h2 id="2.-Fixing-the-RDFLib.jl-Vignette-20-Sign-Inversion-Bug-in-ProbLog"><a class="docs-heading-anchor" href="#2.-Fixing-the-RDFLib.jl-Vignette-20-Sign-Inversion-Bug-in-ProbLog">2. Fixing the <code>RDFLib.jl</code> Vignette 20 Sign-Inversion Bug in ProbLog</a><a id="2.-Fixing-the-RDFLib.jl-Vignette-20-Sign-Inversion-Bug-in-ProbLog-1"></a><a class="docs-heading-anchor-permalink" href="#2.-Fixing-the-RDFLib.jl-Vignette-20-Sign-Inversion-Bug-in-ProbLog" title="Permalink"></a></h2><p>A subtle pitfall when translating a <code>-4..+4</code> matrix into ProbLog is plugging raw negative weights directly into <code>bbnet_scale_to_prob(w)</code> (<code>-4 -&gt; 0.1</code>, <code>-1 -&gt; 0.4</code>) and emitting <code>p::suppresses(u, v)</code>. That <strong>inverts</strong> interaction strength: the strongest grazing link (<code>limpet -&gt; green_algae</code>, <code>w = -4</code>) receives probability <strong>0.1</strong>, while the weakest link (<code>dogwhelk -&gt; topshell</code>, <code>w = -1</code>) receives <strong>0.4</strong>!</p><p><code>bbnet_to_problog</code> fixes this structurally by separating positive facilitation (<code>w &gt; 0 =&gt; facilitates(u, v)</code>) from negative suppression (<code>w &lt; 0 =&gt; suppresses(u, v)</code>) using the monotone exact rational probability <code>abs(w) // 5</code> (<code>±1 =&gt; 0.2</code>, <code>±2 =&gt; 0.4</code>, <code>±3 =&gt; 0.6</code>, <code>±4 =&gt; 0.8</code>), paired with exact signed cascade rules (<code>(-)(-) = +</code>, <code>(+)(-) = -</code>).</p><pre><code class="language-julia hljs">queries_rs = [
+    &quot;suppresses(limpet, green_algae)&quot;,
+    &quot;suppresses(dogwhelk, barnacle)&quot;,
+    &quot;suppresses(dogwhelk, topshell)&quot;,
+    &quot;indirect_facilitation(dogwhelk, green_algae)&quot;,
+    &quot;three_step_suppression(dogwhelk, coralline_algae)&quot;,
+]
+prog_fixed = bbnet_to_problog(rs; queries = queries_rs)
+res_fixed = evaluate_cascade(prog_fixed; exact = true)
+
+# Reproduce the naive buggy encoding for direct comparison
+prog_buggy = bbnet_to_problog(
+    rs;
+    magnitude_to_prob = w -&gt; Rational{BigInt}(round(Int, 10 * bbnet_scale_to_prob(w)), 10),
+    queries = queries_rs,
+)
+res_buggy = evaluate_cascade(prog_buggy; exact = true)
+
+md_table(
+    [&quot;Interaction / Signed Cascade&quot;, &quot;Naive Buggy (`scale_to_prob`)&quot;, &quot;Sign-Corrected (`bbnet_to_problog`)&quot;],
+    [
+        [q, res_buggy[q], res_fixed[q]] for q in queries_rs
+    ];
+    digits = 4,
+)</code></pre><table><tr><th style="text-align: left">Interaction / Signed Cascade</th><th style="text-align: right">Naive Buggy (<code>scale_to_prob</code>)</th><th style="text-align: right">Sign-Corrected (<code>bbnet_to_problog</code>)</th></tr><tr><td style="text-align: left">suppresses(limpet, green_algae)</td><td style="text-align: right">1/10 (0.1)</td><td style="text-align: right">4/5 (0.8)</td></tr><tr><td style="text-align: left">suppresses(dogwhelk, barnacle)</td><td style="text-align: right">1/5 (0.2)</td><td style="text-align: right">3/5 (0.6)</td></tr><tr><td style="text-align: left">suppresses(dogwhelk, topshell)</td><td style="text-align: right">2/5 (0.4)</td><td style="text-align: right">1/5 (0.2)</td></tr><tr><td style="text-align: left">indirect<em>facilitation(dogwhelk, green</em>algae)</td><td style="text-align: right">20143/125000 (0.1611)</td><td style="text-align: right">8519/15625 (0.5452)</td></tr><tr><td style="text-align: left">three<em>step</em>suppression(dogwhelk, coralline_algae)</td><td style="text-align: right">20143/625000 (0.0322)</td><td style="text-align: right">25557/78125 (0.3271)</td></tr></table><h2 id="3.-Five-Paradigm-Triangulation-on-the-Rocky-Shore-Community"><a class="docs-heading-anchor" href="#3.-Five-Paradigm-Triangulation-on-the-Rocky-Shore-Community">3. Five-Paradigm Triangulation on the Rocky Shore Community</a><a id="3.-Five-Paradigm-Triangulation-on-the-Rocky-Shore-Community-1"></a><a class="docs-heading-anchor-permalink" href="#3.-Five-Paradigm-Triangulation-on-the-Rocky-Shore-Community" title="Permalink"></a></h2><p>We compare all five formalisms under <strong>Dogwhelk Removal</strong> (<code>dogwhelk = -4</code> / <code>:low</code>):</p><ol><li><strong>Stafford <code>bbnet_propagate</code></strong> on the full 19-edge network;</li><li><strong>Exact Bayesian Network</strong>  (<code>to_bayesian_network(rs; break_cycles = true)</code>): because static  Bayesian networks must be acyclic, <code>EcologicalKnowledgeGraphs.jl</code>  fails closed by default and explicitly reports the three weakest  grazer-competition feedback edges removed by <code>acyclic_bbnet</code>;</li><li><strong><code>CausalLoopDiagrams.jl</code></strong>: preserves all feedback loops intact and  samples uniform order-polytope interaction matrices respecting the  <code>-3..+3</code> ordinal strength ranking;</li><li><strong><code>LogicalEcologicalNetworks.jl</code></strong>: compiles <code>rs</code> into a  <code>BooleanNetwork</code> and runs continuous <code>HillCube</code> ODE trajectories  (<code>n = 4, k = 0.5</code>).</li></ol><pre><code class="language-julia hljs">scens_rs = Dict(rocky_shore_scenarios())
+prop_dw = bbnet_propagate(rs, scens_rs[:dogwhelk_removal]; iterations = 4)
+
+# 1. Fail-closed acyclicity check + explicit cycle-broken BayesModel
+rs_dag, dropped_edges = acyclic_bbnet(rs)
+println(&quot;Feedback edges dropped to form Rocky Shore DAG (&quot;, length(dropped_edges), &quot;): &quot;, dropped_edges)
+
+bm_rs = to_bayesian_network(rs_dag)
+bm_dw_low = do_intervention(bm_rs, :dogwhelk =&gt; :low)
+bn_probs = [posterior(bm_dw_low, id)[:high] for id in rs.node_ids]
+
+# 2. CausalLoopDiagrams ordinal ranking &amp; order-polytope sampling
+cld_rs = to_causal_loop_diagram(rs)
+rcld_rs = to_ranked_causal_loop_diagram(rs; scale_to_3 = true)
+op_samples = sample_rank_magnitudes(rcld_rs; n_samples = 20, rng = Xoshiro(42))
+println(
+    &quot;CLD factors = &quot;, nfactors(cld_rs), &quot;, links = &quot;, nlinks(cld_rs),
+    &quot;, feedback loops = &quot;, length(loops(cld_rs)),
+    &quot;, order-polytope constraints = &quot;, length(order_polytope_constraints(rcld_rs)),
+    &quot;, all 20 samples rank-valid = &quot;, all(W -&gt; verify_rank_order(rcld_rs, W), op_samples),
+)
+
+# 3. LogicalEcologicalNetworks Boolean + continuous HillCube ODE
+bn_rs = to_boolean_network(rs)
+hc_rs = hill_cube(bn_rs; n = 4.0, k = 0.5)
+u0_dw_removed = Float64[id === :dogwhelk ? 0.05 : 0.50 for id in rs.node_ids]
+traj_hc = simulate_realization(hc_rs, u0_dw_removed, (0.0, 12.0))
+srn_rs = to_signed_ranked_network(rs)
+ode_ens = realize_signed_ensemble(srn_rs; family = :sigmoid_additive, n_samples = 20, rng = Xoshiro(42))
+println(&quot;Boolean fixed points = &quot;, length(fixed_points(bn_rs)), &quot;; signed ODE ensemble draws = &quot;, length(ode_ens.realizations))
+
+md_table(
+    [&quot;Species&quot;, &quot;bbnet P(↑)&quot;, &quot;Exact BN P(:high | do(Dw=low))&quot;, &quot;HillCube x(t=12)&quot;],
+    [
+        [
+            rs.node_labels[i],
+            prop_dw.final_probs[i],
+            bn_probs[i],
+            final_abundance(traj_hc, rs.node_ids[i]),
+        ] for i in 1:length(rs.node_ids)
+    ];
+    digits = 3,
+)</code></pre><pre><code class="nohighlight hljs">Feedback edges dropped to form Rocky Shore DAG (3): [(:topshell, :periwinkle, -1), (:topshell, :limpet, -1), (:periwinkle, :limpet, -1)]
+CLD factors = 9, links = 19, feedback loops = 5, order-polytope constraints = 9, all 20 samples rank-valid = true
+Boolean fixed points = 4; signed ODE ensemble draws = 20</code></pre><p>Species \| bbnet P(↑) \| Exact BN P(:high \| do(Dw=low)) \| HillCube x(t=12) \| \|:–\|–:\|–:\|–:\| \| Dogwhelk \| 0.1 \| 0.0 \| 0.0 \| \| Topshell \| 0.58 \| 0.493 \| 0.904 \| \| Limpet \| 0.66 \| 0.7 \| 1.0 \| \| Periwinkle \| 0.66 \| 0.603 \| 0.122 \| \| Barnacle \| 0.74 \| 0.8 \| 1.0 \| \| Green Algae \| 0.32 \| 0.331 \| 0.094 \| \| Biofilm \| 0.32 \| 0.359 \| 0.094 \| \| Coralline Algae \| 0.608 \| 0.601 \| 0.984 \| \| Fucoid Algae \| 0.536 \| 0.534 \| 0.984 \|</p><pre><code class="language-julia hljs">rev_idx = collect(length(rs.node_ids):-1:1)
+sp_lbls = rs.node_labels[rev_idx]
+d_bbnet = prop_dw.final_probs[rev_idx] .- 0.5
+d_bn = bn_probs[rev_idx] .- 0.5
+y_sp = collect(1:length(sp_lbls))
+
+t1 = Plots.bar(
+    y_sp .- 0.18,
+    d_bbnet;
+    orientation = :h,
+    bar_width = 0.34,
+    color = &quot;#1F6AA5&quot;,
+    label = &quot;Stafford bbnet (P - 0.5)&quot;,
+    yticks = (y_sp, sp_lbls),
+    ylims = (-1.6, length(sp_lbls) + 0.7),
+    xlims = (-0.56, 0.42),
+    xlabel = &quot;Shift from neutral baseline (0.5)&quot;,
+    title = &quot;Dogwhelk Removal: bbnet vs Exact BN&quot;,
+    legend = :bottomleft,
+)
+Plots.bar!(
+    t1,
+    y_sp .+ 0.18,
+    d_bn;
+    orientation = :h,
+    bar_width = 0.34,
+    color = &quot;#D97706&quot;,
+    alpha = 0.88,
+    label = &quot;Exact BayesModel (P - 0.5)&quot;,
+)
+Plots.plot!(t1, [0.0, 0.0], [-1.6, length(sp_lbls) + 0.7]; color = &quot;#1A202C&quot;, linewidth = 1.2, label = false)
+
+focal = [
+    (:dogwhelk, &quot;Dogwhelk (removed)&quot;, &quot;#1A202C&quot;, :dash, 2.4),
+    (:limpet, &quot;Limpet (grazer)&quot;, &quot;#2E8B57&quot;, :solid, 2.8),
+    (:barnacle, &quot;Barnacle (prey)&quot;, &quot;#1F6AA5&quot;, :dot, 3.0),
+    (:green_algae, &quot;Green Algae&quot;, &quot;#C0392B&quot;, :solid, 2.4),
+    (:coralline_algae, &quot;Coralline Algae&quot;, &quot;#8E44AD&quot;, :dashdot, 2.4),
+]
+t2 = Plots.plot(;
+    xlabel = &quot;Simulation time (t)&quot;,
+    ylabel = &quot;Normalized abundance x(t)&quot;,
+    title = &quot;HillCube ODE Response (Dogwhelk Removed)&quot;,
+    ylims = (-0.04, 1.08),
+    legend = (0.52, 0.56),
+)
+for (sym, lbl, col, ls, lw) in focal
+    Plots.plot!(
+        t2,
+        traj_hc.t,
+        species_trajectory(traj_hc, sym);
+        label = lbl,
+        color = col,
+        linestyle = ls,
+        linewidth = lw,
+    )
+end
+
+fig1 = Plots.plot(
+    t1,
+    t2;
+    layout = (1, 2),
+    size = (980, 450),
+    left_margin = 9Plots.mm,
+    right_margin = 5Plots.mm,
+    bottom_margin = 7Plots.mm,
+    top_margin = 5Plots.mm,
+)
+png_figure(fig1)</code></pre><p><img src="../03_bbnet_rocky_shore_and_mpa_triangulation_files/figure-commonmark/fig-rocky-shore-triangulation-output-1.png" alt/></p><p>Figure 1: Left: directional response under dogwhelk removal comparing Stafford et al. (2015) heuristic <code>bbnet_propagate</code> (<code>P - 0.5</code>) against exact Bayesian inference on the calibrated Rocky Shore DAG (<code>P(:high | do(dogwhelk=:low)) - 0.5</code>). Right: continuous <code>HillCube</code> ODE trajectories (<code>LogicalEcologicalNetworks.jl</code>) following dogwhelk removal.</p><h2 id="4.-MPA-Management-Network:-No-Potting-vs-No-Take-Zone"><a class="docs-heading-anchor" href="#4.-MPA-Management-Network:-No-Potting-vs-No-Take-Zone">4. MPA Management Network: No Potting vs No Take Zone</a><a id="4.-MPA-Management-Network:-No-Potting-vs-No-Take-Zone-1"></a><a class="docs-heading-anchor-permalink" href="#4.-MPA-Management-Network:-No-Potting-vs-No-Take-Zone" title="Permalink"></a></h2><p>Finally, we evaluate both Stafford et al. (2015) MPA closure policies (<code>no_potting</code> and <code>no_take</code>) and visualise the contrast alongside our sign-corrected ProbLog diagnostic.</p><pre><code class="language-julia hljs">mpa_sc = Dict(mpa_scenarios())
+res_nopot = bbnet_propagate(mpa, mpa_sc[:no_potting]; iterations = 4)
+res_notake = bbnet_propagate(mpa, mpa_sc[:no_take]; iterations = 4)
+
+mpa_pl = bbnet_to_problog(
+    mpa;
+    queries = [
+        &quot;facilitates(lobster_fishery, revenue)&quot;,
+        &quot;suppresses(lobster_fishery, lobster)&quot;,
+        &quot;indirect_suppression(lobster_fishery, divers)&quot;,
+        &quot;indirect_facilitation(lobster_fishery, snails)&quot;,
+    ],
+)
+mpa_pl_res = evaluate_cascade(mpa_pl; exact = true)
+
+md_table(
+    [&quot;MPA Node&quot;, &quot;No Potting (Δ Scale)&quot;, &quot;No Take Zone (Δ Scale)&quot;],
+    [
+        [mpa.node_labels[i], res_nopot.delta_scale[i], res_notake.delta_scale[i]]
+        for i in 1:length(mpa.node_ids)
+    ];
+    digits = 2,
+)</code></pre><table><tr><th style="text-align: left">MPA Node</th><th style="text-align: right">No Potting (Δ Scale)</th><th style="text-align: right">No Take Zone (Δ Scale)</th></tr><tr><td style="text-align: left">Lobster fishery</td><td style="text-align: right">-8</td><td style="text-align: right">-8</td></tr><tr><td style="text-align: left">Finfish fishery</td><td style="text-align: right">0</td><td style="text-align: right">-8</td></tr><tr><td style="text-align: left">Fish density</td><td style="text-align: right">0</td><td style="text-align: right">4.8</td></tr><tr><td style="text-align: left">Seals</td><td style="text-align: right">0</td><td style="text-align: right">2.88</td></tr><tr><td style="text-align: left">Lobster Recruitment</td><td style="text-align: right">0</td><td style="text-align: right">-1.92</td></tr><tr><td style="text-align: left">Divers</td><td style="text-align: right">4.73</td><td style="text-align: right">4.73</td></tr><tr><td style="text-align: left">Spiny lobster</td><td style="text-align: right">4.8</td><td style="text-align: right">4.8</td></tr><tr><td style="text-align: left">Lobster</td><td style="text-align: right">6.4</td><td style="text-align: right">6.4</td></tr><tr><td style="text-align: left">Snails</td><td style="text-align: right">-4.73</td><td style="text-align: right">-4.73</td></tr><tr><td style="text-align: left">Algae</td><td style="text-align: right">1.89</td><td style="text-align: right">1.89</td></tr><tr><td style="text-align: left">Revenue</td><td style="text-align: right">-6.4</td><td style="text-align: right">-7.26</td></tr></table><pre><code class="language-julia hljs">m_rev = collect(length(mpa.node_ids):-1:1)
+m_lbls = mpa.node_labels[m_rev]
+ym = collect(1:length(m_lbls))
+
+u1 = Plots.bar(
+    ym .- 0.18,
+    res_nopot.delta_scale[m_rev];
+    orientation = :h,
+    bar_width = 0.34,
+    color = &quot;#4A6FA5&quot;,
+    label = &quot;No Potting&quot;,
+    yticks = (ym, m_lbls),
+    ylims = (0.2, length(m_lbls) + 0.7),
+    xlims = (-9.0, 8.2),
+    xlabel = &quot;Stafford Δ Scale&quot;,
+    title = &quot;MPA Fishery Closure Scenarios&quot;,
+    legend = :bottomright,
+)
+Plots.bar!(
+    u1,
+    ym .+ 0.18,
+    res_notake.delta_scale[m_rev];
+    orientation = :h,
+    bar_width = 0.34,
+    color = &quot;#2E8B57&quot;,
+    alpha = 0.88,
+    label = &quot;No Take Zone&quot;,
+)
+Plots.plot!(u1, [0.0, 0.0], [0.2, length(m_lbls) + 0.7]; color = &quot;#1A202C&quot;, linewidth = 1.2, label = false)
+
+short_q = [
+    &quot;Limp→GA\n(w=-4)&quot;,
+    &quot;Dw→Barn\n(w=-3)&quot;,
+    &quot;Dw→Top\n(w=-1)&quot;,
+    &quot;Indir. +\n(Dw→GA)&quot;,
+    &quot;3-Step -\n(Dw→CA)&quot;,
+]
+v_bug = [Float64(res_buggy[q]) for q in queries_rs]
+v_fix = [Float64(res_fixed[q]) for q in queries_rs]
+xq = collect(1:length(short_q))
+
+u2 = Plots.bar(
+    xq .- 0.18,
+    v_bug;
+    bar_width = 0.34,
+    color = &quot;#C0392B&quot;,
+    alpha = 0.82,
+    label = &quot;Naive buggy scale_to_prob&quot;,
+    xticks = (xq, short_q),
+    tickfontsize = 8,
+    xlims = (0.4, 5.6),
+    ylims = (0.0, 1.12),
+    ylabel = &quot;Exact ProbLog probability&quot;,
+    title = &quot;Fixing the ProbLog Sign-Inversion Bug&quot;,
+    legend = :topright,
+)
+Plots.bar!(
+    u2,
+    xq .+ 0.18,
+    v_fix;
+    bar_width = 0.34,
+    color = &quot;#2E8B57&quot;,
+    label = &quot;Sign-corrected bbnet_to_problog&quot;,
+)
+
+fig2 = Plots.plot(
+    u1,
+    u2;
+    layout = (1, 2),
+    size = (980, 450),
+    left_margin = 9Plots.mm,
+    right_margin = 5Plots.mm,
+    bottom_margin = 8Plots.mm,
+    top_margin = 5Plots.mm,
+)
+png_figure(fig2)</code></pre><p><img src="../03_bbnet_rocky_shore_and_mpa_triangulation_files/figure-commonmark/fig-mpa-and-sign-fix-output-1.png" alt/></p><p>Figure 2: Left: Stafford et al. (2015) MPA node Δ-scale responses under No Potting (lobster closure) vs No Take Zone (both fisheries closed). Right: direct comparison of the broken naive <code>scale_to_prob</code> ProbLog encoding against sign-corrected <code>bbnet_to_problog</code> exact probabilities.</p><h2 id="References"><a class="docs-heading-anchor" href="#References">References</a><a id="References-1"></a><a class="docs-heading-anchor-permalink" href="#References" title="Permalink"></a></h2><ul><li>Stafford, Richard, Rachel L. Williams, and Roger J. H. Herbert. 2015. “Simple, Intuitive and Accessible Bayesian Belief Network Software for Non-Specialists.” <em>Methods in Ecology and Evolution</em> 6 (9): 1065–71. <a href="https://doi.org/10.1111/2041-210X.12411">https://doi.org/10.1111/2041-210X.12411</a>.</li></ul></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../02_uk_ash_dieback_knowledge_graph/">« UK Ash Dieback Knowledge Graph: Disease Triage and Causal Policy</a><a class="docs-footer-nextpage" href="../../api/">API Reference »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Wednesday 9 December 2026 05:57">Wednesday 9 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
