@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>UK Ash Dieback Knowledge Graph: Disease Triage and Causal Policy · EcologicalKnowledgeGraphs.jl</title><meta name="title" content="UK Ash Dieback Knowledge Graph: Disease Triage and Causal Policy · EcologicalKnowledgeGraphs.jl"/><meta property="og:title" content="UK Ash Dieback Knowledge Graph: Disease Triage and Causal Policy · EcologicalKnowledgeGraphs.jl"/><meta property="twitter:title" content="UK Ash Dieback Knowledge Graph: Disease Triage and Causal Policy · EcologicalKnowledgeGraphs.jl"/><meta name="description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="og:description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="twitter:description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="og:url" content="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/02_uk_ash_dieback_knowledge_graph/"/><meta property="twitter:url" content="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/02_uk_ash_dieback_knowledge_graph/"/><link rel="canonical" href="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/02_uk_ash_dieback_knowledge_graph/"/><script data-outdated-warner src="../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../assets/documenter.js"></script><script src="../../search_index.js"></script><script src="../../siteinfo.js"></script><script src="../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href="../../">EcologicalKnowledgeGraphs.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../">Home</a></li><li><a class="tocitem" href="../../guide/">User Guide</a></li><li><span class="tocitem">Vignettes</span><ul><li><a class="tocitem" href="../01_marine_food_web_knowledge_graph/">Northeastern Atlantic Marine Food Web Knowledge Graph</a></li><li class="is-active"><a class="tocitem" href>UK Ash Dieback Knowledge Graph: Disease Triage and Causal Policy</a><ul class="internal"><li><a class="tocitem" href="#1.-Loading-the-UK-Ash-Dieback-Knowledge-Graph-and-Validating-Contracts"><span>1. Loading the UK Ash Dieback Knowledge Graph &amp; Validating Contracts</span></a></li><li><a class="tocitem" href="#2.-Woodland-Surveillance-Severity-and-Multi-Year-Progression"><span>2. Woodland Surveillance Severity &amp; Multi-Year Progression</span></a></li><li><a class="tocitem" href="#3.-Impact-Pathways-and-Datalog-Extinction-Risk-Triage"><span>3. Impact Pathways &amp; Datalog Extinction-Risk Triage</span></a></li><li><a class="tocitem" href="#4.-Exact-ProbLog-Woodland-Outcomes-and-Causal-do(management)-Decisions"><span>4. Exact ProbLog Woodland Outcomes &amp; Causal <code>do(management)</code> Decisions</span></a></li><li><a class="tocitem" href="#5.-Provenance-and-Interoperable-Export"><span>5. Provenance &amp; Interoperable Export</span></a></li><li><a class="tocitem" href="#References"><span>References</span></a></li></ul></li><li><a class="tocitem" href="../03_bbnet_rocky_shore_and_mpa_triangulation/">Stafford et al. (2015) Rocky Shore and MPA Triangulation</a></li><li><a class="tocitem" href="../04_ta1_holobiont_and_pollinator_kgs/">ARIA TA1 Holobiont &amp; Pollinator Knowledge Graphs: Open KGX/GloBI Interchange, Datalog Triage, and Exact Causal VOI</a></li><li><a class="tocitem" href="../05_ta1_trees_peatland_and_dune_kgs/">ARIA TA1 Trees, Peatland &amp; Coastal Dune Knowledge Graphs: RNAi Off-Target Audits, FLOR-ID Dynamics, and TA5 Biosafety</a></li></ul></li><li><a class="tocitem" href="../../api/">API Reference</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Vignettes</a></li><li class="is-active"><a href>UK Ash Dieback Knowledge Graph: Disease Triage and Causal Policy</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>UK Ash Dieback Knowledge Graph: Disease Triage and Causal Policy</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/ecorecipes/EcologicalKnowledgeGraphs.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/ecorecipes/EcologicalKnowledgeGraphs.jl/blob/main/docs/src/vignettes/02_uk_ash_dieback_knowledge_graph.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="UK-Ash-Dieback-Knowledge-Graph:-Disease-Triage-and-Causal-Policy"><a class="docs-heading-anchor" href="#UK-Ash-Dieback-Knowledge-Graph:-Disease-Triage-and-Causal-Policy">UK Ash Dieback Knowledge Graph: Disease Triage and Causal Policy</a><a id="UK-Ash-Dieback-Knowledge-Graph:-Disease-Triage-and-Causal-Policy-1"></a><a class="docs-heading-anchor-permalink" href="#UK-Ash-Dieback-Knowledge-Graph:-Disease-Triage-and-Causal-Policy" title="Permalink"></a></h1><p>Simon Frost</p><ul><li><a href="#1-loading-the-uk-ash-dieback-knowledge-graph--validating-contracts">1. Loading the UK Ash Dieback Knowledge Graph &amp; Validating Contracts</a></li><li><a href="#2-woodland-surveillance-severity--multi-year-progression">2. Woodland Surveillance Severity &amp; Multi-Year Progression</a></li><li><a href="#3-impact-pathways--datalog-extinction-risk-triage">3. Impact Pathways &amp; Datalog Extinction-Risk Triage</a></li><li><a href="#4-exact-problog-woodland-outcomes--causal-domanagement-decisions">4. Exact ProbLog Woodland Outcomes &amp; Causal <code>do(management)</code> Decisions</a></li><li><a href="#5-provenance--interoperable-export">5. Provenance &amp; Interoperable Export</a></li></ul><p>Ash dieback (<em>Hymenoscyphus fraxineus</em>) threatens up to 80% of native UK <em>Fraxinus excelsior</em> trees alongside hundreds of obligate and highly associated woodland taxa (Mitchell et al. 2014; Stocks et al. 2019). This vignette demonstrates how <code>EcologicalKnowledgeGraphs.jl</code> integrates pathology, biodiversity dependency, Forest Research woodland surveillance, stratified Datalog extinction-risk triage, and exact <code>ProbLog</code> + <code>DecisionAnalysis</code> causal woodland management.</p><h2 id="1.-Loading-the-UK-Ash-Dieback-Knowledge-Graph-and-Validating-Contracts"><a class="docs-heading-anchor" href="#1.-Loading-the-UK-Ash-Dieback-Knowledge-Graph-and-Validating-Contracts">1. Loading the UK Ash Dieback Knowledge Graph &amp; Validating Contracts</a><a id="1.-Loading-the-UK-Ash-Dieback-Knowledge-Graph-and-Validating-Contracts-1"></a><a class="docs-heading-anchor-permalink" href="#1.-Loading-the-UK-Ash-Dieback-Knowledge-Graph-and-Validating-Contracts" title="Permalink"></a></h2><pre><code class="language-julia hljs">using Datalog: Datalog
+using DecisionAnalysis: ChanceGuardrail, Experiment, MaxExpectedUtility, decide, evpi,
+    evsi, first_choice, guardrail_audit, probabilities
+using EcologicalKnowledgeGraphs
+using ProbLog: ProbLog
+
+g = ash_dieback_kg()
+sm = graph_summary(g)
+
+md_table(
+    [&quot;Entity Class&quot;, &quot;Count&quot;],
+    [
+        [&quot;Pathogens (*H. fraxineus*, *Armillaria mellea*)&quot;, sm.entity_counts[:Pathogen]],
+        [&quot;Tree species (3 ash + 5 candidate replacements)&quot;, sm.entity_counts[:TreeSpecies]],
+        [&quot;Dependent/associated woodland species&quot;, sm.entity_counts[:AssociatedSpecies]],
+        [&quot;Woodland monitoring sites&quot;, sm.entity_counts[:WoodlandSite]],
+        [&quot;Forest Research surveillance observations&quot;, sm.entity_counts[:SurveyObservation]],
+        [&quot;Symptoms &amp; disease stages&quot;, sm.entity_counts[:Symptom] + sm.entity_counts[:DiseaseStage]],
+    ],
+)</code></pre><table><tr><th style="text-align: left">Entity Class</th><th style="text-align: right">Count</th></tr><tr><td style="text-align: left">Pathogens (<em>H. fraxineus</em>, <em>Armillaria mellea</em>)</td><td style="text-align: right">2</td></tr><tr><td style="text-align: left">Tree species (3 ash + 5 candidate replacements)</td><td style="text-align: right">8</td></tr><tr><td style="text-align: left">Dependent/associated woodland species</td><td style="text-align: right">15</td></tr><tr><td style="text-align: left">Woodland monitoring sites</td><td style="text-align: right">8</td></tr><tr><td style="text-align: left">Forest Research surveillance observations</td><td style="text-align: right">12</td></tr><tr><td style="text-align: left">Symptoms &amp; disease stages</td><td style="text-align: right">11</td></tr></table><p>Our built-in <code>EcoSchema</code> enforces <code>0 &lt;= infection_pct &lt;= 100</code>, <code>0 &lt;= crown_loss_pct &lt;= 100</code>, and <code>tree_count &gt;= 0</code>, alongside an explicit survey contract requiring both <code>:observed_at</code> and <code>:has_disease_stage</code> links:</p><pre><code class="language-julia hljs">survey_contract = ValidationSchema([
+    NodeShape(
+        :SurveyObservation;
+        relations = [
+            RelationConstraint(:observed_at; min_count = 1, max_count = 1, target_kind = :WoodlandSite),
+            RelationConstraint(:has_disease_stage; min_count = 1, max_count = 1, target_kind = :DiseaseStage),
+        ],
+        properties = [
+            PropertyConstraint(:infection_pct; min_count = 1, value_type = Int, min_value = 0, max_value = 100),
+            PropertyConstraint(:crown_loss_pct; min_count = 1, value_type = Int, min_value = 0, max_value = 100),
+            PropertyConstraint(:survey_date; min_count = 1, value_type = String),
+        ],
+    ),
+])
+
+println(&quot;Built-in schema validation conforms:  &quot;, validate_graph(g).conforms)
+println(&quot;Survey contract validation conforms:  &quot;, validate_graph(g, survey_contract).conforms)
+
+g_bad = copy(g)
+add_entity!(
+    g_bad,
+    :survey_corrupt,
+    :SurveyObservation;
+    properties = (infection_pct = 125, surveyor = &quot;Unknown&quot;),
+)
+rep_bad = validate_graph(g_bad, survey_contract)
+println(&quot;Corrupt survey check — conforms: &quot;, rep_bad.conforms, &quot; (&quot;, length(rep_bad.violations), &quot; violations):&quot;)
+for v in rep_bad.violations
+    println(&quot;  - [&quot;, v.constraint_name, &quot;] &quot;, v.message)
+end</code></pre><pre><code class="nohighlight hljs">Built-in schema validation conforms:  true
+Survey contract validation conforms:  true
+Corrupt survey check — conforms: false (5 violations):
+  - [observed_at] Entity :survey_corrupt has 0 :observed_at link(s), fewer than min_count = 1
+  - [has_disease_stage] Entity :survey_corrupt has 0 :has_disease_stage link(s), fewer than min_count = 1
+  - [infection_pct] Property :infection_pct on :survey_corrupt = 125 exceeds max_value 100.0
+  - [crown_loss_pct] Entity :survey_corrupt is missing required property :crown_loss_pct
+  - [survey_date] Entity :survey_corrupt is missing required property :survey_date</code></pre><h2 id="2.-Woodland-Surveillance-Severity-and-Multi-Year-Progression"><a class="docs-heading-anchor" href="#2.-Woodland-Surveillance-Severity-and-Multi-Year-Progression">2. Woodland Surveillance Severity &amp; Multi-Year Progression</a><a id="2.-Woodland-Surveillance-Severity-and-Multi-Year-Progression-1"></a><a class="docs-heading-anchor-permalink" href="#2.-Woodland-Surveillance-Severity-and-Multi-Year-Progression" title="Permalink"></a></h2><pre><code class="language-julia hljs">obs_list = entities(g; kind = :SurveyObservation)
+rows_sev = Any[]
+for obs in obs_list
+    site_id = first(neighbors(g, obs.id, :observed_at))
+    stg_id = first(neighbors(g, obs.id, :has_disease_stage))
+    site_ent = entity(g, site_id)
+    push!(
+        rows_sev,
+        (
+            site = site_ent.label,
+            region = site_ent.properties[:region],
+            date = obs.properties[:survey_date],
+            inf = obs.properties[:infection_pct],
+            crown = obs.properties[:crown_loss_pct],
+            stage = String(stg_id),
+        ),
+    )
+end
+sort!(rows_sev; by = r -&gt; r.inf, rev = true)
+
+md_table(
+    [&quot;Woodland Site&quot;, &quot;Region&quot;, &quot;Survey Date&quot;, &quot;Infection %&quot;, &quot;Crown Loss %&quot;, &quot;Stage&quot;],
+    [[r.site, r.region, r.date, r.inf, r.crown, r.stage] for r in rows_sev[1:6]],
+)</code></pre><table><tr><th style="text-align: left">Woodland Site</th><th style="text-align: right">Region</th><th style="text-align: right">Survey Date</th><th style="text-align: right">Infection %</th><th style="text-align: right">Crown Loss %</th><th style="text-align: right">Stage</th></tr><tr><td style="text-align: left">Epping Forest</td><td style="text-align: right">Greater London</td><td style="text-align: right">2024-08-05</td><td style="text-align: right">95</td><td style="text-align: right">92</td><td style="text-align: right">dead</td></tr><tr><td style="text-align: left">Epping Forest</td><td style="text-align: right">Greater London</td><td style="text-align: right">2023-08-01</td><td style="text-align: right">88</td><td style="text-align: right">75</td><td style="text-align: right">severe</td></tr><tr><td style="text-align: left">Thetford Forest</td><td style="text-align: right">East Anglia</td><td style="text-align: right">2024-06-12</td><td style="text-align: right">85</td><td style="text-align: right">70</td><td style="text-align: right">severe</td></tr><tr><td style="text-align: left">Wyre Forest</td><td style="text-align: right">West Midlands</td><td style="text-align: right">2023-07-01</td><td style="text-align: right">82</td><td style="text-align: right">71</td><td style="text-align: right">severe</td></tr><tr><td style="text-align: left">Thetford Forest</td><td style="text-align: right">East Anglia</td><td style="text-align: right">2023-06-15</td><td style="text-align: right">78</td><td style="text-align: right">62</td><td style="text-align: right">severe</td></tr><tr><td style="text-align: left">Ashdown Forest</td><td style="text-align: right">South East</td><td style="text-align: right">2024-06-18</td><td style="text-align: right">68</td><td style="text-align: right">52</td><td style="text-align: right">severe</td></tr></table><pre><code class="language-julia hljs">site_order = [
+    :epping, :thetford, :wyre, :ashdown, :delamere, :coed_y_brenin, :glenmore, :killarney,
+]
+site_labels = [entity(g, s).label for s in reverse(site_order)]
+inf_2023 = Float64[]
+inf_2024 = Float64[]
+for s in reverse(site_order)
+    v23 = NaN
+    v24 = NaN
+    for obs in obs_list
+        first(neighbors(g, obs.id, :observed_at)) === s || continue
+        dt = obs.properties[:survey_date]
+        if startswith(dt, &quot;2023&quot;)
+            v23 = Float64(obs.properties[:infection_pct])
+        elseif startswith(dt, &quot;2024&quot;)
+            v24 = Float64(obs.properties[:infection_pct])
+        end
+    end
+    push!(inf_2023, v23)
+    push!(inf_2024, v24)
+end
+
+ys = collect(1:length(site_labels))
+p1 = Plots.bar(
+    ys .- 0.18,
+    inf_2023;
+    orientation = :h,
+    bar_width = 0.34,
+    color = &quot;#4A6FA5&quot;,
+    label = &quot;2023 survey&quot;,
+    yticks = (ys, site_labels),
+    ylims = (0.3, length(site_labels) + 0.7),
+    xlims = (0, 108),
+    xlabel = &quot;Stand infection (%)&quot;,
+    title = &quot;UK Woodland Infection Progression&quot;,
+    legend = :bottomright,
+)
+valid24 = findall(!isnan, inf_2024)
+Plots.bar!(
+    p1,
+    ys[valid24] .+ 0.18,
+    inf_2024[valid24];
+    orientation = :h,
+    bar_width = 0.34,
+    color = &quot;#C0392B&quot;,
+    alpha = 0.88,
+    label = &quot;2024 resurvey&quot;,
+)
+Plots.plot!(
+    p1,
+    [70.0, 70.0],
+    [0.3, length(site_labels) + 0.7];
+    linestyle = :dash,
+    color = &quot;#1A202C&quot;,
+    linewidth = 1.6,
+    label = &quot;70% critical cutoff&quot;,
+)
+
+stage_styles = [
+    (&quot;early&quot;, &quot;#2E8B57&quot;, :circle),
+    (&quot;moderate&quot;, &quot;#D97706&quot;, :diamond),
+    (&quot;severe&quot;, &quot;#C0392B&quot;, :utriangle),
+    (&quot;dead&quot;, &quot;#1A202C&quot;, :square),
+]
+p2 = Plots.plot(;
+    xlims = (0, 105),
+    ylims = (0, 105),
+    xlabel = &quot;Stand infection (%)&quot;,
+    ylabel = &quot;Canopy crown loss (%)&quot;,
+    title = &quot;Severity vs Canopy Crown Loss&quot;,
+    legend = :topleft,
+)
+for (stg, col, mk) in stage_styles
+    xs = [Float64(r.inf) for r in rows_sev if r.stage == stg]
+    yc = [Float64(r.crown) for r in rows_sev if r.stage == stg]
+    isempty(xs) &amp;&amp; continue
+    Plots.scatter!(
+        p2,
+        xs,
+        yc;
+        color = col,
+        marker = mk,
+        markersize = 7,
+        markerstrokewidth = 1,
+        label = uppercasefirst(stg),
+    )
+end
+Plots.plot!(p2, [0.0, 100.0], [0.0, 100.0]; linestyle = :dot, color = &quot;#94A3B8&quot;, label = &quot;1:1 reference&quot;)
+Plots.annotate!(p2, 91, 96, Plots.text(&quot;Epping &#39;24&quot;, 8, :right, &quot;#1A202C&quot;))
+Plots.annotate!(p2, 18, 4, Plots.text(&quot;Glenmore &#39;23&quot;, 8, :left, &quot;#2E8B57&quot;))
+
+fig1 = Plots.plot(
+    p1,
+    p2;
+    layout = (1, 2),
+    size = (960, 440),
+    left_margin = 9Plots.mm,
+    right_margin = 5Plots.mm,
+    bottom_margin = 7Plots.mm,
+    top_margin = 5Plots.mm,
+)
+png_figure(fig1)</code></pre><p><img src="../02_uk_ash_dieback_knowledge_graph_files/figure-commonmark/fig-ash-surveillance-severity-output-1.png" alt/></p><p>Figure 1: Left: Forest Research woodland ash dieback infection percentages across eight UK/Irish sites in 2023 and 2024, showing the 70% critical-triage threshold. Right: crown loss vs infection severity across all 12 surveys coloured by disease stage.</p><h2 id="3.-Impact-Pathways-and-Datalog-Extinction-Risk-Triage"><a class="docs-heading-anchor" href="#3.-Impact-Pathways-and-Datalog-Extinction-Risk-Triage">3. Impact Pathways &amp; Datalog Extinction-Risk Triage</a><a id="3.-Impact-Pathways-and-Datalog-Extinction-Risk-Triage-1"></a><a class="docs-heading-anchor-permalink" href="#3.-Impact-Pathways-and-Datalog-Extinction-Risk-Triage" title="Permalink"></a></h2><p>Using the composite property path <code>affects / ^depends_on</code>, we trace every taxon exposed through <em>Hymenoscyphus fraxineus</em> infection of <em>Fraxinus excelsior</em>, then apply stratified <code>Datalog.jl</code> rules to separate critical extinction priorities from moderate decline risks and critically infected woodlands.</p><pre><code class="language-julia hljs">threatened = path_query(
+    g,
+    :hymenoscyphus_fraxineus,
+    path_seq(EdgeStep(:affects), inv_step(:depends_on)),
+)
+replacements = predecessors(g, :fraxinus_excelsior, :replacement_for)
+println(&quot;Species exposed via affects/^depends_on: &quot;, length(threatened))
+println(&quot;Candidate native replacement trees:      &quot;, join([entity(g, r).label for r in replacements], &quot;, &quot;))
+
+triage_rules = &quot;&quot;&quot;
+threatened_status(critical).
+threatened_status(endangered).
+threatened_status(vulnerable).
+
+faces_risk(Sp, ash_dieback_extinction) :-
+    associated_species(Sp),
+    host_specificity(Sp, &quot;obligate&quot;).
+
+faces_risk(Sp, critical_extinction) :-
+    faces_risk(Sp, ash_dieback_extinction),
+    has_status(Sp, St),
+    threatened_status(St).
+
+faces_risk(Sp, population_decline) :-
+    associated_species(Sp),
+    host_specificity(Sp, &quot;high&quot;).
+
+critical_site(Site) :-
+    observed_at(Obs, Site),
+    infection_pct(Obs, Pct),
+    Pct &gt; 70.
+&quot;&quot;&quot;
+
+dl_ash = reason_datalog(g, triage_rules; track_provenance = true)
+crit_sp = sort([t[1] for t in Datalog.facts(dl_ash, :faces_risk) if t[2] === :critical_extinction])
+crit_sites = sort([t[1] for t in Datalog.facts(dl_ash, :critical_site)])
+
+println(&quot;\nCritical extinction-risk obligate specialists (&quot;, length(crit_sp), &quot;):&quot;)
+for sp in crit_sp
+    e = entity(g, sp)
+    st = first(neighbors(g, sp, :has_status))
+    println(&quot;  - &quot;, e.label, &quot; (&quot;, e.properties[:taxon_group], &quot;, status = &quot;, st, &quot;)&quot;)
+end
+println(&quot;Critically infected woodlands (&gt;70%): &quot;, join([entity(g, s).label for s in crit_sites], &quot;, &quot;))
+
+proof_lichen = explain_derivation(dl_ash, :faces_risk, :lecanora_sublivescens, :critical_extinction)
+println(&quot;\nProof tree for Ash Lichen (Lecanora sublivescens):&quot;)
+println(proof_lichen)</code></pre><pre><code class="nohighlight hljs">Species exposed via affects/^depends_on: 15
+Candidate native replacement trees:      Pedunculate Oak, Field Maple, Small-leaved Lime, Rowan, Common Alder
+
+Critical extinction-risk obligate specialists (4):
+  - Centre-barred Sallow (moth, status = vulnerable)
+  - Jewel Beetle (beetle, status = endangered)
+  - Ash Lichen (lichen, status = critical)
+  - Triangle-marked Tortrix (moth, status = vulnerable)
+Critically infected woodlands (&gt;70%): Epping Forest, Thetford Forest, Wyre Forest
+
+Proof tree for Ash Lichen (Lecanora sublivescens):
+faces_risk(lecanora_sublivescens, critical_extinction) [rule 2]
+  faces_risk(lecanora_sublivescens, ash_dieback_extinction) [rule 1]
+    associated_species(lecanora_sublivescens) [EDB]
+    host_specificity(lecanora_sublivescens, &quot;obligate&quot;) [EDB]
+  has_status(lecanora_sublivescens, critical) [EDB]
+  threatened_status(critical) [EDB]</code></pre><h2 id="4.-Exact-ProbLog-Woodland-Outcomes-and-Causal-do(management)-Decisions"><a class="docs-heading-anchor" href="#4.-Exact-ProbLog-Woodland-Outcomes-and-Causal-do(management)-Decisions">4. Exact ProbLog Woodland Outcomes &amp; Causal <code>do(management)</code> Decisions</a><a id="4.-Exact-ProbLog-Woodland-Outcomes-and-Causal-do(management)-Decisions-1"></a><a class="docs-heading-anchor-permalink" href="#4.-Exact-ProbLog-Woodland-Outcomes-and-Causal-do(management)-Decisions" title="Permalink"></a></h2><p>We encode woodland infection, <em>Armillaria</em> co-infection, genetic resistance, and active silvicultural management in exact <code>Rational{BigInt}</code> <code>ProbLog</code>, contrasting causal <code>do(management_intervention = true)</code> against baseline and a wet-summer no-management worst case, and then compute exact expected utility, EVPI, seasonal-forecast EVSI, and a tree-survival <code>ChanceGuardrail</code> via <code>DecisionAnalysis.jl</code>.</p><pre><code class="language-julia hljs">woodland_prog = ProbLog.parse_problog(
+    &quot;&quot;&quot;
+    1/20::genetic_resistance.
+    9/10::pathogen_present.
+    3/10::management_intervention.
+    2/5::secondary_infection.
+    3/5::wet_summer.
+
+    spore_dispersal :- pathogen_present, wet_summer.
+    infection :- spore_dispersal, \\+genetic_resistance.
+    rapid_decline :- infection, secondary_infection.
+    slow_decline :- infection, \\+secondary_infection, \\+management_intervention.
+    managed_decline :- infection, management_intervention, \\+secondary_infection.
+    tree_survival :- \\+infection.
+    tree_survival :- management_intervention, \\+rapid_decline.
+
+    query(infection).
+    query(rapid_decline).
+    query(slow_decline).
+    query(managed_decline).
+    query(tree_survival).
+    &quot;&quot;&quot;,
+)
+
+ash_cmp = compare_policy_scenarios(
+    woodland_prog,
+    [
+        :baseline =&gt; nothing,
+        :do_managed =&gt; (interventions = [&quot;management_intervention&quot; =&gt; true],),
+        :worst_case =&gt; (
+            interventions = [&quot;management_intervention&quot; =&gt; false],
+            evidence = [&quot;wet_summer&quot; =&gt; true],
+        ),
+    ];
+    exact = true,
+)
+
+outcomes_list = [&quot;infection&quot;, &quot;rapid_decline&quot;, &quot;slow_decline&quot;, &quot;managed_decline&quot;, &quot;tree_survival&quot;]
+md_table(
+    [&quot;Woodland Outcome&quot;, &quot;Baseline&quot;, &quot;do(Active Management)&quot;, &quot;No Mgmt + Wet Summer&quot;],
+    [
+        [
+            k,
+            ash_cmp[:baseline, k],
+            ash_cmp[:do_managed, k],
+            ash_cmp[:worst_case, k],
+        ] for k in outcomes_list
+    ];
+    digits = 4,
+)</code></pre><table><tr><th style="text-align: left">Woodland Outcome</th><th style="text-align: right">Baseline</th><th style="text-align: right">do(Active Management)</th><th style="text-align: right">No Mgmt + Wet Summer</th></tr><tr><td style="text-align: left">infection</td><td style="text-align: right">513/1000 (0.513)</td><td style="text-align: right">513/1000 (0.513)</td><td style="text-align: right">171/200 (0.855)</td></tr><tr><td style="text-align: left">rapid_decline</td><td style="text-align: right">513/2500 (0.2052)</td><td style="text-align: right">513/2500 (0.2052)</td><td style="text-align: right">171/500 (0.342)</td></tr><tr><td style="text-align: left">slow_decline</td><td style="text-align: right">10773/50000 (0.2155)</td><td style="text-align: right">0/1 (0.0)</td><td style="text-align: right">513/1000 (0.513)</td></tr><tr><td style="text-align: left">managed_decline</td><td style="text-align: right">4617/50000 (0.0923)</td><td style="text-align: right">1539/5000 (0.3078)</td><td style="text-align: right">0/1 (0.0)</td></tr><tr><td style="text-align: left">tree_survival</td><td style="text-align: right">28967/50000 (0.5793)</td><td style="text-align: right">1987/2500 (0.7948)</td><td style="text-align: right">29/200 (0.145)</td></tr></table><p>Now wire the same exact <code>ProbLog</code> woodland model into <code>DecisionAnalysis.jl</code>, treating <code>wet_summer</code> as the uncertain seasonal climate state and comparing <code>:no_management</code> against <code>:active_management</code> (costing 38 conservation-budget units, where <code>tree_survival</code> yields 90 units and <code>rapid_decline</code> incurs a -40 biodiversity penalty):</p><pre><code class="language-julia hljs">ash_actions = [
+    :no_management =&gt; [&quot;management_intervention&quot; =&gt; false],
+    :active_management =&gt; [&quot;management_intervention&quot; =&gt; true],
+]
+dp_ash = kg_decision_problem(
+    woodland_prog,
+    ash_actions,
+    [&quot;tree_survival&quot; =&gt; 90, &quot;rapid_decline&quot; =&gt; -40];
+    exact = true,
+    states = [&quot;wet_summer&quot;],
+    action_costs = [:no_management =&gt; 0, :active_management =&gt; 38],
+    baseline = :no_management,
+)
+
+res_ash_meu = decide(dp_ash, MaxExpectedUtility())
+v_ash_evpi = evpi(dp_ash)
+
+# Met Office seasonal rainfall forecast: 80% accuracy on wet vs dry summer
+exp_weather = Experiment(
+    Rational{BigInt}[
+        4 // 5 1 // 5;
+        1 // 5 4 // 5
+    ];
+    signals = [:forecast_wet, :forecast_dry],
+    states = dp_ash.payoff.states,
+)
+v_ash_evsi = evsi(dp_ash, exp_weather)
+
+dp_surv_prob = kg_decision_problem(
+    woodland_prog,
+    ash_actions,
+    [&quot;tree_survival&quot; =&gt; 1];
+    exact = true,
+    states = [&quot;wet_summer&quot;],
+)
+gr_surv = ChanceGuardrail(:survival_floor, dp_surv_prob.payoff, 3 // 5, 1 // 1)
+audit_ash = guardrail_audit(dp_ash, [gr_surv])
+
+md_table(
+    [&quot;Decision Metric&quot;, &quot;Exact Value&quot;],
+    [
+        [&quot;MEU optimal woodland policy&quot;, first_choice(res_ash_meu)],
+        [&quot;Exact EVPI (knowing wet vs dry summer)&quot;, v_ash_evpi],
+        [&quot;Exact EVSI (80%-accurate seasonal forecast)&quot;, v_ash_evsi],
+        [&quot;Guardrail-compliant action (`P(survival) &gt;= 0.6`)&quot;, audit_ash.pure_action],
+        [&quot;Guardrail shadow cost&quot;, audit_ash.shadow_cost_pure],
+    ],
+)</code></pre><table><tr><th style="text-align: left">Decision Metric</th><th style="text-align: right">Exact Value</th></tr><tr><td style="text-align: left">MEU optimal woodland policy</td><td style="text-align: right"><code>:no_management</code></td></tr><tr><td style="text-align: left">Exact EVPI (knowing wet vs dry summer)</td><td style="text-align: right">2451/500 (4.902)</td></tr><tr><td style="text-align: left">Exact EVSI (80%-accurate seasonal forecast)</td><td style="text-align: right">551/625 (0.882)</td></tr><tr><td style="text-align: left">Guardrail-compliant action (<code>P(survival) &gt;= 0.6</code>)</td><td style="text-align: right"><code>:active_management</code></td></tr><tr><td style="text-align: left">Guardrail shadow cost</td><td style="text-align: right">5149/500 (10.298)</td></tr></table><pre><code class="language-julia hljs">out_labels = [&quot;Infection&quot;, &quot;Rapid\nDecline&quot;, &quot;Slow\nDecline&quot;, &quot;Managed\nDecline&quot;, &quot;Tree\nSurvival&quot;]
+v_base = [Float64(ash_cmp[:baseline, k]) for k in outcomes_list]
+v_man = [Float64(ash_cmp[:do_managed, k]) for k in outcomes_list]
+v_bad = [Float64(ash_cmp[:worst_case, k]) for k in outcomes_list]
+
+xo = collect(1:5)
+r1 = Plots.bar(
+    xo .- 0.25,
+    v_base;
+    bar_width = 0.23,
+    color = &quot;#64748B&quot;,
+    label = &quot;Baseline&quot;,
+    xticks = (xo, out_labels),
+    ylims = (0.0, 1.18),
+    ylabel = &quot;Exact probability&quot;,
+    title = &quot;Exact ProbLog Woodland Outcomes&quot;,
+    legend = :top,
+    legend_columns = 3,
+)
+Plots.bar!(r1, xo, v_man; bar_width = 0.23, color = &quot;#2E8B57&quot;, label = &quot;do(Managed)&quot;)
+Plots.bar!(r1, xo .+ 0.25, v_bad; bar_width = 0.23, color = &quot;#C0392B&quot;, label = &quot;Worst Case&quot;)
+
+# State-conditional utilities from dp_ash.payoff.Q
+q_mat = Float64.(dp_ash.payoff.Q)
+st_labels = [s === :wet_summer_true ? &quot;Wet Summer\n(P = 0.6)&quot; : &quot;Dry Summer\n(P = 0.4)&quot; for s in dp_ash.payoff.states]
+xs2 = collect(1:length(st_labels))
+y_lo = min(0.0, minimum(q_mat)) - 14.0
+y_hi = maximum(q_mat) + 28.0
+r2 = Plots.bar(
+    xs2 .- 0.18,
+    q_mat[1, :];
+    bar_width = 0.34,
+    color = &quot;#C0392B&quot;,
+    label = &quot;No Management&quot;,
+    xticks = (xs2, st_labels),
+    xlims = (0.4, 2.6),
+    ylabel = &quot;Net utility (after cost)&quot;,
+    title = &quot;Payoffs (EVPI = $(round(Float64(v_ash_evpi); digits = 2)), EVSI = $(round(Float64(v_ash_evsi); digits = 2)))&quot;,
+    ylims = (y_lo, y_hi),
+    legend = :top,
+    legend_columns = 2,
+)
+Plots.bar!(r2, xs2 .+ 0.18, q_mat[2, :]; bar_width = 0.34, color = &quot;#2E8B57&quot;, label = &quot;Active Management&quot;)
+Plots.hline!(r2, [0.0]; color = &quot;#1A202C&quot;, linewidth = 1, label = false)
+for j in 1:length(st_labels)
+    v1 = q_mat[1, j]
+    v2 = q_mat[2, j]
+    Plots.annotate!(r2, j - 0.18, v1 + (v1 &gt;= 0 ? 3.5 : -6.0), Plots.text(string(round(v1; digits = 1)), 8, :center, &quot;#1A202C&quot;))
+    Plots.annotate!(r2, j + 0.18, v2 + (v2 &gt;= 0 ? 3.5 : -6.0), Plots.text(string(round(v2; digits = 1)), 8, :center, &quot;#1A202C&quot;))
+end
+
+fig2 = Plots.plot(
+    r1,
+    r2;
+    layout = (1, 2),
+    size = (960, 440),
+    left_margin = 7Plots.mm,
+    right_margin = 5Plots.mm,
+    bottom_margin = 8Plots.mm,
+    top_margin = 5Plots.mm,
+)
+png_figure(fig2)</code></pre><p><img src="../02_uk_ash_dieback_knowledge_graph_files/figure-commonmark/fig-ash-problog-management-output-1.png" alt/></p><p>Figure 2: Left: exact ProbLog ash woodland outcome probabilities across baseline, <code>do(active management)</code>, and wet-summer un-managed worst case. Right: conditional expected utility under wet vs dry summer states alongside exact EVPI and seasonal-forecast EVSI.</p><h2 id="5.-Provenance-and-Interoperable-Export"><a class="docs-heading-anchor" href="#5.-Provenance-and-Interoperable-Export">5. Provenance &amp; Interoperable Export</a><a id="5.-Provenance-and-Interoperable-Export-1"></a><a class="docs-heading-anchor-permalink" href="#5.-Provenance-and-Interoperable-Export" title="Permalink"></a></h2><pre><code class="language-julia hljs">prov_ash = export_prov_o(g)
+jld_ash = export_jsonld(g)
+println(&quot;Ash dieback PROV-O: &quot;, length(split(prov_ash, &#39;\n&#39;)), &quot; lines (&quot;, length(prov_ash), &quot; bytes)&quot;)
+println(&quot;Ash dieback JSON-LD: &quot;, length(split(jld_ash, &#39;\n&#39;)), &quot; lines (&quot;, length(jld_ash), &quot; bytes)&quot;)</code></pre><pre><code class="nohighlight hljs">Ash dieback PROV-O: 73 lines (3581 bytes)
+Ash dieback JSON-LD: 544 lines (17315 bytes)</code></pre><h2 id="References"><a class="docs-heading-anchor" href="#References">References</a><a id="References-1"></a><a class="docs-heading-anchor-permalink" href="#References" title="Permalink"></a></h2><ul><li>Mitchell, R. J., J. K. Beaton, P. E. Bellamy, et al. 2014. “Ash Dieback in the UK: A Review of the Ecological and Conservation Implications and Potential Management Options.” <em>Biological Conservation</em> 175: 95–109. <a href="https://doi.org/10.1016/j.biocon.2014.04.019">https://doi.org/10.1016/j.biocon.2014.04.019</a>.</li></ul><ul><li>Stocks, Jonathan J., Carey L. Metheringham, William J. Plumb, et al. 2019. “Genomic Basis of European Ash Tree Resistance to Ash Dieback Fungus.” <em>Nature Ecology &amp; Evolution</em> 3: 1686–96. <a href="https://doi.org/10.1038/s41559-019-1036-6">https://doi.org/10.1038/s41559-019-1036-6</a>.</li></ul></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../01_marine_food_web_knowledge_graph/">« Northeastern Atlantic Marine Food Web Knowledge Graph</a><a class="docs-footer-nextpage" href="../03_bbnet_rocky_shore_and_mpa_triangulation/">Stafford et al. (2015) Rocky Shore and MPA Triangulation »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Wednesday 9 December 2026 17:33">Wednesday 9 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
