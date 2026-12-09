@@ -18,9 +18,11 @@ DOT export.
   [`has_entity`](@ref), [`has_relation`](@ref), [`neighbors`](@ref),
   [`predecessors`](@ref), [`subgraph`](@ref), [`graph_summary`](@ref),
   [`entity_profile`](@ref).
-- **Tabular Survey Ingestion & Export:** [`ColumnBinding`](@ref), [`EntityRefCol`](@ref),
-  [`PropertyCol`](@ref), [`TableMapping`](@ref), [`IngestionReport`](@ref),
-  [`ingest_table!`](@ref), [`export_entity_table`](@ref), [`export_relation_table`](@ref).
+- **Tabular Survey Ingestion & Open-Interchange I/O:** [`ColumnBinding`](@ref),
+  [`EntityRefCol`](@ref), [`PropertyCol`](@ref), [`TableMapping`](@ref),
+  [`IngestionReport`](@ref), [`ingest_table!`](@ref), [`export_entity_table`](@ref),
+  [`export_relation_table`](@ref), [`import_kgx`](@ref), [`export_kgx`](@ref),
+  [`import_globi`](@ref), [`export_globi`](@ref).
 - **Declarative SHACL-Style Validation:** [`RelationConstraint`](@ref),
   [`PropertyConstraint`](@ref), [`NodeShape`](@ref), [`ValidationSchema`](@ref),
   [`validation_schema`](@ref), [`ValidationViolation`](@ref), [`ValidationReport`](@ref),
@@ -39,6 +41,16 @@ DOT export.
   [`bbnet_to_kg`](@ref), [`bbnet_to_problog`](@ref), [`rocky_shore_bbnet`](@ref),
   [`rocky_shore_scenarios`](@ref), [`mpa_bbnet`](@ref), [`mpa_scenarios`](@ref),
   [`marine_food_web_kg`](@ref), [`ash_dieback_kg`](@ref).
+- **ARIA TA1-Aligned Ecological Knowledge Graphs & Reasoning Packs:**
+  [`oak_woodland_kg`](@ref), [`oak_rnai_safety_rules`](@ref),
+  [`oak_impulsa_problog`](@ref), [`flowering_and_seed_kg`](@ref),
+  [`flowering_regulatory_bbnet`](@ref), [`seed_priming_problog`](@ref),
+  [`shield_amphibian_holobiont_kg`](@ref), [`shield_probiotic_triage_rules`](@ref),
+  [`shield_holobiont_problog`](@ref), [`pollinator_multistressor_kg`](@ref),
+  [`pollinator_spillover_rules`](@ref), [`pollinator_resilience_problog`](@ref),
+  [`futuremoss_peatland_kg`](@ref), [`futuremoss_screening_rules`](@ref),
+  [`futuremoss_drought_problog`](@ref), [`marram_dune_kg`](@ref),
+  [`marram_biosafety_rules`](@ref), [`marram_dune_problog`](@ref).
 - **Semantic Web, Provenance & Visual Export:** [`export_turtle`](@ref),
   [`export_ntriples`](@ref), [`export_jsonld`](@ref), [`export_prov_o`](@ref),
   [`to_dot`](@ref).
@@ -67,9 +79,10 @@ export add_entity!, add_entities!, add_relation!, set_property!, remove_entity!,
     remove_relation!, entity, entities, relations, has_entity, has_relation, neighbors,
     predecessors, subgraph, graph_summary, entity_profile
 
-# Tabular survey ingestion & export
+# Tabular survey ingestion & open-interchange KGX / GloBI I/O
 export ColumnBinding, EntityRefCol, PropertyCol, TableMapping, IngestionReport
 export ingest_table!, export_entity_table, export_relation_table
+export import_kgx, export_kgx, import_globi, export_globi
 
 # Declarative SHACL-inspired validation
 export RelationConstraint, PropertyConstraint, NodeShape, ValidationSchema,
@@ -91,6 +104,16 @@ export bbnet_scale_to_prob, bbnet_prob_to_scale, bbnet_propagate, acyclic_bbnet,
 export rocky_shore_bbnet, rocky_shore_scenarios, mpa_bbnet, mpa_scenarios,
     marine_food_web_kg, ash_dieback_kg
 
+# ARIA TA1-aligned ecological knowledge graphs, Datalog rulesets, BBNet & ProbLog packs
+export oak_woodland_kg, oak_rnai_safety_rules, oak_impulsa_problog
+export flowering_and_seed_kg, flowering_regulatory_bbnet, seed_priming_problog
+export shield_amphibian_holobiont_kg, shield_probiotic_triage_rules,
+    shield_holobiont_problog
+export pollinator_multistressor_kg, pollinator_spillover_rules,
+    pollinator_resilience_problog
+export futuremoss_peatland_kg, futuremoss_screening_rules, futuremoss_drought_problog
+export marram_dune_kg, marram_biosafety_rules, marram_dune_problog
+
 # Semantic web, PROV-O & DOT export
 export export_turtle, export_ntriples, export_jsonld, export_prov_o, to_dot
 
@@ -106,6 +129,8 @@ include("datalog_bridge.jl")
 include("problog_bridge.jl")
 include("bbnet.jl")
 include("datasets.jl")
+include("importers.jl")
+include("ta1_datasets.jl")
 include("export.jl")
 include("extensions.jl")
 

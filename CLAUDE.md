@@ -8,8 +8,12 @@ Stafford et al. (2015) `bbnet` triangulation, and semantic-web / PROV-O / DOT ex
 ## Architecture & Invariants
 
 - **Lean, pure-Julia `[deps]`:** `Datalog`, `EcologicalInterfaces`, `ModelProvenance`,
-  `ProbLog`, `Tables`. Zero `Catlab`, `ACSets`, `DuckDB`, `SQLite`, `Graphviz_jll`,
-  `EzXML`, `HTTP`, or `Plots` in core `[deps]`.
+  `ProbLog`, `Tables`. Zero `Catlab`, `ACSets`, `CSV`, `DataFrames`, `DuckDB`, `SQLite`,
+  `Graphviz_jll`, `EzXML`, `HTTP`, or `Plots` in core `[deps]`.
+- **Open-interchange KGX & GloBI I/O:** `import_kgx` / `export_kgx` (Biolink KGX) and
+  `import_globi` / `export_globi` (GloBI with OBO `RO_*` URIs) parse files, `IO`, and
+  `Tables.jl` tables in pure Julia with lossless round-trip and automatic
+  `ModelProvenance.EvidenceLedger` population.
 - **Indexed typed graph store:** `EcoKnowledgeGraph` maintains deterministic insertion
   order (`entity_order`), per-kind buckets (`by_kind`), O(1) edge lookup (`edge_index`),
   and forward/reverse adjacency maps (`out_adj`, `in_adj`). Symmetric schema relations

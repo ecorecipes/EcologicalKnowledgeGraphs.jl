@@ -3,6 +3,44 @@
 All notable changes to `EcologicalKnowledgeGraphs.jl` are documented in this file.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-12-09
+
+### Added
+
+- Pure-Julia, zero-heavy-dependency open-interchange importers and exporters
+  (`src/importers.jl`):
+  - `import_kgx` / `export_kgx` for Biolink KGX TSV/Tables.jl graphs (KG-Hub /
+    KG-Microbe; Caufield et al. 2023), supporting multi-category pipe CURIEs,
+    `strict_nodes`, tab/newline escaping, lossless round-trips, and automatic
+    `ModelProvenance.EvidenceLedger` population.
+  - `import_globi` / `export_globi` for Global Biotic Interactions (GloBI; Poelen et al.
+    2014) TSV/CSV/Tables.jl interaction records with camelCase-to-snake_case relation
+    normalisation, OBO Relations Ontology (`RO_*`) URI mapping, taxon deduplication, and
+    DOI provenance.
+- Six literature-grounded ARIA TA1-aligned ecological knowledge graphs with strict
+  `ValidationSchema` contracts, primary-DOI `ModelProvenance.EvidenceLedger`s, stratified
+  `Datalog` rulesets, `BBNetModel`, and exact `Rational{BigInt}` `ProbLog` models
+  (`src/ta1_datasets.jl`):
+  - UK Oak Woodland, Immunity & RNAi Off-Target KG (`oak_woodland_kg`,
+    `oak_rnai_safety_rules`, `oak_impulsa_problog`; OakEcol + PHI-base + FungalTraits).
+  - Tree Flowering-Time Regulatory Network & Seed-Priming KG (`flowering_and_seed_kg`,
+    `flowering_regulatory_bbnet`, `seed_priming_problog`; FLOR-ID + KnetMiner + Kew/SER
+    SID).
+  - SHIELD Amphibian Skin-Holobiont & Chytrid KG (`shield_amphibian_holobiont_kg`,
+    `shield_probiotic_triage_rules`, `shield_holobiont_problog`; AmphiBIO + Woodhams DB +
+    MIBiG 4.0 + AmphibianDisease.org).
+  - UK Pollinator Multi-Stressor, Viral Spillover & AMP Immunity KG
+    (`pollinator_multistressor_kg`, `pollinator_spillover_rules`,
+    `pollinator_resilience_problog`; DoPI + Virus-Host DB + PPDB/ECOTOX + DRAMP 4.0).
+  - FutureMoss Peatland *Sphagnum* Drought & Carbon KG (`futuremoss_peatland_kg`,
+    `futuremoss_screening_rules`, `futuremoss_drought_problog`; BRYOATT + Bengtsson et
+    al. + ENVO).
+  - Marram Grass Coastal Dune & TA5 Biosafety KG (`marram_dune_kg`,
+    `marram_biosafety_rules`, `marram_dune_problog`; PLANTATT + LEDA + TRY v5 + IUCN
+    GISD).
+- Two new executed Quarto vignettes (`04_ta1_holobiont_and_pollinator_kgs` and
+  `05_ta1_trees_peatland_and_dune_kgs`) synced into `docs/src/vignettes/`.
+
 ## [0.1.0] - 2026-12-09
 
 ### Added
