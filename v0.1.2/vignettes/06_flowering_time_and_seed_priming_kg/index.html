@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Tree Flowering-Time Regulatory Network &amp; Seed-Priming Knowledge Graph · EcologicalKnowledgeGraphs.jl</title><meta name="title" content="Tree Flowering-Time Regulatory Network &amp; Seed-Priming Knowledge Graph · EcologicalKnowledgeGraphs.jl"/><meta property="og:title" content="Tree Flowering-Time Regulatory Network &amp; Seed-Priming Knowledge Graph · EcologicalKnowledgeGraphs.jl"/><meta property="twitter:title" content="Tree Flowering-Time Regulatory Network &amp; Seed-Priming Knowledge Graph · EcologicalKnowledgeGraphs.jl"/><meta name="description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="og:description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="twitter:description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="og:url" content="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/06_flowering_time_and_seed_priming_kg/"/><meta property="twitter:url" content="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/06_flowering_time_and_seed_priming_kg/"/><link rel="canonical" href="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/06_flowering_time_and_seed_priming_kg/"/><script data-outdated-warner src="../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../assets/documenter.js"></script><script src="../../search_index.js"></script><script src="../../siteinfo.js"></script><script src="../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href="../../">EcologicalKnowledgeGraphs.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../">Home</a></li><li><a class="tocitem" href="../../guide/">User Guide</a></li><li><span class="tocitem">Vignettes</span><ul><li><a class="tocitem" href="../01_marine_food_web_knowledge_graph/">Northeastern Atlantic Marine Food Web Knowledge Graph</a></li><li><a class="tocitem" href="../02_uk_ash_dieback_knowledge_graph/">UK Ash Dieback Knowledge Graph: Disease Triage and Conditional Policy Analysis</a></li><li><a class="tocitem" href="../03_rocky_shore_intertidal_bbnet_kg/">Rocky Shore Intertidal Community Knowledge Graph: Five-Paradigm Triangulation</a></li><li><a class="tocitem" href="../04_mpa_socioecological_bbnet_kg/">Marine Protected Area Socio-Ecological Network Knowledge Graph</a></li><li><a class="tocitem" href="../05_oak_woodland_immunity_and_rnai_kg/">UK Oak Woodland Immunity &amp; RNAi Off-Target Screening Knowledge Graph</a></li><li class="is-active"><a class="tocitem" href>Tree Flowering-Time Regulatory Network &amp; Seed-Priming Knowledge Graph</a><ul class="internal"><li><a class="tocitem" href="#1.-Loading-the-Flowering-and-Seed-Priming-KG-and-Per-Entry-Provenance-Audit"><span>1. Loading the Flowering &amp; Seed-Priming KG &amp; Per-Entry Provenance Audit</span></a></li><li><a class="tocitem" href="#2.-SHACL-Contract-Validation,-Trait-Overview-and-Stratified-Datalog-Screening"><span>2. SHACL Contract Validation, Trait Overview &amp; Stratified Datalog Screening</span></a></li><li><a class="tocitem" href="#3.-Contrasting-Three-Model-Classes-on-the-Same-9-Gene-FLOR-ID-System"><span>3. Contrasting Three Model Classes on the Same 9-Gene FLOR-ID System</span></a></li><li><a class="tocitem" href="#4.-Exact-ProbLog-Seed-Priming-Scenarios,-Hydration-Window-Sensitivity-and-Conditional-VOI"><span>4. Exact ProbLog Seed-Priming Scenarios, Hydration-Window Sensitivity &amp; Conditional VOI</span></a></li><li><a class="tocitem" href="#5.-Per-Entry-W3C-PROV-O-Export"><span>5. Per-Entry W3C PROV-O Export</span></a></li><li><a class="tocitem" href="#6.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation"><span>6. Limitations of This Model Class &amp; Open-Set Multi-Model Triangulation</span></a></li><li><a class="tocitem" href="#References"><span>References</span></a></li></ul></li><li><a class="tocitem" href="../07_shield_amphibian_holobiont_kg/">SHIELD Amphibian Skin-Holobiont &amp; Chytrid Biosafety Knowledge Graph</a></li><li><a class="tocitem" href="../08_pollinator_multistressor_and_spillover_kg/">UK Pollinator Multi-Stressor, Viral Spillover &amp; Immunity Knowledge Graph</a></li><li><a class="tocitem" href="../09_futuremoss_peatland_sphagnum_kg/">FutureMoss Peatland Sphagnum Drought Resilience &amp; Carbon Knowledge Graph</a></li><li><a class="tocitem" href="../10_marram_dune_and_biosafety_kg/">Marram Grass Coastal Dune Adaptation &amp; TA5 Biosafety Governance Knowledge Graph</a></li></ul></li><li><a class="tocitem" href="../../api/">API Reference</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Vignettes</a></li><li class="is-active"><a href>Tree Flowering-Time Regulatory Network &amp; Seed-Priming Knowledge Graph</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Tree Flowering-Time Regulatory Network &amp; Seed-Priming Knowledge Graph</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/ecorecipes/EcologicalKnowledgeGraphs.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/ecorecipes/EcologicalKnowledgeGraphs.jl/blob/main/docs/src/vignettes/06_flowering_time_and_seed_priming_kg.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="Tree-Flowering-Time-Regulatory-Network-and-Seed-Priming-Knowledge-Graph"><a class="docs-heading-anchor" href="#Tree-Flowering-Time-Regulatory-Network-and-Seed-Priming-Knowledge-Graph">Tree Flowering-Time Regulatory Network &amp; Seed-Priming Knowledge Graph</a><a id="Tree-Flowering-Time-Regulatory-Network-and-Seed-Priming-Knowledge-Graph-1"></a><a class="docs-heading-anchor-permalink" href="#Tree-Flowering-Time-Regulatory-Network-and-Seed-Priming-Knowledge-Graph" title="Permalink"></a></h1><p>Simon Frost</p><ul><li><a href="#1-loading-the-flowering--seed-priming-kg--per-entry-provenance-audit">1. Loading the Flowering &amp; Seed-Priming KG &amp; Per-Entry Provenance Audit</a></li><li><a href="#2-shacl-contract-validation-trait-overview--stratified-datalog-screening">2. SHACL Contract Validation, Trait Overview &amp; Stratified Datalog Screening</a></li><li><a href="#3-contrasting-three-model-classes-on-the-same-9-gene-flor-id-system">3. Contrasting Three Model Classes on the Same 9-Gene FLOR-ID System</a></li><li><a href="#4-exact-problog-seed-priming-scenarios-hydration-window-sensitivity--conditional-voi">4. Exact ProbLog Seed-Priming Scenarios, Hydration-Window Sensitivity &amp; Conditional VOI</a></li><li><a href="#5-per-entry-w3c-prov-o-export">5. Per-Entry W3C PROV-O Export</a></li><li><a href="#6-limitations-of-this-model-class--open-set-multi-model-triangulation">6. Limitations of This Model Class &amp; Open-Set Multi-Model Triangulation</a></li></ul><blockquote><p><strong>Scope and Epistemic Status.</strong> This vignette analyses a single knowledge graph (<code>flowering_and_seed_kg()</code>), its companion signed regulatory network projection (<code>flowering_regulatory_bbnet()</code>), and a small propositional ProbLog seed-priming model (<code>seed_priming_problog()</code>). It is <strong>not</strong> an authoritative tree-breeding design, a physiological phenology simulator, or an operational silvicultural forecast. Notably, <strong>60.5% of all graph entries (46 of 76)</strong> carry <code>ModelProvenance</code> grade <code>:proxy_taxon</code> because the 9-gene <em>Arabidopsis thaliana</em> <strong>FLOR-ID</strong> regulatory topology (Bouché et al. 2016) and <strong>KnetMiner</strong> cross-species orthology links (Hassani-Pak et al. 2021) are projected onto temperate UK forest trees rather than derived from species-specific tree ChIP-seq or perturbation experiments. A further <strong>15.8% (12 of 76)</strong> carry <code>:knowledge_gap</code> — representing exploratory reversible <code>FT</code>/<code>TFL1</code> flowering-acceleration and recalcitrant seed-priming protocols aligned with public ARIA TA1 accelerated tree-flowering and resilient seed-priming concepts (labelled in the graph as <em>Rothamsted Flowering Time</em> and <em>Kew SPEED</em>) — alongside <strong>15 <code>:empirical</code> entries (19.7%)</strong> from FLOR-ID and the <strong>Kew/SER Seed Information Database (SID)</strong> and <strong>3 <code>:expert_elicitation</code> entries (4.0%)</strong> for orthodox seed priming. Every entity, edge, and derived relation exposes its provenance explicitly so model-transfer assumptions remain auditable.</p></blockquote><p>Long juvenile phases — spanning 15 to 40 years in UK canopy trees such as English oak (<em>Quercus robur</em>), European beech (<em>Fagus sylvatica</em>), and common ash (<em>Fraxinus excelsior</em>) — impose a fundamental bottleneck on selective breeding for pest, pathogen, and drought resilience, whilst recalcitrant seeds such as oak acorns cannot be cryopreserved or dried using conventional orthodox seed-bank protocols. Public ARIA TA1 research directions exploring reversible flowering-time acceleration (<em>FastTrees</em> / <em>Rothamsted Flowering Time</em>) and controlled pre-sowing seed priming (<em>SmartSeeds</em> / <em>Kew SPEED</em>) motivate formalising both the conserved floral-transition network and species-specific seed storage constraints in one transparent knowledge structure.</p><p>This standalone vignette focuses exclusively on <code>flowering_and_seed_kg()</code> and its companion projection <code>flowering_regulatory_bbnet()</code>, demonstrating:</p><ol><li><strong>Per-entry provenance auditing</strong> exposing the heavy <code>:proxy_taxon</code>  and <code>:knowledge_gap</code> share alongside <code>:empirical</code> database records  and <code>:expert_elicitation</code> links;</li><li><strong>SHACL-style contract validation (<code>require_provenance = true</code>)</strong>,  multi-hop property-path queries, and stratified <code>Datalog.jl</code>  reasoning with derivation proof trees and weakest-premise provenance  materialisation (Abiteboul et al. 1995);</li><li><strong>Explicit multi-model comparison on the same 9-gene regulatory  system</strong>, contrasting static knowledge-graph path reachability,  discrete <code>LogicalEcologicalNetworks.jl</code> Boolean attractors  (<code>fixed_points</code>), and continuous <code>HillCube</code> ODE trajectories under  competing vernalisation and photoperiod regimes;</li><li><strong>Exact <code>Rational{BigInt}</code> <code>ProbLog.jl</code> seed-priming cascades</strong>  (<code>seed_priming_problog</code>; (De Raedt et al. 2007)) paired with a  parametric sensitivity sweep over the uncalibrated recalcitrant  acorn priming hydration window and model-conditional  <code>DecisionAnalysis.jl</code> VOI and safety guardrails; and</li><li><strong>Per-entry W3C PROV-O export</strong> and an explicit audit of  tree-physiology and quantitative-genetics mechanisms omitted by this  model class.</li></ol><h2 id="1.-Loading-the-Flowering-and-Seed-Priming-KG-and-Per-Entry-Provenance-Audit"><a class="docs-heading-anchor" href="#1.-Loading-the-Flowering-and-Seed-Priming-KG-and-Per-Entry-Provenance-Audit">1. Loading the Flowering &amp; Seed-Priming KG &amp; Per-Entry Provenance Audit</a><a id="1.-Loading-the-Flowering-and-Seed-Priming-KG-and-Per-Entry-Provenance-Audit-1"></a><a class="docs-heading-anchor-permalink" href="#1.-Loading-the-Flowering-and-Seed-Priming-KG-and-Per-Entry-Provenance-Audit" title="Permalink"></a></h2><pre><code class="language-julia hljs">using Datalog: Datalog
+using DecisionAnalysis: ChanceGuardrail, Experiment, MaxExpectedUtility, decide, evpi,
+    evsi, first_choice, guardrail_audit
+using EcologicalKnowledgeGraphs
+using LogicalEcologicalNetworks: final_abundance, fixed_points, hill_cube,
+    simulate_realization, species_trajectory
+using ProbLog: ProbLog
+
+g_fl, vs_fl = flowering_and_seed_kg()
+sm = graph_summary(g_fl)
+prov_audit = assert_complete_provenance(g_fl)
+
+md_table(
+    [&quot;Entity Class&quot;, &quot;Count&quot;, &quot;Summary&quot;],
+    [
+        [
+            &quot;:FloweringGene&quot;,
+            sm.entity_counts[:FloweringGene],
+            &quot;9 core FLOR-ID genes (`CO`, `FRI`, `FLC`, `SVP`, `FT`, `TFL1`, `SOC1`, `LFY`, `AP1`)&quot;,
+        ],
+        [
+            &quot;:TreeSpecies&quot;,
+            sm.entity_counts[:TreeSpecies],
+            &quot;6 UK forest trees with Kew/SER SID storage, germination, and juvenile-phase traits&quot;,
+        ],
+        [
+            &quot;:Intervention&quot;,
+            sm.entity_counts[:Intervention],
+            &quot;Reversible `FT`/`TFL1` acceleration and SPEED controlled seed drought priming&quot;,
+        ],
+    ],
+)</code></pre><table><tr><th style="text-align: left">Entity Class</th><th style="text-align: right">Count</th><th style="text-align: right">Summary</th></tr><tr><td style="text-align: left">:FloweringGene</td><td style="text-align: right">9</td><td style="text-align: right">9 core FLOR-ID genes (<code>CO</code>, <code>FRI</code>, <code>FLC</code>, <code>SVP</code>, <code>FT</code>, <code>TFL1</code>, <code>SOC1</code>, <code>LFY</code>, <code>AP1</code>)</td></tr><tr><td style="text-align: left">:TreeSpecies</td><td style="text-align: right">6</td><td style="text-align: right">6 UK forest trees with Kew/SER SID storage, germination, and juvenile-phase traits</td></tr><tr><td style="text-align: left">:Intervention</td><td style="text-align: right">2</td><td style="text-align: right">Reversible <code>FT</code>/<code>TFL1</code> acceleration and SPEED controlled seed drought priming</td></tr></table><p>Auditing every entity and directed edge confirms 100% attribution (<code>complete = true</code>) and immediately surfaces why this graph is an exploratory cross-taxon transfer model rather than an empirical forest-tree regulatory atlas:</p><pre><code class="language-julia hljs">println(prov_audit)
+provenance_audit_table(g_fl)</code></pre><pre><code class="nohighlight hljs">ProvenanceAudit(:flowering_and_seed_ta1, entities=17/17, edges=59/59, complete=true)</code></pre><table><tr><th style="text-align: left">Evidence Grade</th><th style="text-align: right">Entities</th><th style="text-align: right">Edges</th><th style="text-align: right">Total Entries</th><th style="text-align: right">Share (%)</th></tr><tr><td style="text-align: left"><code>:empirical</code></td><td style="text-align: right">15</td><td style="text-align: right">0</td><td style="text-align: right">15</td><td style="text-align: right">19.7%</td></tr><tr><td style="text-align: left"><code>:meta_analysis</code></td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">0.0%</td></tr><tr><td style="text-align: left"><code>:proxy_taxon</code></td><td style="text-align: right">0</td><td style="text-align: right">46</td><td style="text-align: right">46</td><td style="text-align: right">60.5%</td></tr><tr><td style="text-align: left"><code>:expert_elicitation</code></td><td style="text-align: right">0</td><td style="text-align: right">3</td><td style="text-align: right">3</td><td style="text-align: right">4.0%</td></tr><tr><td style="text-align: left"><code>:knowledge_gap</code></td><td style="text-align: right">2</td><td style="text-align: right">10</td><td style="text-align: right">12</td><td style="text-align: right">15.8%</td></tr><tr><td style="text-align: left"><strong>Total (attributed)</strong></td><td style="text-align: right">17/17</td><td style="text-align: right">59/59</td><td style="text-align: right">76/76</td><td style="text-align: right">100.0% (<code>complete = true</code>)</td></tr></table><pre><code class="language-julia hljs">png_figure(provenance_breakdown_plot(g_fl; title = &quot;Flowering-Time &amp; Seed-Priming KG: Per-Entry Provenance&quot;))</code></pre><p><img src="../06_flowering_time_and_seed_priming_kg_files/figure-commonmark/fig-flowering-provenance-output-1.png" alt/></p><p>Figure 1: Per-entry <code>ModelProvenance</code> evidence-grade breakdown for <code>flowering_and_seed_kg()</code> across all 17 entities and 59 directed edges (76 entries total). Whilst gene definitions and UK tree seed-trait nodes are <code>:empirical</code> (15/76), all 46 regulatory and cross-species orthology edges carry <code>:proxy_taxon</code> (60.5%), orthodox SPEED priming links carry <code>:expert_elicitation</code> (3/76), and candidate flowering-acceleration and recalcitrant priming entries are explicitly flagged <code>:knowledge_gap</code> (12/76).</p><p>Inspecting concrete entries via <code>entity_provenance</code> and <code>edge_provenance</code> contrasts empirical trait records against cross-species regulatory proxies and open hydration-window knowledge gaps:</p><pre><code class="language-julia hljs">spot_fl = [
+    (&quot;Entity `:quercus_robur`&quot;, entity_provenance(g_fl, :quercus_robur)),
+    (&quot;Edge `flc --represses--&gt; ft`&quot;, edge_provenance(g_fl, :flc, :represses, :ft)),
+    (&quot;Edge `quercus_robur --has_ortholog_gene--&gt; ft`&quot;, edge_provenance(g_fl, :quercus_robur, :has_ortholog_gene, :ft)),
+    (&quot;Edge `speed_drought_priming --applicable_to_tree--&gt; betula_pendula`&quot;, edge_provenance(g_fl, :speed_drought_priming, :applicable_to_tree, :betula_pendula)),
+    (&quot;Entity `:reversible_ft_acceleration`&quot;, entity_provenance(g_fl, :reversible_ft_acceleration)),
+    (&quot;Edge `speed_drought_priming --applicable_to_tree--&gt; quercus_robur`&quot;, edge_provenance(g_fl, :speed_drought_priming, :applicable_to_tree, :quercus_robur)),
+]
+
+md_table(
+    [&quot;Graph Entry&quot;, &quot;Grade&quot;, &quot;Gap Class&quot;, &quot;Citation Key&quot;, &quot;Source Summary&quot;],
+    [[lbl, p.grade, p.gap_class, p.citation_key, p.source] for (lbl, p) in spot_fl],
+)</code></pre><table><tr><th style="text-align: left">Graph Entry</th><th style="text-align: right">Grade</th><th style="text-align: right">Gap Class</th><th style="text-align: right">Citation Key</th><th style="text-align: right">Source Summary</th></tr><tr><td style="text-align: left">Entity <code>:quercus_robur</code></td><td style="text-align: right"><code>:empirical</code></td><td style="text-align: right">—</td><td style="text-align: right">KewSID</td><td style="text-align: right">Kew / SER Seed Information Database (SID) &amp; TreeGenes</td></tr><tr><td style="text-align: left">Edge <code>flc --represses--&gt; ft</code></td><td style="text-align: right"><code>:proxy_taxon</code></td><td style="text-align: right">—</td><td style="text-align: right">BoucheEtAl2016</td><td style="text-align: right">FLOR-ID Arabidopsis regulatory topology transferred to UK forest trees</td></tr><tr><td style="text-align: left">Edge <code>quercus_robur --has_ortholog_gene--&gt; ft</code></td><td style="text-align: right"><code>:proxy_taxon</code></td><td style="text-align: right">—</td><td style="text-align: right">HassaniPakEtAl2021</td><td style="text-align: right">KnetMiner / FLOR-ID cross-species orthology projection</td></tr><tr><td style="text-align: left">Edge <code>speed_drought_priming --applicable_to_tree--&gt; betula_pendula</code></td><td style="text-align: right"><code>:expert_elicitation</code></td><td style="text-align: right">—</td><td style="text-align: right">ARIATA1KewSPEED</td><td style="text-align: right">Kew SPEED seed-priming protocol (orthodox tree seed context)</td></tr><tr><td style="text-align: left">Entity <code>:reversible_ft_acceleration</code></td><td style="text-align: right"><code>:knowledge_gap</code></td><td style="text-align: right"><code>:structural</code></td><td style="text-align: right">ARIATA1RothamstedFlowering</td><td style="text-align: right">Candidate reversible FT/TFL1 flowering acceleration protocol</td></tr><tr><td style="text-align: left">Edge <code>speed_drought_priming --applicable_to_tree--&gt; quercus_robur</code></td><td style="text-align: right"><code>:knowledge_gap</code></td><td style="text-align: right"><code>:parametric</code></td><td style="text-align: right">ARIATA1KewSPEED</td><td style="text-align: right">Kew SPEED priming candidate (recalcitrant/intermediate tree seed hydration gap)</td></tr></table><h2 id="2.-SHACL-Contract-Validation,-Trait-Overview-and-Stratified-Datalog-Screening"><a class="docs-heading-anchor" href="#2.-SHACL-Contract-Validation,-Trait-Overview-and-Stratified-Datalog-Screening">2. SHACL Contract Validation, Trait Overview &amp; Stratified Datalog Screening</a><a id="2.-SHACL-Contract-Validation,-Trait-Overview-and-Stratified-Datalog-Screening-1"></a><a class="docs-heading-anchor-permalink" href="#2.-SHACL-Contract-Validation,-Trait-Overview-and-Stratified-Datalog-Screening" title="Permalink"></a></h2><p>The <code>ValidationSchema</code> returned alongside <code>flowering_and_seed_kg()</code> enforces both ecological integrity (every <code>:TreeSpecies</code> must carry valid Kew/SER SID trait ranges and link to conserved flowering-time orthologs) and mandatory per-entry attribution (<code>require_provenance = true</code>):</p><pre><code class="language-julia hljs">println(&quot;Baseline Flowering &amp; Seed KG conforms (schema + provenance): &quot;, validate_graph(g_fl, vs_fl).conforms)
+
+g_bad = copy(g_fl)
+add_entity!(
+    g_bad,
+    :unscreened_conifer,
+    :TreeSpecies;
+    label = &quot;Unattributed Conifer&quot;,
+    properties = (
+        common_name = &quot;Unattributed Conifer&quot;,
+        latin_name = &quot;Conifera sp.&quot;,
+        seed_storage = :orthodox,
+        desiccation_tolerant = true,
+        germ_temp_opt_c = 18.0,
+        generation_time_yr = 30,
+        speed_priming_compatible = true,
+    ),
+)
+rep_bad = validate_graph(g_bad, vs_fl)
+println(&quot;With unattributed tree lacking ortholog links — conforms: &quot;, rep_bad.conforms, &quot; (&quot;, length(rep_bad.violations), &quot; violations):&quot;)
+for v in rep_bad.violations
+    println(&quot;  - [&quot;, v.constraint_name, &quot;] &quot;, v.message)
+end</code></pre><pre><code class="nohighlight hljs">Baseline Flowering &amp; Seed KG conforms (schema + provenance): true
+With unattributed tree lacking ortholog links — conforms: false (2 violations):
+  - [has_ortholog_gene] Entity :unscreened_conifer has 0 :has_ortholog_gene link(s), fewer than min_count = 1
+  - [provenance] Entity :unscreened_conifer is missing required EntryProvenance</code></pre><p>Summarising the six UK forest trees highlights the dual bottleneck of long juvenile phases (up to 40 years in <em>Fagus sylvatica</em> and 25 years in <em>Quercus robur</em>) and desiccation sensitivity in recalcitrant and intermediate species:</p><pre><code class="language-julia hljs">trees_sorted = sort(
+    entities(g_fl; kind = :TreeSpecies);
+    by = e -&gt; e.properties[:generation_time_yr],
+    rev = true,
+)
+
+md_table(
+    [&quot;UK Tree Species&quot;, &quot;Latin Name&quot;, &quot;Seed Storage&quot;, &quot;Desiccation Tolerant&quot;, &quot;Opt. Germ. (°C)&quot;, &quot;Juvenile Phase (yr)&quot;],
+    [
+        [
+            e.label,
+            &quot;*&quot; * e.properties[:latin_name] * &quot;*&quot;,
+            e.properties[:seed_storage],
+            e.properties[:desiccation_tolerant],
+            e.properties[:germ_temp_opt_c],
+            e.properties[:generation_time_yr],
+        ] for e in trees_sorted
+    ];
+    digits = 1,
+)</code></pre><table><tr><th style="text-align: left">UK Tree Species</th><th style="text-align: right">Latin Name</th><th style="text-align: right">Seed Storage</th><th style="text-align: right">Desiccation Tolerant</th><th style="text-align: right">Opt. Germ. (°C)</th><th style="text-align: right">Juvenile Phase (yr)</th></tr><tr><td style="text-align: left">European Beech</td><td style="text-align: right"><em>Fagus sylvatica</em></td><td style="text-align: right"><code>:intermediate</code></td><td style="text-align: right">no</td><td style="text-align: right">10</td><td style="text-align: right">40</td></tr><tr><td style="text-align: left">English Oak</td><td style="text-align: right"><em>Quercus robur</em></td><td style="text-align: right"><code>:recalcitrant</code></td><td style="text-align: right">no</td><td style="text-align: right">20</td><td style="text-align: right">25</td></tr><tr><td style="text-align: left">Sycamore</td><td style="text-align: right"><em>Acer pseudoplatanus</em></td><td style="text-align: right"><code>:recalcitrant</code></td><td style="text-align: right">no</td><td style="text-align: right">5</td><td style="text-align: right">20</td></tr><tr><td style="text-align: left">Common Ash</td><td style="text-align: right"><em>Fraxinus excelsior</em></td><td style="text-align: right"><code>:orthodox</code></td><td style="text-align: right">yes</td><td style="text-align: right">15</td><td style="text-align: right">18</td></tr><tr><td style="text-align: left">Scots Pine</td><td style="text-align: right"><em>Pinus sylvestris</em></td><td style="text-align: right"><code>:orthodox</code></td><td style="text-align: right">yes</td><td style="text-align: right">20</td><td style="text-align: right">15</td></tr><tr><td style="text-align: left">Silver Birch</td><td style="text-align: right"><em>Betula pendula</em></td><td style="text-align: right"><code>:orthodox</code></td><td style="text-align: right">yes</td><td style="text-align: right">20</td><td style="text-align: right">8</td></tr></table><p>Multi-hop property paths (<code>one_or_more(:activates)</code>) and stratified <code>Datalog.jl</code> rules trace upstream floral activators (<code>CO -&gt; FT -&gt; SOC1 -&gt; LFY -&gt; AP1</code>), identify trees facing both long juvenile phases (<code>&gt;= 15</code> years) and recalcitrant/intermediate seed storage constraints, and verify weakest-premise provenance propagation under <code>materialize_datalog!</code>:</p><pre><code class="language-julia hljs">co_downstream = path_query(g_fl, :co, one_or_more(:activates))
+flc_targets = path_query(g_fl, :flc, path_seq(EdgeStep(:represses), zero_or_more(:activates)))
+println(&quot;Genes downstream of CO via pure activation paths: &quot;, co_downstream)
+println(&quot;Floral cascade genes inhibited downstream of FLC: &quot;, flc_targets)
+
+fl_rules = &quot;&quot;&quot;
+activates_trans(X, Y) :- activates(X, Y).
+activates_trans(X, Z) :- activates(X, Y), activates_trans(Y, Z).
+
+repression_cascade(Rep, Tgt) :- represses(Rep, Mid), activates_trans(Mid, Tgt).
+repression_cascade(Rep, Tgt) :- represses(Rep, Tgt).
+
+long_juvenile_tree(Tree) :-
+    tree_species(Tree),
+    generation_time_yr(Tree, Yr),
+    Yr &gt;= 15.
+
+desiccation_sensitive_tree(Tree) :-
+    tree_species(Tree),
+    desiccation_tolerant(Tree, false).
+
+dual_bottleneck_tree(Tree) :-
+    long_juvenile_tree(Tree),
+    desiccation_sensitive_tree(Tree).
+
+intervention_modulates_ortholog(Intv, Tree) :-
+    modulates_gene(Intv, Gene),
+    has_ortholog_gene(Tree, Gene),
+    applicable_to_tree(Intv, Tree).
+&quot;&quot;&quot;
+
+dl_fl = reason_datalog(g_fl, fl_rules; track_provenance = true)
+dual_trees = sort([t[1] for t in Datalog.facts(dl_fl, :dual_bottleneck_tree)])
+flc_floral = sort([t[2] for t in Datalog.facts(dl_fl, :repression_cascade) if t[1] === :flc])
+intv_orth = sort(collect(Datalog.facts(dl_fl, :intervention_modulates_ortholog)); by = string)
+
+println(&quot;Dual-bottleneck UK trees (juvenile &gt;= 15 yr AND desiccation-sensitive): &quot;, [entity(g_fl, t).label for t in dual_trees])
+println(&quot;Genes in FLC repression cascade: &quot;, flc_floral)
+println(&quot;Trees linked to reversible_ft_acceleration via conserved orthologs: &quot;, [entity(g_fl, t[2]).label for t in intv_orth])
+
+println(&quot;\nProof tree for CO -&gt; AP1 transitive activation:&quot;)
+println(explain_derivation(dl_fl, :activates_trans, :co, :ap1))
+
+g_mat = copy(g_fl)
+n_act = materialize_datalog!(g_mat, dl_fl, :activates_trans)
+n_int = materialize_datalog!(g_mat, dl_fl, :intervention_modulates_ortholog)
+p_act = edge_provenance(g_mat, :co, :activates_trans, :ap1)
+p_int = edge_provenance(g_mat, :reversible_ft_acceleration, :intervention_modulates_ortholog, :quercus_robur)
+
+println(&quot;\nMaterialised edges: &quot;, n_act, &quot; activates_trans, &quot;, n_int, &quot; intervention_modulates_ortholog (complete = &quot;, provenance_audit(g_mat).complete, &quot;).&quot;)
+println(&quot;  co --activates_trans--&gt; ap1:                                       &quot;, p_act.grade)
+println(&quot;  reversible_ft_acceleration --intervention_modulates_ortholog--&gt; oak: &quot;, p_int.grade, &quot; (gap_class = &quot;, p_int.gap_class, &quot;)&quot;)</code></pre><pre><code class="nohighlight hljs">Genes downstream of CO via pure activation paths: [:ap1, :ft, :lfy, :soc1]
+Floral cascade genes inhibited downstream of FLC: [:ap1, :ft, :lfy, :soc1]
+Dual-bottleneck UK trees (juvenile &gt;= 15 yr AND desiccation-sensitive): [&quot;Sycamore&quot;, &quot;European Beech&quot;, &quot;English Oak&quot;]
+Genes in FLC repression cascade: [:ap1, :ft, :lfy, :soc1]
+Trees linked to reversible_ft_acceleration via conserved orthologs: [&quot;Sycamore&quot;, &quot;European Beech&quot;, &quot;Common Ash&quot;, &quot;Scots Pine&quot;, &quot;English Oak&quot;]
+
+Proof tree for CO -&gt; AP1 transitive activation:
+activates_trans(co, ap1) [rule 2]
+  activates(co, ft) [EDB]
+  activates_trans(ft, ap1) [rule 1]
+    activates(ft, ap1) [EDB]
+
+Materialised edges: 14 activates_trans, 5 intervention_modulates_ortholog (complete = true).
+  co --activates_trans--&gt; ap1:                                       proxy_taxon
+  reversible_ft_acceleration --intervention_modulates_ortholog--&gt; oak: knowledge_gap (gap_class = structural)</code></pre><p>Weakest-premise propagation behaves exactly as intended: transitive FLOR-ID regulatory edges retain <code>:proxy_taxon</code> (reflecting the <em>Arabidopsis</em>-to-tree projection), whereas any derived intervention link touching <code>:reversible_ft_acceleration</code> conservatively downgrades to <code>:knowledge_gap</code> (<code>gap_class = :structural</code>).</p><h2 id="3.-Contrasting-Three-Model-Classes-on-the-Same-9-Gene-FLOR-ID-System"><a class="docs-heading-anchor" href="#3.-Contrasting-Three-Model-Classes-on-the-Same-9-Gene-FLOR-ID-System">3. Contrasting Three Model Classes on the Same 9-Gene FLOR-ID System</a><a id="3.-Contrasting-Three-Model-Classes-on-the-Same-9-Gene-FLOR-ID-System-1"></a><a class="docs-heading-anchor-permalink" href="#3.-Contrasting-Three-Model-Classes-on-the-Same-9-Gene-FLOR-ID-System" title="Permalink"></a></h2><p>Static KG path queries tell us <em>which</em> genes can reach <code>LFY</code> and <code>AP1</code>, but cannot tell us whether the mutual repression loop between <code>TFL1</code> and <code>AP1</code>/<code>LFY</code> locks the meristem into a bistable vegetative vs. floral switch, nor how expression relaxes continuously in time. Here we project the <em>exact same</em> 9-gene FLOR-ID network via <code>flowering_regulatory_bbnet()</code> into two dynamical formalisms in <code>LogicalEcologicalNetworks.jl</code>:</p><ol><li><strong>Discrete Boolean Network (<code>to_boolean_network</code>, <code>fixed_points</code>)</strong>:  enumerates all exact steady-state attractors across all <span>$2^3 = 8$</span>  combinations of exogenous upstream cues <code>(CO, FRI, SVP)</code>.</li><li><strong>Continuous <code>HillCube</code> ODEs (<code>hill_cube</code>,  <code>simulate_realization</code>)</strong>: integrates smooth Hill-function  regulatory kinetics (<span>$n = 4, k = 0.5$</span>) under two contrasting  ecological regimes — <strong>photoperiod induction after vernalisation</strong>  (<code>CO = 0.95</code>, <code>FRI = FLC = SVP = 0.05</code>) versus <strong>unvernalised  repression / warm-winter failure</strong> (<code>CO = 0.95</code>, <code>FRI = 0.95</code>,  <code>FLC = 0.90</code>, <code>SVP = 0.70</code>) — plus a <strong>transient <code>FT</code> pulse / <code>TFL1</code>  silencing</strong> intervention mimicking reversible flowering  acceleration.</li></ol><pre><code class="language-julia hljs">fl_bb = flowering_regulatory_bbnet()
+fl_bb_kg = bbnet_to_kg(fl_bb)
+fl_bn = to_boolean_network(fl_bb)
+fl_fps = fixed_points(fl_bn)
+fl_hc = hill_cube(fl_bn; n = 4.0, k = 0.5)
+
+println(&quot;FLOR-ID BBNet KG provenance: &quot;, provenance_audit(fl_bb_kg))
+println(&quot;Total exact Boolean fixed points across 2^3 external (CO, FRI, SVP) states: &quot;, length(fl_fps))
+
+idx_tfl1 = findfirst(==(:tfl1), fl_bb.node_ids)
+idx_lfy = findfirst(==(:lfy), fl_bb.node_ids)
+idx_ap1 = findfirst(==(:ap1), fl_bb.node_ids)
+idx_co = findfirst(==(:co), fl_bb.node_ids)
+idx_fri = findfirst(==(:fri), fl_bb.node_ids)
+idx_svp = findfirst(==(:svp), fl_bb.node_ids)
+
+n_veg = count(fp -&gt; fp[idx_tfl1] &amp;&amp; !fp[idx_lfy] &amp;&amp; !fp[idx_ap1], fl_fps)
+n_flo = count(fp -&gt; !fp[idx_tfl1] &amp;&amp; fp[idx_lfy] &amp;&amp; fp[idx_ap1], fl_fps)
+println(&quot;  Vegetative attractors (TFL1=1, LFY=0, AP1=0): &quot;, n_veg)
+println(&quot;  Floral attractors     (TFL1=0, LFY=1, AP1=1): &quot;, n_flo)
+
+# Continuous HillCube trajectories under two contrasting regimes
+u0_induce = Float64[id === :co ? 0.95 : (id in (:fri, :flc, :svp) ? 0.05 : 0.45) for id in fl_bb.node_ids]
+u0_unvern = Float64[
+    id === :co ? 0.95 :
+        (id === :fri ? 0.95 : (id === :flc ? 0.90 : (id === :svp ? 0.70 : 0.45)))
+    for id in fl_bb.node_ids
+]
+u0_ft_accel = Float64[
+    id in (:co, :ft) ? 0.95 :
+        (id === :tfl1 ? 0.05 : (id in (:fri, :flc) ? 0.80 : 0.45))
+    for id in fl_bb.node_ids
+]
+
+traj_induce = simulate_realization(fl_hc, u0_induce, (0.0, 12.0))
+traj_unvern = simulate_realization(fl_hc, u0_unvern, (0.0, 12.0))
+traj_accel = simulate_realization(fl_hc, u0_ft_accel, (0.0, 12.0))
+
+md_table(
+    [&quot;HillCube Regulatory Scenario&quot;, &quot;Final FT&quot;, &quot;Final SOC1&quot;, &quot;Final LFY&quot;, &quot;Final AP1&quot;, &quot;Final TFL1&quot;, &quot;Meristem Fate&quot;],
+    [
+        [
+            &quot;Vernalised + long-day (`CO` high, `FLC` low)&quot;,
+            final_abundance(traj_induce, :ft),
+            final_abundance(traj_induce, :soc1),
+            final_abundance(traj_induce, :lfy),
+            final_abundance(traj_induce, :ap1),
+            final_abundance(traj_induce, :tfl1),
+            &quot;Floral commitment&quot;,
+        ],
+        [
+            &quot;Unvernalised (`FRI`/`FLC`/`SVP` high, `CO` high)&quot;,
+            final_abundance(traj_unvern, :ft),
+            final_abundance(traj_unvern, :soc1),
+            final_abundance(traj_unvern, :lfy),
+            final_abundance(traj_unvern, :ap1),
+            final_abundance(traj_unvern, :tfl1),
+            &quot;Vegetative arrest&quot;,
+        ],
+        [
+            &quot;Transient `FT` pulse + `TFL1` suppression (high `FLC`)&quot;,
+            final_abundance(traj_accel, :ft),
+            final_abundance(traj_accel, :soc1),
+            final_abundance(traj_accel, :lfy),
+            final_abundance(traj_accel, :ap1),
+            final_abundance(traj_accel, :tfl1),
+            final_abundance(traj_accel, :ap1) &gt; 0.5 ? &quot;Floral lock-in&quot; : &quot;Vegetative&quot;,
+        ],
+    ];
+    digits = 3,
+)</code></pre><pre><code class="nohighlight hljs">FLOR-ID BBNet KG provenance: ProvenanceAudit(:flor_id_flowering, entities=25/25, edges=64/64, complete=true)
+Total exact Boolean fixed points across 2^3 external (CO, FRI, SVP) states: 16
+  Vegetative attractors (TFL1=1, LFY=0, AP1=0): 8
+  Floral attractors     (TFL1=0, LFY=1, AP1=1): 8</code></pre><table><tr><th style="text-align: left">HillCube Regulatory Scenario</th><th style="text-align: right">Final FT</th><th style="text-align: right">Final SOC1</th><th style="text-align: right">Final LFY</th><th style="text-align: right">Final AP1</th><th style="text-align: right">Final TFL1</th><th style="text-align: right">Meristem Fate</th></tr><tr><td style="text-align: left">Vernalised + long-day (<code>CO</code> high, <code>FLC</code> low)</td><td style="text-align: right">1.0</td><td style="text-align: right">1.0</td><td style="text-align: right">1.0</td><td style="text-align: right">1.0</td><td style="text-align: right">0.0</td><td style="text-align: right">Floral commitment</td></tr><tr><td style="text-align: left">Unvernalised (<code>FRI</code>/<code>FLC</code>/<code>SVP</code> high, <code>CO</code> high)</td><td style="text-align: right">0.0</td><td style="text-align: right">0.0</td><td style="text-align: right">0.0</td><td style="text-align: right">0.0</td><td style="text-align: right">1.0</td><td style="text-align: right">Vegetative arrest</td></tr><tr><td style="text-align: left">Transient <code>FT</code> pulse + <code>TFL1</code> suppression (high <code>FLC</code>)</td><td style="text-align: right">0.0</td><td style="text-align: right">0.0</td><td style="text-align: right">1.0</td><td style="text-align: right">1.0</td><td style="text-align: right">0.0</td><td style="text-align: right">Floral lock-in</td></tr></table><p>Comparing the three formalisms on the <em>same</em> 9-gene topology exposes structural properties no single formalism reveals alone:</p><ul><li><strong>Static KG / Datalog paths</strong> confirm that <code>CO</code> activates <code>AP1</code> and <code>FLC</code> represses <code>FT</code> and <code>SOC1</code>, but cannot resolve signal conflicts when both <code>CO</code> and <code>FLC</code> are active.</li><li><strong>Discrete Boolean attractors</strong> reveal <strong>exact bistability</strong>: for every single one of the 8 external <code>(CO, FRI, SVP)</code> configurations, <em>both</em> a vegetative (<code>TFL1=1, LFY=0, AP1=0</code>) and a floral (<code>TFL1=0, LFY=1, AP1=1</code>) fixed point coexist because the positive <code>LFY &lt;-&gt; AP1</code> feedback loop and mutual <code>AP1 -| TFL1</code> antagonism create irreversible meristem lock-in once crossed.</li><li><strong>Continuous <code>HillCube</code> ODEs</strong> resolve the basin boundaries and transition timescales: under unvernalised <code>FRI</code>/<code>FLC</code>/<code>SVP</code> repression, high <code>CO</code> alone cannot flip the switch (<code>AP1 -&gt; 0.0</code>, <code>TFL1 -&gt; 1.0</code>), whereas transient <code>FT</code> activation combined with <code>TFL1</code> suppression pushes the trajectory into the floral basin (<code>AP1 -&gt; 1.0</code>, <code>LFY -&gt; 1.0</code>) even when upstream <code>FLC</code> remains elevated — directly illustrating both the mechanistic rationale for reversible <code>FT</code>/<code>TFL1</code> protocols and why irreversible floral commitment must be tightly controlled in perennial trees.</li></ul><pre><code class="language-julia hljs">fl_focal = [
+    (:ft, &quot;FT&quot;, &quot;#0072B2&quot;, :solid, 2),
+    (:soc1, &quot;SOC1&quot;, &quot;#009E73&quot;, :dash, 2),
+    (:lfy, &quot;LFY&quot;, &quot;#CC79A7&quot;, :dashdot, 2),
+    (:ap1, &quot;AP1&quot;, &quot;#E69F00&quot;, :solid, 2),
+    (:tfl1, &quot;TFL1&quot;, &quot;#D55E00&quot;, :dot, 3),
+]
+
+p1 = Plots.plot(;
+    xlabel = &quot;Regulatory time (t)&quot;,
+    ylabel = &quot;Normalised expression x(t)&quot;,
+    title = &quot;Vernalised Long-Day Floral Induction&quot;,
+    ylims = (-0.04, 1.24),
+    yticks = 0.0:0.25:1.0,
+    legend = :top,
+    legend_columns = 3,
+)
+for (sym, lbl, col, ls, lw) in fl_focal
+    Plots.plot!(
+        p1,
+        traj_induce.t,
+        species_trajectory(traj_induce, sym);
+        label = lbl,
+        color = col,
+        linestyle = ls,
+        linewidth = lw,
+    )
+end
+
+p2 = Plots.plot(;
+    xlabel = &quot;Regulatory time (t)&quot;,
+    ylabel = &quot;Normalised expression x(t)&quot;,
+    title = &quot;Unvernalised Repression (High FLC/SVP)&quot;,
+    ylims = (-0.04, 1.24),
+    yticks = 0.0:0.25:1.0,
+    legend = :top,
+    legend_columns = 3,
+)
+for (sym, lbl, col, ls, lw) in fl_focal
+    Plots.plot!(
+        p2,
+        traj_unvern.t,
+        species_trajectory(traj_unvern, sym);
+        label = lbl,
+        color = col,
+        linestyle = ls,
+        linewidth = lw,
+    )
+end
+
+fig_fl = Plots.plot(
+    p1,
+    p2;
+    layout = (1, 2),
+    size = (980, 440),
+    left_margin = 8Plots.mm,
+    right_margin = 5Plots.mm,
+    bottom_margin = 7Plots.mm,
+    top_margin = 5Plots.mm,
+)
+png_figure(fig_fl)</code></pre><p><img src="../06_flowering_time_and_seed_priming_kg_files/figure-commonmark/fig-flowering-multimodel-dynamics-output-1.png" alt/></p><p>Figure 2: Continuous <code>LogicalEcologicalNetworks</code> <code>HillCube</code> ODE trajectories compiled from the 9-gene FLOR-ID <code>flowering_regulatory_bbnet()</code> (<code>:proxy_taxon</code>). Left: vernalised long-day induction (<code>CO</code> high, <code>FRI</code>/<code>FLC</code>/<code>SVP</code> low) drives rapid <code>FT</code>/<code>SOC1</code> induction and commits the meristem to floral identity (<code>AP1</code>, <code>LFY -&gt; 1</code>; <code>TFL1 -&gt; 0</code>). Right: unvernalised warm-winter repression (<code>FRI</code>/<code>FLC</code>/<code>SVP</code> high despite high <code>CO</code>) holds <code>FT</code> low and locks the meristem in the vegetative attractor (<code>TFL1 -&gt; 1</code>; <code>AP1</code>, <code>LFY -&gt; 0</code>).</p><h2 id="4.-Exact-ProbLog-Seed-Priming-Scenarios,-Hydration-Window-Sensitivity-and-Conditional-VOI"><a class="docs-heading-anchor" href="#4.-Exact-ProbLog-Seed-Priming-Scenarios,-Hydration-Window-Sensitivity-and-Conditional-VOI">4. Exact ProbLog Seed-Priming Scenarios, Hydration-Window Sensitivity &amp; Conditional VOI</a><a id="4.-Exact-ProbLog-Seed-Priming-Scenarios,-Hydration-Window-Sensitivity-and-Conditional-VOI-1"></a><a class="docs-heading-anchor-permalink" href="#4.-Exact-ProbLog-Seed-Priming-Scenarios,-Hydration-Window-Sensitivity-and-Conditional-VOI" title="Permalink"></a></h2><p>We next evaluate <code>seed_priming_problog()</code> using exact <code>Rational{BigInt}</code> ROBDD inference across four <code>recalcitrant_seed</code> × <code>spring_drought</code> × <code>speed_priming</code> regimes. Because the KG’s <code>EvidenceLedger</code> explicitly flags the hydration–dehydration priming window for recalcitrant <em>Quercus</em> acorns as a high-priority <code>:parametric</code> knowledge gap (<code>gap_recalcitrant_priming_window</code>), we also sweep the uncalibrated primed storage-loss probability <code>p_loss_primed ∈ [0.02, 0.40]</code> — testing how badly over-drying or fungal spoilage during priming can erode net seedling establishment gains.</p><p>All probabilities, illustrative nursery priming costs (<code>0</code> unprimed vs. <code>16</code> primed units), utility weights (<code>100</code> for <code>seedling_established</code>, <code>-35</code> for <code>storage_viability_loss</code>), EVPI, EVSI, and guardrail thresholds below are strictly <strong>conditional on this propositional model and illustrative parameterisation</strong>.</p><pre><code class="language-julia hljs">sp_prog = seed_priming_problog()
+sp_scenarios = [
+    :recalc_unprimed_drought =&gt; (
+        interventions = [&quot;speed_priming&quot; =&gt; false],
+        evidence = [&quot;recalcitrant_seed&quot; =&gt; true, &quot;spring_drought&quot; =&gt; true],
+    ),
+    :recalc_primed_drought =&gt; (
+        interventions = [&quot;speed_priming&quot; =&gt; true],
+        evidence = [&quot;recalcitrant_seed&quot; =&gt; true, &quot;spring_drought&quot; =&gt; true],
+    ),
+    :ortho_unprimed_drought =&gt; (
+        interventions = [&quot;speed_priming&quot; =&gt; false],
+        evidence = [&quot;recalcitrant_seed&quot; =&gt; false, &quot;spring_drought&quot; =&gt; true],
+    ),
+    :ortho_primed_drought =&gt; (
+        interventions = [&quot;speed_priming&quot; =&gt; true],
+        evidence = [&quot;recalcitrant_seed&quot; =&gt; false, &quot;spring_drought&quot; =&gt; true],
+    ),
+]
+sp_cmp = compare_policy_scenarios(sp_prog, sp_scenarios; exact = true)
+
+md_table(
+    [&quot;Seed Regime (Under Spring Drought)&quot;, &quot;P(Storage Loss)&quot;, &quot;P(Drought Mortality)&quot;, &quot;P(Seedling Established)&quot;],
+    [
+        [
+            lbl,
+            sp_cmp[sym, &quot;storage_viability_loss&quot;],
+            sp_cmp[sym, &quot;drought_mortality&quot;],
+            sp_cmp[sym, &quot;seedling_established&quot;],
+        ] for (sym, lbl) in [
+            (:recalc_unprimed_drought, &quot;Recalcitrant acorn — Unprimed&quot;),
+            (:recalc_primed_drought, &quot;Recalcitrant acorn — SPEED Primed&quot;),
+            (:ortho_unprimed_drought, &quot;Orthodox seed — Unprimed&quot;),
+            (:ortho_primed_drought, &quot;Orthodox seed — SPEED Primed&quot;),
+        ]
+    ];
+    digits = 4,
+)</code></pre><table><tr><th style="text-align: left">Seed Regime (Under Spring Drought)</th><th style="text-align: right">P(Storage Loss)</th><th style="text-align: right">P(Drought Mortality)</th><th style="text-align: right">P(Seedling Established)</th></tr><tr><td style="text-align: left">Recalcitrant acorn — Unprimed</td><td style="text-align: right">1/4 (0.25)</td><td style="text-align: right">9/16 (0.5625)</td><td style="text-align: right">3/16 (0.1875)</td></tr><tr><td style="text-align: left">Recalcitrant acorn — SPEED Primed</td><td style="text-align: right">1/10 (0.1)</td><td style="text-align: right">27/100 (0.27)</td><td style="text-align: right">63/100 (0.63)</td></tr><tr><td style="text-align: left">Orthodox seed — Unprimed</td><td style="text-align: right">1/20 (0.05)</td><td style="text-align: right">57/80 (0.7125)</td><td style="text-align: right">19/80 (0.2375)</td></tr><tr><td style="text-align: left">Orthodox seed — SPEED Primed</td><td style="text-align: right">1/20 (0.05)</td><td style="text-align: right">57/200 (0.285)</td><td style="text-align: right">133/200 (0.665)</td></tr></table><p>Now wire the two unconditional nursery decisions (<code>:unprimed</code> vs. <code>:speed_priming</code>) across <code>spring_drought</code> states into <code>DecisionAnalysis.jl</code> with a <code>ChanceGuardrail</code> requiring <code>P(seedling_established) &gt;= 3/5</code> (<code>60%</code>) in every spring moisture state, and run the exact rational sensitivity sweep over recalcitrant priming storage loss:</p><pre><code class="language-julia hljs">sp_actions = [
+    :unprimed =&gt; [&quot;speed_priming&quot; =&gt; false],
+    :speed_priming =&gt; [&quot;speed_priming&quot; =&gt; true],
+]
+dp_sp = kg_decision_problem(
+    sp_prog,
+    sp_actions,
+    [&quot;seedling_established&quot; =&gt; 100, &quot;storage_viability_loss&quot; =&gt; -35];
+    exact = true,
+    states = [&quot;spring_drought&quot;],
+    action_costs = [:unprimed =&gt; 0, :speed_priming =&gt; 16],
+    baseline = :unprimed,
+)
+meu_sp = decide(dp_sp, MaxExpectedUtility())
+v_sp_evpi = evpi(dp_sp)
+exp_sp = Experiment(
+    Rational{BigInt}[4 // 5 1 // 5; 1 // 5 4 // 5];
+    signals = [:forecast_dry_spring, :forecast_wet_spring],
+    states = dp_sp.payoff.states,
+)
+v_sp_evsi = evsi(dp_sp, exp_sp)
+
+dp_sp_est = kg_decision_problem(
+    sp_prog,
+    sp_actions,
+    [&quot;seedling_established&quot; =&gt; 1];
+    exact = true,
+    states = [&quot;spring_drought&quot;],
+)
+gr_est = ChanceGuardrail(:establishment_floor, dp_sp_est.payoff, 3 // 5, 1 // 1)
+aud_sp = guardrail_audit(dp_sp, [gr_est])
+
+md_table(
+    [&quot;Conditional Decision Quantity (Illustrative Priors)&quot;, &quot;Exact Value&quot;],
+    [
+        [&quot;Unconstrained MEU action (model-conditional)&quot;, first_choice(meu_sp)],
+        [&quot;Exact EVPI (resolve spring drought state)&quot;, v_sp_evpi],
+        [&quot;Exact EVSI (80%-accurate spring drought forecast)&quot;, v_sp_evsi],
+        [&quot;Guardrail-compliant action (`P(established) &gt;= 0.60`)&quot;, aud_sp.pure_action],
+        [&quot;Guardrail shadow cost (illustrative units)&quot;, aud_sp.shadow_cost_pure],
+    ],
+)</code></pre><table><tr><th style="text-align: left">Conditional Decision Quantity (Illustrative Priors)</th><th style="text-align: right">Exact Value</th></tr><tr><td style="text-align: left">Unconstrained MEU action (model-conditional)</td><td style="text-align: right"><code>:speed_priming</code></td></tr><tr><td style="text-align: left">Exact EVPI (resolve spring drought state)</td><td style="text-align: right">0/1 (0.0)</td></tr><tr><td style="text-align: left">Exact EVSI (80%-accurate spring drought forecast)</td><td style="text-align: right">0/1 (0.0)</td></tr><tr><td style="text-align: left">Guardrail-compliant action (<code>P(established) &gt;= 0.60</code>)</td><td style="text-align: right"><code>:speed_priming</code></td></tr><tr><td style="text-align: left">Guardrail shadow cost (illustrative units)</td><td style="text-align: right">0/1 (0.0)</td></tr></table><pre><code class="language-julia hljs">function seed_priming_sweep_problog(r_loss::Rational{BigInt})
+    return ProbLog.parse_problog(
+        &quot;&quot;&quot;
+        1/2::recalcitrant_seed.
+        2/5::spring_drought.
+        1/2::speed_priming.
+
+        1/4::storage_viability_loss :- recalcitrant_seed, \\+speed_priming.
+        $(numerator(r_loss))/$(denominator(r_loss))::storage_viability_loss :- recalcitrant_seed, speed_priming.
+        1/20::storage_viability_loss :- \\+recalcitrant_seed.
+
+        3/4::drought_mortality :- spring_drought, \\+speed_priming, \\+storage_viability_loss.
+        3/10::drought_mortality :- spring_drought, speed_priming, \\+storage_viability_loss.
+        3/20::drought_mortality :- \\+spring_drought, \\+speed_priming, \\+storage_viability_loss.
+        1/20::drought_mortality :- \\+spring_drought, speed_priming, \\+storage_viability_loss.
+
+        seedling_established :- \\+storage_viability_loss, \\+drought_mortality.
+
+        query(storage_viability_loss).
+        query(seedling_established).
+        &quot;&quot;&quot;,
+    )
+end
+
+loss_grid = Rational{BigInt}[1 // 50, 1 // 20, 1 // 10, 3 // 20, 1 // 5, 1 // 4, 3 // 10, 2 // 5]
+est_primed_drought = Float64[]
+est_unprimed_drought = Float64[]
+est_primed_wet = Float64[]
+est_unprimed_wet = Float64[]
+
+for r in loss_grid
+    sw = compare_policy_scenarios(
+        seed_priming_sweep_problog(r),
+        [
+            :pd =&gt; (interventions = [&quot;speed_priming&quot; =&gt; true], evidence = [&quot;recalcitrant_seed&quot; =&gt; true, &quot;spring_drought&quot; =&gt; true]),
+            :ud =&gt; (interventions = [&quot;speed_priming&quot; =&gt; false], evidence = [&quot;recalcitrant_seed&quot; =&gt; true, &quot;spring_drought&quot; =&gt; true]),
+            :pw =&gt; (interventions = [&quot;speed_priming&quot; =&gt; true], evidence = [&quot;recalcitrant_seed&quot; =&gt; true, &quot;spring_drought&quot; =&gt; false]),
+            :uw =&gt; (interventions = [&quot;speed_priming&quot; =&gt; false], evidence = [&quot;recalcitrant_seed&quot; =&gt; true, &quot;spring_drought&quot; =&gt; false]),
+        ];
+        exact = true,
+    )
+    push!(est_primed_drought, Float64(sw[:pd, &quot;seedling_established&quot;]))
+    push!(est_unprimed_drought, Float64(sw[:ud, &quot;seedling_established&quot;]))
+    push!(est_primed_wet, Float64(sw[:pw, &quot;seedling_established&quot;]))
+    push!(est_unprimed_wet, Float64(sw[:uw, &quot;seedling_established&quot;]))
+end</code></pre><pre><code class="language-julia hljs">tr_rev = reverse(trees_sorted)
+tr_lbls = [e.label for e in tr_rev]
+tr_gen = [Float64(e.properties[:generation_time_yr]) for e in tr_rev]
+st_col = Dict(:recalcitrant =&gt; &quot;#D55E00&quot;, :intermediate =&gt; &quot;#E69F00&quot;, :orthodox =&gt; &quot;#0072B2&quot;)
+yt = collect(1:length(tr_lbls))
+
+s1 = Plots.plot(;
+    yticks = (yt, tr_lbls),
+    ylims = (0.3, length(yt) + 2.05),
+    xlims = (0.0, 50.0),
+    xlabel = &quot;Juvenile generation time (years)&quot;,
+    title = &quot;UK Tree Juvenile Phase &amp; Seed Storage&quot;,
+    legend = :top,
+    legend_columns = 2,
+)
+for (st, lbl) in [(:recalcitrant, &quot;Recalcitrant&quot;), (:intermediate, &quot;Intermediate&quot;), (:orthodox, &quot;Orthodox&quot;)]
+    idxs = [i for (i, e) in enumerate(tr_rev) if e.properties[:seed_storage] === st]
+    isempty(idxs) &amp;&amp; continue
+    Plots.bar!(
+        s1,
+        yt[idxs],
+        tr_gen[idxs];
+        orientation = :h,
+        bar_width = 0.62,
+        color = st_col[st],
+        alpha = 0.90,
+        label = lbl,
+    )
+end
+for (idx, val) in enumerate(tr_gen)
+    Plots.annotate!(s1, val + 1.2, idx, Plots.text(&quot;$(Int(round(val))) yr&quot;, 8, :left, &quot;#1A202C&quot;))
+end
+
+x_loss = Float64.(loss_grid)
+s2 = Plots.plot(
+    x_loss,
+    est_primed_wet;
+    color = &quot;#0072B2&quot;,
+    marker = :circle,
+    markersize = 4,
+    linewidth = 2,
+    label = &quot;Primed (wet)&quot;,
+    xlabel = &quot;Recalcitrant primed storage-loss probability&quot;,
+    ylabel = &quot;P(seedling established)&quot;,
+    title = &quot;Sensitivity to Recalcitrant Priming Window&quot;,
+    xlims = (0.0, 0.42),
+    yticks = 0.0:0.25:1.0,
+    ylims = (0.0, 1.24),
+    legend = :top,
+    legend_columns = 2,
+)
+Plots.plot!(s2, x_loss, est_unprimed_wet; color = &quot;#0072B2&quot;, linestyle = :dash, linewidth = 2, label = &quot;Unprimed (wet)&quot;)
+Plots.plot!(s2, x_loss, est_primed_drought; color = &quot;#D55E00&quot;, marker = :diamond, markersize = 4, linewidth = 2, label = &quot;Primed (drought)&quot;)
+Plots.plot!(s2, x_loss, est_unprimed_drought; color = &quot;#D55E00&quot;, linestyle = :dash, linewidth = 2, label = &quot;Unprimed (drought)&quot;)
+Plots.vline!(s2, [0.10]; linestyle = :dashdot, color = &quot;#64748B&quot;, linewidth = 1, label = false)
+Plots.annotate!(s2, 0.11, 0.30, Plots.text(&quot;Baseline (0.10)&quot;, 8, :left, &quot;#475569&quot;))
+
+fig_sp = Plots.plot(
+    s1,
+    s2;
+    layout = (1, 2),
+    size = (980, 450),
+    left_margin = 10Plots.mm,
+    right_margin = 5Plots.mm,
+    bottom_margin = 8Plots.mm,
+    top_margin = 5Plots.mm,
+)
+png_figure(fig_sp)</code></pre><p><img src="../06_flowering_time_and_seed_priming_kg_files/figure-commonmark/fig-seed-priming-sensitivity-output-1.png" alt/></p><p>Figure 3: Left: UK tree juvenile generation times from Kew/SER SID coloured by seed storage behaviour, highlighting why slow-maturing recalcitrant oaks and intermediate beech pose simultaneous breeding and storage bottlenecks. Right: exact ProbLog sensitivity of recalcitrant acorn seedling establishment across the uncalibrated primed storage-loss probability (<code>p_loss_primed ∈ [0.02, 0.40]</code>), showing that poorly calibrated priming hydration can worsen wet-spring establishment even whilst preserving strong drought gains.</p><h2 id="5.-Per-Entry-W3C-PROV-O-Export"><a class="docs-heading-anchor" href="#5.-Per-Entry-W3C-PROV-O-Export">5. Per-Entry W3C PROV-O Export</a><a id="5.-Per-Entry-W3C-PROV-O-Export-1"></a><a class="docs-heading-anchor-permalink" href="#5.-Per-Entry-W3C-PROV-O-Export" title="Permalink"></a></h2><p>Every entity, cross-taxon proxy edge, <code>EvidenceLedger</code> citation, and <code>CommitmentLedger</code> abstraction choice exports directly to W3C PROV-O Turtle:</p><pre><code class="language-julia hljs">prov_fl = export_prov_o(g_fl)
+println(&quot;Flowering &amp; Seed KG PROV-O: &quot;, length(split(prov_fl, &#39;\n&#39;)), &quot; lines (&quot;, length(prov_fl), &quot; bytes)\n&quot;)
+
+prov_lines = split(prov_fl, &#39;\n&#39;)
+for anchor in [&quot;ekg:quercus_robur a prov:Entity&quot;, &quot;ekg:reversible_ft_acceleration a prov:Entity&quot;]
+    idx = findfirst(l -&gt; startswith(l, anchor), prov_lines)
+    if idx !== nothing
+        println(&quot;Per-entry PROV-O excerpt (&quot;, anchor, &quot;):&quot;)
+        for line in prov_lines[idx:min(idx + 12, length(prov_lines))]
+            println(&quot;  &quot;, line)
+        end
+    end
+end</code></pre><pre><code class="nohighlight hljs">Flowering &amp; Seed KG PROV-O: 1569 lines (75167 bytes)
+
+Per-entry PROV-O excerpt (ekg:quercus_robur a prov:Entity):
+  ekg:quercus_robur a prov:Entity ;
+      rdfs:label &quot;English Oak&quot; ;
+      prov:wasDerivedFrom ekg:prov_entity_quercus_robur ;
+      eco:evidenceGrade &quot;empirical&quot; ;
+      eco:uncertaintyAxis &quot;epistemic&quot; ;
+      eco:citationKey &quot;KewSID&quot; ;
+      eco:doi &quot;10.3897/biss.3.37030&quot; ;
+      eco:source &quot;Kew / SER Seed Information Database (SID) &amp; TreeGenes&quot; ;
+      eco:note &quot;Curated UK tree seed storage behaviour, desiccation tolerance, germination optima, and generation time&quot; .
+  
+  ekg:prov_entity_quercus_robur a prov:Entity, eco:EntryProvenance ;
+      eco:evidenceGrade &quot;empirical&quot; ;
+      eco:uncertaintyAxis &quot;epistemic&quot; ;
+Per-entry PROV-O excerpt (ekg:reversible_ft_acceleration a prov:Entity):
+  ekg:reversible_ft_acceleration a prov:Entity ;
+      rdfs:label &quot;Reversible FT/TFL1 Flowering Acceleration&quot; ;
+      prov:wasDerivedFrom ekg:prov_entity_reversible_ft_acceleration ;
+      eco:evidenceGrade &quot;knowledge_gap&quot; ;
+      eco:uncertaintyAxis &quot;epistemic&quot; ;
+      eco:gapClass &quot;structural&quot; ;
+      eco:citationKey &quot;ARIATA1RothamstedFlowering&quot; ;
+      eco:source &quot;Candidate reversible FT/TFL1 flowering acceleration protocol&quot; ;
+      eco:note &quot;Illustrative candidate intervention pending multi-year field validation of reversible juvenile-phase shortening in UK forest trees&quot; .
+  
+  ekg:prov_entity_reversible_ft_acceleration a prov:Entity, eco:EntryProvenance ;
+      eco:evidenceGrade &quot;knowledge_gap&quot; ;
+      eco:uncertaintyAxis &quot;epistemic&quot; ;</code></pre><h2 id="6.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation"><a class="docs-heading-anchor" href="#6.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation">6. Limitations of This Model Class &amp; Open-Set Multi-Model Triangulation</a><a id="6.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation-1"></a><a class="docs-heading-anchor-permalink" href="#6.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation" title="Permalink"></a></h2><p>Even when pairing a typed KG with Boolean attractors, continuous <code>HillCube</code> ODEs, and exact <code>ProbLog</code>, this representation omits critical physiological, demographic, and quantitative-genetic processes required before designing real tree-breeding or assisted-regeneration programmes:</p><ul><li><strong>Juvenile-to-mature phase transition delays in perennial trees:</strong> woody perennials maintain multi-year juvenile competence barriers via the <code>miR156</code>/<code>miR172</code>/<code>SPL</code> age pathway and canopy-size feedbacks that do not exist in annual <em>Arabidopsis thaliana</em> — the core reason 60.5% of graph entries carry <code>:proxy_taxon</code>.</li><li><strong>Epigenetic chromatin memory at <code>FLC</code> and tree bud-dormancy MADS-box complexes:</strong> quantitative Polycomb (PRC2) H3K27me3 vernalisation silencing in <em>Arabidopsis</em> and dormancy-associated MADS-box (<code>DAM</code>/<code>SVP</code>-like) bud-break regulation in temperate trees involve continuous chromatin-state memory rather than instantaneous Boolean switches.</li><li><strong>Chilling-unit and thermal-time accumulation kernels:</strong> real UK budburst and flowering depend on winter chill-day accumulation, spring growing-degree-day forcing, and late spring frost risk rather than static binary photoperiod/vernalisation flags.</li><li><strong>Seed-bank longevity and germination thermodynamics:</strong> recalcitrant acorn viability decays nonlinearly with seed water potential, storage temperature, chilling injury, and pathogenic mould loads (<code>Ciboria batschiana</code>), far richer than a single binary <code>storage_viability_loss</code> node.</li><li><strong>Quantitative genetics, genomic selection, and maladaptation trade-offs:</strong> accelerating generation turnover without managing effective population size (<span>$N_e$</span>), linkage disequilibrium, or G×E provenance mismatch risks inbreeding depression or frost-hardiness loss.</li><li><strong>Contested forestry governance and public acceptability:</strong> deploying accelerated breeding or novel seed-priming technologies in native UK woodlands engages statutory forest reproductive material (FRM) rules and contested conservation norms (Newman and Peres-Neto 2026).</li></ul><p>Consequently, <code>flowering_and_seed_kg()</code> and <code>flowering_regulatory_bbnet()</code> should serve as an <strong>auditable cross-species hypothesis-screening layer</strong>, triangulated within an open-set multi-model workflow across complementary <code>ecorecipes</code> packages:</p><ul><li><code>LogicalEcologicalNetworks.jl</code> for expanded asynchronous Boolean, stochastic, and ensemble gene-regulatory dynamics beyond the 9-gene FLOR-ID backbone;</li><li><code>MatrixProjectionModels.jl</code> and <code>IntegralProjectionModels.jl</code> for age- and size-structured tree demography, masting cycles, and seedling-to-canopy recruitment;</li><li><code>QTLSim.jl</code> and <code>AssistedAdaptationDesign.jl</code> for polygenic trait architectures, accelerated-breeding selection response, and optimal provenance-trial design;</li><li><code>PopulationViability.jl</code> for stochastic extinction and recruitment risk under recurring spring droughts; and</li><li><code>EcologicalSensitivity.jl</code> for global sensitivity analysis across uncalibrated priming windows, vernalisation thresholds, and tree-ortholog regulatory parameters.</li></ul><h2 id="References"><a class="docs-heading-anchor" href="#References">References</a><a id="References-1"></a><a class="docs-heading-anchor-permalink" href="#References" title="Permalink"></a></h2><ul><li>Abiteboul, Serge, Richard Hull, and Victor Vianu. 1995. <em>Foundations of Databases</em>. Addison-Wesley.</li></ul><ul><li>Bouché, Frédéric, Guillaume Lobet, Pierre Tocquin, and Claire Périlleux. 2016. “FLOR-ID: An Interactive Database of Flowering-Time Gene Networks in <em>Arabidopsis Thaliana</em>.” <em>Nucleic Acids Research</em> 44 (D1): D1167–71. <a href="https://doi.org/10.1093/nar/gkv1054">https://doi.org/10.1093/nar/gkv1054</a>.</li></ul><ul><li>De Raedt, Luc, Angelika Kimmig, and Hannu Toivonen. 2007. “ProbLog: A Probabilistic Prolog and Its Application in Link Discovery.” <em>Proceedings of the 20th International Joint Conference on Artificial Intelligence (IJCAI)</em>, 2468–73.</li></ul><ul><li>Hassani-Pak, Keywan, Ajit Singh, Marco Brandizi, et al. 2021. “KnetMiner: A Comprehensive Approach for Supporting Evidence-Based Gene Discovery and Complex Trait Analysis Across Species.” <em>Plant Biotechnology Journal</em> 19 (8): 1670–78. <a href="https://doi.org/10.1111/pbi.13583">https://doi.org/10.1111/pbi.13583</a>.</li></ul><ul><li>Newman, Erica A., and Pedro R. Peres-Neto. 2026. “Essentially Contested Concepts in Ecology.” <em>Ecological Monographs</em>, ahead of print. <a href="https://doi.org/10.1002/ecm.70098">https://doi.org/10.1002/ecm.70098</a>.</li></ul></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../05_oak_woodland_immunity_and_rnai_kg/">« UK Oak Woodland Immunity &amp; RNAi Off-Target Screening Knowledge Graph</a><a class="docs-footer-nextpage" href="../07_shield_amphibian_holobiont_kg/">SHIELD Amphibian Skin-Holobiont &amp; Chytrid Biosafety Knowledge Graph »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Thursday 10 December 2026 03:44">Thursday 10 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>

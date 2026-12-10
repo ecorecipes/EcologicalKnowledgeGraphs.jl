@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>FutureMoss Peatland Sphagnum Drought Resilience &amp; Carbon Knowledge Graph · EcologicalKnowledgeGraphs.jl</title><meta name="title" content="FutureMoss Peatland Sphagnum Drought Resilience &amp; Carbon Knowledge Graph · EcologicalKnowledgeGraphs.jl"/><meta property="og:title" content="FutureMoss Peatland Sphagnum Drought Resilience &amp; Carbon Knowledge Graph · EcologicalKnowledgeGraphs.jl"/><meta property="twitter:title" content="FutureMoss Peatland Sphagnum Drought Resilience &amp; Carbon Knowledge Graph · EcologicalKnowledgeGraphs.jl"/><meta name="description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="og:description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="twitter:description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="og:url" content="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/09_futuremoss_peatland_sphagnum_kg/"/><meta property="twitter:url" content="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/09_futuremoss_peatland_sphagnum_kg/"/><link rel="canonical" href="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/09_futuremoss_peatland_sphagnum_kg/"/><script data-outdated-warner src="../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../assets/documenter.js"></script><script src="../../search_index.js"></script><script src="../../siteinfo.js"></script><script src="../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href="../../">EcologicalKnowledgeGraphs.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../">Home</a></li><li><a class="tocitem" href="../../guide/">User Guide</a></li><li><span class="tocitem">Vignettes</span><ul><li><a class="tocitem" href="../01_marine_food_web_knowledge_graph/">Northeastern Atlantic Marine Food Web Knowledge Graph</a></li><li><a class="tocitem" href="../02_uk_ash_dieback_knowledge_graph/">UK Ash Dieback Knowledge Graph: Disease Triage and Conditional Policy Analysis</a></li><li><a class="tocitem" href="../03_rocky_shore_intertidal_bbnet_kg/">Rocky Shore Intertidal Community Knowledge Graph: Five-Paradigm Triangulation</a></li><li><a class="tocitem" href="../04_mpa_socioecological_bbnet_kg/">Marine Protected Area Socio-Ecological Network Knowledge Graph</a></li><li><a class="tocitem" href="../05_oak_woodland_immunity_and_rnai_kg/">UK Oak Woodland Immunity &amp; RNAi Off-Target Screening Knowledge Graph</a></li><li><a class="tocitem" href="../06_flowering_time_and_seed_priming_kg/">Tree Flowering-Time Regulatory Network &amp; Seed-Priming Knowledge Graph</a></li><li><a class="tocitem" href="../07_shield_amphibian_holobiont_kg/">SHIELD Amphibian Skin-Holobiont &amp; Chytrid Biosafety Knowledge Graph</a></li><li><a class="tocitem" href="../08_pollinator_multistressor_and_spillover_kg/">UK Pollinator Multi-Stressor, Viral Spillover &amp; Immunity Knowledge Graph</a></li><li class="is-active"><a class="tocitem" href>FutureMoss Peatland Sphagnum Drought Resilience &amp; Carbon Knowledge Graph</a><ul class="internal"><li><a class="tocitem" href="#1.-Loading-the-FutureMoss-Peatland-KG-and-Per-Entry-Provenance-Audit"><span>1. Loading the FutureMoss Peatland KG &amp; Per-Entry Provenance Audit</span></a></li><li><a class="tocitem" href="#2.-SHACL-Contract-Validation,-Trait-Space-and-Stratified-Datalog-Screening"><span>2. SHACL Contract Validation, Trait Space &amp; Stratified Datalog Screening</span></a></li><li><a class="tocitem" href="#3.-Exact-ProbLog-Peatland-Carbon-Cascades,-Drought-Sweep-and-Conditional-VOI"><span>3. Exact ProbLog Peatland Carbon Cascades, Drought Sweep &amp; Conditional VOI</span></a></li><li><a class="tocitem" href="#4.-Per-Entry-W3C-PROV-O-Export"><span>4. Per-Entry W3C PROV-O Export</span></a></li><li><a class="tocitem" href="#5.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation"><span>5. Limitations of This Model Class &amp; Open-Set Multi-Model Triangulation</span></a></li><li><a class="tocitem" href="#References"><span>References</span></a></li></ul></li><li><a class="tocitem" href="../10_marram_dune_and_biosafety_kg/">Marram Grass Coastal Dune Adaptation &amp; TA5 Biosafety Governance Knowledge Graph</a></li></ul></li><li><a class="tocitem" href="../../api/">API Reference</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Vignettes</a></li><li class="is-active"><a href>FutureMoss Peatland Sphagnum Drought Resilience &amp; Carbon Knowledge Graph</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>FutureMoss Peatland Sphagnum Drought Resilience &amp; Carbon Knowledge Graph</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/ecorecipes/EcologicalKnowledgeGraphs.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/ecorecipes/EcologicalKnowledgeGraphs.jl/blob/main/docs/src/vignettes/09_futuremoss_peatland_sphagnum_kg.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="FutureMoss-Peatland-Sphagnum-Drought-Resilience-and-Carbon-Knowledge-Graph"><a class="docs-heading-anchor" href="#FutureMoss-Peatland-Sphagnum-Drought-Resilience-and-Carbon-Knowledge-Graph">FutureMoss Peatland Sphagnum Drought Resilience &amp; Carbon Knowledge Graph</a><a id="FutureMoss-Peatland-Sphagnum-Drought-Resilience-and-Carbon-Knowledge-Graph-1"></a><a class="docs-heading-anchor-permalink" href="#FutureMoss-Peatland-Sphagnum-Drought-Resilience-and-Carbon-Knowledge-Graph" title="Permalink"></a></h1><p>Simon Frost</p><ul><li><a href="#1-loading-the-futuremoss-peatland-kg--per-entry-provenance-audit">1. Loading the FutureMoss Peatland KG &amp; Per-Entry Provenance Audit</a></li><li><a href="#2-shacl-contract-validation-trait-space--stratified-datalog-screening">2. SHACL Contract Validation, Trait Space &amp; Stratified Datalog Screening</a></li><li><a href="#3-exact-problog-peatland-carbon-cascades-drought-sweep--conditional-voi">3. Exact ProbLog Peatland Carbon Cascades, Drought Sweep &amp; Conditional VOI</a></li><li><a href="#4-per-entry-w3c-prov-o-export">4. Per-Entry W3C PROV-O Export</a></li><li><a href="#5-limitations-of-this-model-class--open-set-multi-model-triangulation">5. Limitations of This Model Class &amp; Open-Set Multi-Model Triangulation</a></li></ul><blockquote><p><strong>Scope and Epistemic Status.</strong> This vignette analyses a single static knowledge-graph, stratified Datalog, and propositional ProbLog screening model built around <code>futuremoss_peatland_kg()</code>. It is <strong>not</strong> a coupled peatland ecohydrology simulator, a process-based biogeochemical flux model, or an IPCC Tier 2/3 greenhouse-gas carbon-accounting forecast. Per-entry <code>ModelProvenance</code> annotations separate published <em>Sphagnum</em> ecohydrology traits and <strong>Environment Ontology (ENVO)</strong> classes (<strong>41 of 79 entries, 51.9% <code>:empirical</code></strong> from <strong>BRYOATT</strong>, <strong>Bengtsson et al. 2016/2018/2020</strong> Dryad datasets <code>10.5061/dryad.0p36h</code>, <code>10.5061/dryad.4f8d2</code>, <code>10.5061/dryad.1ns1rn8rm</code>, and <strong>ENVO</strong> (Buttigieg et al. 2013)) and peatland microbial functional syntheses (<strong>9 of 79 entries, 11.4% <code>:meta_analysis</code></strong>) from microtopography-level <em>Sphagnum</em>–microbe guild generalisations (<strong>10 of 79 entries, 12.7% <code>:proxy_taxon</code></strong>) and illustrative UK restoration site profiles, adapted-<em>Sphagnum</em> translocation scenarios aligned with the public ARIA TA1 <em>FutureMoss</em> concept, and uncalibrated ProbLog carbon-flux priors (<strong>19 of 79 entries, 24.0% <code>:knowledge_gap</code></strong>).</p></blockquote><p>British raised and blanket bogs — spanning Scotland’s Flow Country and Flanders Moss to Thorne &amp; Hatfield Moors and Dartmoor — store disproportionate terrestrial soil carbon, sustained by the recalcitrant, acidic litter and capillary water-holding architecture of <em>Sphagnum</em> bog-mosses. Drainage, warming, and severe summer water-table drawdown expose aerobic peat layers to microbial oxidation and threaten drought-sensitive hollow species such as <em>Sphagnum cuspidatum</em> and <em>S. fallax</em>, motivating the public ARIA TA1 <em>FutureMoss</em> concept of coupling hydrological rewetting with drought-resilient, decay-resistant <em>Sphagnum</em> donor lineages and their methanotrophic/diazotrophic microbiomes.</p><p>This standalone vignette focuses exclusively on <code>futuremoss_peatland_kg()</code> and demonstrates:</p><ol><li><strong>Per-entry scientific provenance auditing</strong> across <code>:empirical</code>,  <code>:meta_analysis</code>, <code>:proxy_taxon</code>, and <code>:knowledge_gap</code> records;</li><li><strong>SHACL-style contract validation (<code>require_provenance = true</code>)</strong>  and multi-hop ENVO microhabitat-to-biome queries;</li><li><strong>Stratified <code>Datalog.jl</code> donor-lineage screening,  methanotroph-coupling queries, and weakest-premise provenance  materialisation</strong> (<code>futuremoss_screening_rules</code>,  <code>explain_derivation</code>, <code>materialize_datalog!</code>; (Abiteboul et al.  1995));</li><li><strong>Exact <code>Rational{BigInt}</code> <code>ProbLog.jl</code> peatland carbon-sink  vs. degradation cascades and summer-drought sensitivity sweeps</strong>  (<code>futuremoss_drought_problog</code>; (De Raedt et al. 2007)) wired into  model-conditional <code>DecisionAnalysis.jl</code> <code>evpi</code>, <code>evsi</code>, and  <code>ChanceGuardrail</code> audits; and</li><li><strong>Per-entry W3C PROV-O export</strong> and an explicit audit of  hydrological, biogeochemical, and wildfire mechanisms omitted by  static screening graphs.</li></ol><h2 id="1.-Loading-the-FutureMoss-Peatland-KG-and-Per-Entry-Provenance-Audit"><a class="docs-heading-anchor" href="#1.-Loading-the-FutureMoss-Peatland-KG-and-Per-Entry-Provenance-Audit">1. Loading the FutureMoss Peatland KG &amp; Per-Entry Provenance Audit</a><a id="1.-Loading-the-FutureMoss-Peatland-KG-and-Per-Entry-Provenance-Audit-1"></a><a class="docs-heading-anchor-permalink" href="#1.-Loading-the-FutureMoss-Peatland-KG-and-Per-Entry-Provenance-Audit" title="Permalink"></a></h2><pre><code class="language-julia hljs">using Datalog: Datalog
+using DecisionAnalysis: ChanceGuardrail, Experiment, MaxExpectedUtility, decide, evpi,
+    evsi, first_choice, guardrail_audit
+using EcologicalKnowledgeGraphs
+using ProbLog: ProbLog
+
+g_fm, vs_fm = futuremoss_peatland_kg()
+sm = graph_summary(g_fm)
+prov_audit = assert_complete_provenance(g_fm)
+
+md_table(
+    [&quot;Entity Class&quot;, &quot;Count&quot;, &quot;Summary&quot;],
+    [
+        [&quot;:SphagnumSpecies&quot;, sm.entity_counts[:SphagnumSpecies], &quot;8 UK *Sphagnum* species spanning hummock, lawn, and hollow microtopography&quot;],
+        [&quot;:PeatlandHabitat&quot;, sm.entity_counts[:PeatlandHabitat], &quot;5 ENVO microhabitats and bog biomes (`ENVO:01000253`–`ENVO:00000045`)&quot;],
+        [&quot;:MicrobialGuild&quot;, sm.entity_counts[:MicrobialGuild], &quot;Methanotrophs (`CH4` sink), diazotrophs (`N2` supply), aerobic fungal decomposers&quot;],
+        [&quot;:PeatlandSite&quot;, sm.entity_counts[:PeatlandSite], &quot;5 UK peatland sites (Flow Country, Forsinard, Flanders Moss, Thorne, Dartmoor)&quot;],
+    ],
+)</code></pre><table><tr><th style="text-align: left">Entity Class</th><th style="text-align: right">Count</th><th style="text-align: right">Summary</th></tr><tr><td style="text-align: left">:SphagnumSpecies</td><td style="text-align: right">8</td><td style="text-align: right">8 UK <em>Sphagnum</em> species spanning hummock, lawn, and hollow microtopography</td></tr><tr><td style="text-align: left">:PeatlandHabitat</td><td style="text-align: right">5</td><td style="text-align: right">5 ENVO microhabitats and bog biomes (<code>ENVO:01000253</code>–<code>ENVO:00000045</code>)</td></tr><tr><td style="text-align: left">:MicrobialGuild</td><td style="text-align: right">3</td><td style="text-align: right">Methanotrophs (<code>CH4</code> sink), diazotrophs (<code>N2</code> supply), aerobic fungal decomposers</td></tr><tr><td style="text-align: left">:PeatlandSite</td><td style="text-align: right">5</td><td style="text-align: right">5 UK peatland sites (Flow Country, Forsinard, Flanders Moss, Thorne, Dartmoor)</td></tr></table><p>Auditing every entity and directed edge confirms 100% attribution (<code>complete = true</code>) and clearly distinguishes empirical <em>Sphagnum</em> trait measurements from guild-level microbial proxies and illustrative site quadrat placeholders:</p><pre><code class="language-julia hljs">println(prov_audit)
+provenance_audit_table(g_fm)</code></pre><pre><code class="nohighlight hljs">ProvenanceAudit(:futuremoss_peatland_ta1, entities=21/21, edges=58/58, complete=true)</code></pre><table><tr><th style="text-align: left">Evidence Grade</th><th style="text-align: right">Entities</th><th style="text-align: right">Edges</th><th style="text-align: right">Total Entries</th><th style="text-align: right">Share (%)</th></tr><tr><td style="text-align: left"><code>:empirical</code></td><td style="text-align: right">13</td><td style="text-align: right">28</td><td style="text-align: right">41</td><td style="text-align: right">51.9%</td></tr><tr><td style="text-align: left"><code>:meta_analysis</code></td><td style="text-align: right">3</td><td style="text-align: right">6</td><td style="text-align: right">9</td><td style="text-align: right">11.4%</td></tr><tr><td style="text-align: left"><code>:proxy_taxon</code></td><td style="text-align: right">0</td><td style="text-align: right">10</td><td style="text-align: right">10</td><td style="text-align: right">12.7%</td></tr><tr><td style="text-align: left"><code>:expert_elicitation</code></td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">0.0%</td></tr><tr><td style="text-align: left"><code>:knowledge_gap</code></td><td style="text-align: right">5</td><td style="text-align: right">14</td><td style="text-align: right">19</td><td style="text-align: right">24.0%</td></tr><tr><td style="text-align: left"><strong>Total (attributed)</strong></td><td style="text-align: right">21/21</td><td style="text-align: right">58/58</td><td style="text-align: right">79/79</td><td style="text-align: right">100.0% (<code>complete = true</code>)</td></tr></table><pre><code class="language-julia hljs">png_figure(provenance_breakdown_plot(g_fm; title = &quot;FutureMoss Peatland Sphagnum KG: Per-Entry Provenance&quot;))</code></pre><p><img src="../09_futuremoss_peatland_sphagnum_kg_files/figure-commonmark/fig-futuremoss-provenance-output-1.png" alt/></p><p>Figure 1: Per-entry <code>ModelProvenance</code> evidence-grade breakdown for <code>futuremoss_peatland_kg()</code> across all 21 entities and 58 directed edges (79 entries total). BRYOATT/Bengtsson <em>Sphagnum</em> traits and ENVO ontology classes are <code>:empirical</code> (41/79), microbial functional guild definitions are <code>:meta_analysis</code> (9/79), species-to-microbe associations generalised by microtopography are <code>:proxy_taxon</code> (10/79), and illustrative UK peatland site profiles plus presence links carry <code>:knowledge_gap</code> (19/79).</p><p>Inspecting representative entries via <code>entity_provenance</code> and <code>edge_provenance</code> displays all four active evidence grades side by side:</p><pre><code class="language-julia hljs">spot_fm = [
+    (&quot;Entity `:sphagnum_fuscum`&quot;, entity_provenance(g_fm, :sphagnum_fuscum)),
+    (&quot;Entity `:hummock` (`ENVO:01000253`)&quot;, entity_provenance(g_fm, :hummock)),
+    (&quot;Entity `:methanotrophs`&quot;, entity_provenance(g_fm, :methanotrophs)),
+    (&quot;Edge `sphagnum_medium --associates_with_microbe--&gt; methanotrophs`&quot;, edge_provenance(g_fm, :sphagnum_medium, :associates_with_microbe, :methanotrophs)),
+    (&quot;Entity `:thorne_moors`&quot;, entity_provenance(g_fm, :thorne_moors)),
+    (&quot;Edge `sphagnum_fallax --present_at_site--&gt; thorne_moors`&quot;, edge_provenance(g_fm, :sphagnum_fallax, :present_at_site, :thorne_moors)),
+]
+
+md_table(
+    [&quot;Graph Entry&quot;, &quot;Grade&quot;, &quot;Gap Class&quot;, &quot;Citation Key&quot;, &quot;Source Summary&quot;],
+    [[lbl, p.grade, p.gap_class, p.citation_key, p.source] for (lbl, p) in spot_fm],
+)</code></pre><table><tr><th style="text-align: left">Graph Entry</th><th style="text-align: right">Grade</th><th style="text-align: right">Gap Class</th><th style="text-align: right">Citation Key</th><th style="text-align: right">Source Summary</th></tr><tr><td style="text-align: left">Entity <code>:sphagnum_fuscum</code></td><td style="text-align: right"><code>:empirical</code></td><td style="text-align: right">—</td><td style="text-align: right">BengtssonEtAl2016</td><td style="text-align: right">BRYOATT &amp; Bengtsson et al. (2016, 2018, 2020) Sphagnum trait datasets</td></tr><tr><td style="text-align: left">Entity <code>:hummock</code> (<code>ENVO:01000253</code>)</td><td style="text-align: right"><code>:empirical</code></td><td style="text-align: right">—</td><td style="text-align: right">ButtigiegEtAl2013</td><td style="text-align: right">Environment Ontology (ENVO; Buttigieg et al. 2013)</td></tr><tr><td style="text-align: left">Entity <code>:methanotrophs</code></td><td style="text-align: right"><code>:meta_analysis</code></td><td style="text-align: right">—</td><td style="text-align: right">BengtssonEtAl2018</td><td style="text-align: right">Peatland Sphagnum microbiome functional synthesis</td></tr><tr><td style="text-align: left">Edge <code>sphagnum_medium --associates_with_microbe--&gt; methanotrophs</code></td><td style="text-align: right"><code>:proxy_taxon</code></td><td style="text-align: right">—</td><td style="text-align: right">BengtssonEtAl2020</td><td style="text-align: right">Microtopography-based Sphagnum-microbe functional guild association</td></tr><tr><td style="text-align: left">Entity <code>:thorne_moors</code></td><td style="text-align: right"><code>:knowledge_gap</code></td><td style="text-align: right"><code>:observational_proxy</code></td><td style="text-align: right">IllustrativePeatlandSites</td><td style="text-align: right">Illustrative UK peatland restoration site profiles</td></tr><tr><td style="text-align: left">Edge <code>sphagnum_fallax --present_at_site--&gt; thorne_moors</code></td><td style="text-align: right"><code>:knowledge_gap</code></td><td style="text-align: right"><code>:observational_proxy</code></td><td style="text-align: right">IllustrativePeatlandSites</td><td style="text-align: right">Illustrative UK peatland restoration site profiles</td></tr></table><h2 id="2.-SHACL-Contract-Validation,-Trait-Space-and-Stratified-Datalog-Screening"><a class="docs-heading-anchor" href="#2.-SHACL-Contract-Validation,-Trait-Space-and-Stratified-Datalog-Screening">2. SHACL Contract Validation, Trait Space &amp; Stratified Datalog Screening</a><a id="2.-SHACL-Contract-Validation,-Trait-Space-and-Stratified-Datalog-Screening-1"></a><a class="docs-heading-anchor-permalink" href="#2.-SHACL-Contract-Validation,-Trait-Space-and-Stratified-Datalog-Screening" title="Permalink"></a></h2><p>The strict <code>ValidationSchema</code> returned alongside <code>futuremoss_peatland_kg()</code> requires every <code>:SphagnumSpecies</code> to map to exactly one primary ENVO microhabitat (<code>min_count = 1, max_count = 1</code>), every <code>:PeatlandSite</code> to link to at least one ENVO peatland habitat, and every entry to carry provenance (<code>require_provenance = true</code>):</p><pre><code class="language-julia hljs">println(&quot;Baseline FutureMoss KG conforms (schema + provenance): &quot;, validate_graph(g_fm, vs_fm).conforms)
+
+g_bad = copy(g_fm)
+add_entity!(
+    g_bad,
+    :unattributed_moss,
+    :SphagnumSpecies;
+    label = &quot;Unattributed Sphagnum&quot;,
+    properties = (
+        common_name = &quot;Unattributed Sphagnum&quot;,
+        latin_name = &quot;Sphagnum sp.&quot;,
+        microtopography = :lawn,
+        ellenberg_moisture = 8,
+        ellenberg_ph = 2,
+        height_above_water_table_cm = 12.0,
+        water_holding_capacity = 22.0,
+        desiccation_recovery_pct = 65.0,
+        decay_resistance_index = 0.68,
+    ),
+)
+rep_bad = validate_graph(g_bad, vs_fm)
+println(&quot;With unattributed moss lacking ENVO microhabitat — conforms: &quot;, rep_bad.conforms, &quot; (&quot;, length(rep_bad.violations), &quot; violations):&quot;)
+for v in rep_bad.violations
+    println(&quot;  - [&quot;, v.constraint_name, &quot;] &quot;, v.message)
+end</code></pre><pre><code class="nohighlight hljs">Baseline FutureMoss KG conforms (schema + provenance): true
+With unattributed moss lacking ENVO microhabitat — conforms: false (2 violations):
+  - [occupies_microhabitat] Entity :unattributed_moss has 0 :occupies_microhabitat link(s), fewer than min_count = 1
+  - [provenance] Entity :unattributed_moss is missing required EntryProvenance</code></pre><p>Summarising all eight UK <em>Sphagnum</em> species reveals the sharp ecohydrological contrast between hummock-forming peat builders (<em>S. fuscum</em>, <em>S. austinii</em>, <em>S. capillifolium</em>), intermediate lawn species (<em>S. medium</em>, <em>S. papillosum</em>, <em>S. subnitens</em>), and drought-vulnerable hollow taxa (<em>S. cuspidatum</em>, <em>S. fallax</em>):</p><pre><code class="language-julia hljs">moss_sorted = sort(
+    entities(g_fm; kind = :SphagnumSpecies);
+    by = e -&gt; Float64(e.properties[:desiccation_recovery_pct]),
+    rev = true,
+)
+
+md_table(
+    [&quot;Species&quot;, &quot;Microtopography&quot;, &quot;HWT (cm)&quot;, &quot;WHC (g/g)&quot;, &quot;Recovery (%)&quot;, &quot;Decay Res.&quot;, &quot;Ellenberg pH&quot;],
+    [
+        [
+            &quot;*&quot; * e.properties[:latin_name] * &quot;*&quot;,
+            e.properties[:microtopography],
+            e.properties[:height_above_water_table_cm],
+            e.properties[:water_holding_capacity],
+            e.properties[:desiccation_recovery_pct],
+            e.properties[:decay_resistance_index],
+            e.properties[:ellenberg_ph],
+        ] for e in moss_sorted
+    ];
+    digits = 2,
+)</code></pre><table><tr><th style="text-align: left">Species</th><th style="text-align: right">Microtopography</th><th style="text-align: right">HWT (cm)</th><th style="text-align: right">WHC (g/g)</th><th style="text-align: right">Recovery (%)</th><th style="text-align: right">Decay Res.</th><th style="text-align: right">Ellenberg pH</th></tr><tr><td style="text-align: left"><em>Sphagnum fuscum</em></td><td style="text-align: right"><code>:hummock</code></td><td style="text-align: right">34</td><td style="text-align: right">22.5</td><td style="text-align: right">88</td><td style="text-align: right">0.91</td><td style="text-align: right">1</td></tr><tr><td style="text-align: left"><em>Sphagnum austinii</em></td><td style="text-align: right"><code>:hummock</code></td><td style="text-align: right">36</td><td style="text-align: right">24</td><td style="text-align: right">85</td><td style="text-align: right">0.94</td><td style="text-align: right">1</td></tr><tr><td style="text-align: left"><em>Sphagnum capillifolium</em></td><td style="text-align: right"><code>:hummock</code></td><td style="text-align: right">26</td><td style="text-align: right">21</td><td style="text-align: right">79</td><td style="text-align: right">0.82</td><td style="text-align: right">2</td></tr><tr><td style="text-align: left"><em>Sphagnum medium</em></td><td style="text-align: right"><code>:lawn</code></td><td style="text-align: right">16</td><td style="text-align: right">25</td><td style="text-align: right">74</td><td style="text-align: right">0.77</td><td style="text-align: right">2</td></tr><tr><td style="text-align: left"><em>Sphagnum papillosum</em></td><td style="text-align: right"><code>:lawn</code></td><td style="text-align: right">14</td><td style="text-align: right">23.5</td><td style="text-align: right">68</td><td style="text-align: right">0.72</td><td style="text-align: right">2</td></tr><tr><td style="text-align: left"><em>Sphagnum subnitens</em></td><td style="text-align: right"><code>:lawn</code></td><td style="text-align: right">18</td><td style="text-align: right">19.5</td><td style="text-align: right">62</td><td style="text-align: right">0.65</td><td style="text-align: right">3</td></tr><tr><td style="text-align: left"><em>Sphagnum fallax</em></td><td style="text-align: right"><code>:hollow</code></td><td style="text-align: right">5</td><td style="text-align: right">26.5</td><td style="text-align: right">31</td><td style="text-align: right">0.41</td><td style="text-align: right">2</td></tr><tr><td style="text-align: left"><em>Sphagnum cuspidatum</em></td><td style="text-align: right"><code>:hollow</code></td><td style="text-align: right">2</td><td style="text-align: right">29</td><td style="text-align: right">22</td><td style="text-align: right">0.34</td><td style="text-align: right">1</td></tr></table><p>Next we execute <code>futuremoss_screening_rules()</code> alongside ENVO biome-membership and methanotroph-coupling rules to screen drought-resilient donor lineages (<code>recovery &gt;= 70%</code> AND <code>decay_resistance &gt;= 0.70</code>), identify dual-benefit lawn species that combine drought resilience with methanotrophic <span>$\mathrm{CH}_4$</span> oxidation (<em>S. medium</em>), and demonstrate weakest-premise provenance propagation across <code>:empirical</code>, <code>:proxy_taxon</code>, and <code>:knowledge_gap</code> chains under <code>materialize_datalog!</code>:</p><pre><code class="language-julia hljs"># Multi-hop ENVO query: all bog biomes reachable from S. medium
+medium_biomes = path_query(g_fm, :sphagnum_medium, path_seq(EdgeStep(:occupies_microhabitat), EdgeStep(:habitat_part_of)))
+println(&quot;ENVO bog biomes reachable from Sphagnum medium: &quot;, medium_biomes)
+
+extra_fm_rules = &quot;&quot;&quot;
+species_in_biome(Sp, Biome) :-
+    occupies_microhabitat(Sp, Hab),
+    habitat_part_of(Hab, Biome).
+
+methanotroph_buffered_donor(Sp, Mic) :-
+    drought_resilient_donor(Sp),
+    associates_with_microbe(Sp, Mic),
+    carbon_effect(Mic, methane_sink).
+&quot;&quot;&quot;
+
+dl_fm = reason_datalog(g_fm, futuremoss_screening_rules() * &quot;\n&quot; * extra_fm_rules; track_provenance = true)
+fm_donors = sort([t[1] for t in Datalog.facts(dl_fm, :drought_resilient_donor)])
+fm_vuln = sort([t[1] for t in Datalog.facts(dl_fm, :drought_vulnerable_moss)])
+fm_prio = sort([t[1] for t in Datalog.facts(dl_fm, :restoration_priority_site)])
+fm_trans = sort(collect(Datalog.facts(dl_fm, :recommended_translocation)); by = string)
+fm_ch4_donors = sort(collect(Datalog.facts(dl_fm, :methanotroph_buffered_donor)); by = string)
+
+println(&quot;Drought-resilient, decay-resistant donor lineages: &quot;, [entity(g_fm, s).properties[:latin_name] for s in fm_donors])
+println(&quot;Drought-vulnerable hollow species (&lt; 40% recovery): &quot;, [entity(g_fm, s).properties[:latin_name] for s in fm_vuln])
+println(&quot;Restoration-priority drained/high-drought sites: &quot;, [entity(g_fm, s).label for s in fm_prio])
+println(&quot;Methanotroph-buffered resilient donors (drought + CH4 sink): &quot;, [(entity(g_fm, t[1]).properties[:latin_name], t[2]) for t in fm_ch4_donors])
+println(&quot;Candidate donor-to-site translocations (absent from target site): &quot;, length(fm_trans))
+
+println(&quot;\nProof tree for Sphagnum austinii translocation candidate at Thorne &amp; Hatfield Moors:&quot;)
+println(explain_derivation(dl_fm, :recommended_translocation, :sphagnum_austinii, :thorne_moors))
+
+g_mat = copy(g_fm)
+n_sb = materialize_datalog!(g_mat, dl_fm, :species_in_biome)
+n_md = materialize_datalog!(g_mat, dl_fm, :methanotroph_buffered_donor)
+n_tr = materialize_datalog!(g_mat, dl_fm, :recommended_translocation)
+
+p_sb = edge_provenance(g_mat, :sphagnum_fuscum, :species_in_biome, :blanket_bog)
+p_md = edge_provenance(g_mat, :sphagnum_medium, :methanotroph_buffered_donor, :methanotrophs)
+p_tr = edge_provenance(g_mat, :sphagnum_austinii, :recommended_translocation, :thorne_moors)
+
+println(&quot;\nMaterialised edges: &quot;, n_sb, &quot; species_in_biome, &quot;, n_md, &quot; methanotroph_buffered_donor, &quot;, n_tr, &quot; recommended_translocation (complete = &quot;, provenance_audit(g_mat).complete, &quot;).&quot;)
+println(&quot;  sphagnum_fuscum --species_in_biome--&gt; blanket_bog:                  &quot;, p_sb.grade)
+println(&quot;  sphagnum_medium --methanotroph_buffered_donor--&gt; methanotrophs:     &quot;, p_md.grade)
+println(&quot;  sphagnum_austinii --recommended_translocation--&gt; thorne_moors:      &quot;, p_tr.grade, &quot; (gap_class = &quot;, p_tr.gap_class, &quot;)&quot;)</code></pre><pre><code class="nohighlight hljs">ENVO bog biomes reachable from Sphagnum medium: [:blanket_bog, :raised_bog]
+Drought-resilient, decay-resistant donor lineages: [&quot;Sphagnum austinii&quot;, &quot;Sphagnum capillifolium&quot;, &quot;Sphagnum fuscum&quot;, &quot;Sphagnum medium&quot;]
+Drought-vulnerable hollow species (&lt; 40% recovery): [&quot;Sphagnum cuspidatum&quot;, &quot;Sphagnum fallax&quot;]
+Restoration-priority drained/high-drought sites: [&quot;Dartmoor Blanket Mires&quot;, &quot;Thorne &amp; Hatfield Moors&quot;]
+Methanotroph-buffered resilient donors (drought + CH4 sink): [(&quot;Sphagnum medium&quot;, :methanotrophs)]
+Candidate donor-to-site translocations (absent from target site): 7
+
+Proof tree for Sphagnum austinii translocation candidate at Thorne &amp; Hatfield Moors:
+recommended_translocation(sphagnum_austinii, thorne_moors) [rule 5]
+  drought_resilient_donor(sphagnum_austinii) [rule 1]
+    sphagnum_species(sphagnum_austinii) [EDB]
+    desiccation_recovery_pct(sphagnum_austinii, 85.0) [EDB]
+    decay_resistance_index(sphagnum_austinii, 0.94) [EDB]
+  restoration_priority_site(thorne_moors) [rule 3]
+    peatland_site(thorne_moors) [EDB]
+    drainage_status(thorne_moors, drained) [EDB]
+
+Materialised edges: 16 species_in_biome, 1 methanotroph_buffered_donor, 7 recommended_translocation (complete = true).
+  sphagnum_fuscum --species_in_biome--&gt; blanket_bog:                  empirical
+  sphagnum_medium --methanotroph_buffered_donor--&gt; methanotrophs:     proxy_taxon
+  sphagnum_austinii --recommended_translocation--&gt; thorne_moors:      knowledge_gap (gap_class = observational_proxy)</code></pre><p>Weakest-premise provenance propagation cleanly differentiates all three derived outputs: pure ENVO habitat membership remains <code>:empirical</code>, methanotroph-coupled donor matches conservatively inherit <code>:proxy_taxon</code> (reflecting microtopography-level microbial guild generalisation), and site-level translocation candidates inherit <code>:knowledge_gap</code> (<code>gap_class = :observational_proxy</code>) until plot-level quadrat inventories replace illustrative site records.</p><pre><code class="language-julia hljs">moss_ents = entities(g_fm; kind = :SphagnumSpecies)
+topo_styles = [
+    (:hummock, &quot;Hummock&quot;, &quot;#D55E00&quot;, :circle),
+    (:lawn, &quot;Lawn&quot;, &quot;#009E73&quot;, :diamond),
+    (:hollow, &quot;Hollow&quot;, &quot;#0072B2&quot;, :utriangle),
+]
+
+m1 = Plots.plot(;
+    xlims = (10.0, 116.0),
+    ylims = (0.24, 1.22),
+    yticks = 0.3:0.2:1.0,
+    xlabel = &quot;Desiccation recovery (%)&quot;,
+    ylabel = &quot;Litter decay resistance index&quot;,
+    title = &quot;Sphagnum Donor Screening Quadrant&quot;,
+    legend = :top,
+    legend_columns = 3,
+)
+Plots.plot!(m1, [70.0, 70.0], [0.70, 1.04]; linestyle = :dash, color = &quot;#009E73&quot;, linewidth = 1, label = false)
+Plots.plot!(m1, [70.0, 114.0], [0.70, 0.70]; linestyle = :dash, color = &quot;#009E73&quot;, linewidth = 1, label = false)
+Plots.annotate!(m1, 113.0, 0.99, Plots.text(&quot;Datalog donor\nquadrant&quot;, 8, :right, &quot;#009E73&quot;))
+
+for (tp, lbl, col, mk) in topo_styles
+    sub = [e for e in moss_ents if e.properties[:microtopography] === tp]
+    xs = [Float64(e.properties[:desiccation_recovery_pct]) for e in sub]
+    ys = [Float64(e.properties[:decay_resistance_index]) for e in sub]
+    Plots.scatter!(m1, xs, ys; color = col, marker = mk, markersize = 7, markerstrokewidth = 1, label = lbl)
+end
+moss_labels1 = Dict(
+    :sphagnum_austinii =&gt; (&quot;S. austinii&quot;, -3.0, 0.030, :right),
+    :sphagnum_fuscum =&gt; (&quot;S. fuscum&quot;, 2.8, -0.028, :left),
+    :sphagnum_capillifolium =&gt; (&quot;S. capillifolium&quot;, 2.8, -0.006, :left),
+    :sphagnum_medium =&gt; (&quot;S. medium&quot;, 2.8, -0.020, :left),
+    :sphagnum_papillosum =&gt; (&quot;S. papillosum&quot;, -3.0, 0.022, :right),
+    :sphagnum_subnitens =&gt; (&quot;S. subnitens&quot;, -3.0, -0.018, :right),
+    :sphagnum_fallax =&gt; (&quot;S. fallax&quot;, 3.0, 0.018, :left),
+    :sphagnum_cuspidatum =&gt; (&quot;S. cuspidatum&quot;, 3.0, -0.022, :left),
+)
+for e in moss_ents
+    txt, dx, dy, al = moss_labels1[e.id]
+    Plots.annotate!(
+        m1,
+        Float64(e.properties[:desiccation_recovery_pct]) + dx,
+        Float64(e.properties[:decay_resistance_index]) + dy,
+        Plots.text(txt, 8, al, &quot;#1A202C&quot;),
+    )
+end
+
+m2 = Plots.plot(;
+    xlims = (-2.0, 44.0),
+    ylims = (17.5, 32.5),
+    xlabel = &quot;Height above water table (cm)&quot;,
+    ylabel = &quot;Water-holding capacity (g water / g dry mass)&quot;,
+    title = &quot;Ecohydrological Hummock–Hollow Gradient&quot;,
+    legend = :top,
+    legend_columns = 3,
+)
+for (tp, lbl, col, mk) in topo_styles
+    sub = [e for e in moss_ents if e.properties[:microtopography] === tp]
+    xs = [Float64(e.properties[:height_above_water_table_cm]) for e in sub]
+    ys = [Float64(e.properties[:water_holding_capacity]) for e in sub]
+    Plots.scatter!(m2, xs, ys; color = col, marker = mk, markersize = 7, markerstrokewidth = 1, label = lbl)
+end
+moss_labels2 = Dict(
+    :sphagnum_austinii =&gt; (&quot;S. austinii&quot;, -0.6, 0.85, :center),
+    :sphagnum_fuscum =&gt; (&quot;S. fuscum&quot;, 0.5, -0.95, :center),
+    :sphagnum_capillifolium =&gt; (&quot;S. capillifolium&quot;, 0.0, -0.95, :center),
+    :sphagnum_medium =&gt; (&quot;S. medium&quot;, 1.2, 0.45, :left),
+    :sphagnum_papillosum =&gt; (&quot;S. papillosum&quot;, -1.2, -0.35, :right),
+    :sphagnum_subnitens =&gt; (&quot;S. subnitens&quot;, 1.2, -0.25, :left),
+    :sphagnum_fallax =&gt; (&quot;S. fallax&quot;, 1.2, -0.35, :left),
+    :sphagnum_cuspidatum =&gt; (&quot;S. cuspidatum&quot;, 1.2, -0.15, :left),
+)
+for e in moss_ents
+    txt, dx, dy, al = moss_labels2[e.id]
+    Plots.annotate!(
+        m2,
+        Float64(e.properties[:height_above_water_table_cm]) + dx,
+        Float64(e.properties[:water_holding_capacity]) + dy,
+        Plots.text(txt, 8, al, &quot;#1A202C&quot;),
+    )
+end
+
+fig_fm1 = Plots.plot(
+    m1,
+    m2;
+    layout = (1, 2),
+    size = (980, 440),
+    left_margin = 9Plots.mm,
+    right_margin = 5Plots.mm,
+    bottom_margin = 7Plots.mm,
+    top_margin = 5Plots.mm,
+)
+png_figure(fig_fm1)</code></pre><p><img src="../09_futuremoss_peatland_sphagnum_kg_files/figure-commonmark/fig-futuremoss-traits-and-sites-output-1.png" alt/></p><p>Figure 2: Left: BRYOATT and Bengtsson et al. UK <em>Sphagnum</em> trait space (desiccation recovery % vs. litter decay resistance index) coloured by ENVO microtopography, highlighting the Datalog donor-screening quadrant (<code>&gt;= 70%</code> recovery, <code>&gt;= 0.70</code> decay resistance). Right: ecohydrological niche trade-off between height above water table (HWT) and water-holding capacity (WHC), illustrating how hummock mosses tolerate elevated water-table drawdown whilst lawn species (<em>S. medium</em>, <em>S. papillosum</em>) bridge capillary retention and methanotrophic association.</p><h2 id="3.-Exact-ProbLog-Peatland-Carbon-Cascades,-Drought-Sweep-and-Conditional-VOI"><a class="docs-heading-anchor" href="#3.-Exact-ProbLog-Peatland-Carbon-Cascades,-Drought-Sweep-and-Conditional-VOI">3. Exact ProbLog Peatland Carbon Cascades, Drought Sweep &amp; Conditional VOI</a><a id="3.-Exact-ProbLog-Peatland-Carbon-Cascades,-Drought-Sweep-and-Conditional-VOI-1"></a><a class="docs-heading-anchor-permalink" href="#3.-Exact-ProbLog-Peatland-Carbon-Cascades,-Drought-Sweep-and-Conditional-VOI" title="Permalink"></a></h2><p>We evaluate <code>futuremoss_drought_problog()</code> across all four restoration portfolios — <code>:drained</code>, <code>:moss_only</code>, <code>:rewet_only</code>, and <code>:futuremoss_combined</code> — and sweep <code>severe_summer_drought</code> probability across <code>p_drought ∈ [0.10, 0.80]</code> to test how warming and summer drying shift the gap between single-intervention and combined rewetting + adapted-<em>Sphagnum</em> strategies.</p><p>All probabilities, action costs (<code>0</code>, <code>22</code>, <code>28</code>, <code>46</code> illustrative restoration units), utility weights (<code>100</code> for <code>carbon_sink_persists</code>, <code>25</code> for <code>methane_oxidation_active</code>), EVPI, EVSI, and the 70% carbon-sink <code>ChanceGuardrail</code> below are strictly <strong>conditional on this propositional model and illustrative parameterisation</strong> — not an IPCC carbon-credit projection.</p><pre><code class="language-julia hljs">fm_prog = futuremoss_drought_problog()
+fm_actions = [
+    :drained =&gt; [&quot;water_table_rewetting&quot; =&gt; false, &quot;drought_tolerant_sphagnum&quot; =&gt; false],
+    :moss_only =&gt; [&quot;water_table_rewetting&quot; =&gt; false, &quot;drought_tolerant_sphagnum&quot; =&gt; true],
+    :rewet_only =&gt; [&quot;water_table_rewetting&quot; =&gt; true, &quot;drought_tolerant_sphagnum&quot; =&gt; false],
+    :futuremoss_combined =&gt; [&quot;water_table_rewetting&quot; =&gt; true, &quot;drought_tolerant_sphagnum&quot; =&gt; true],
+]
+fm_cmp = compare_policy_scenarios(fm_prog, fm_actions; exact = true)
+
+md_table(
+    [&quot;Peatland Restoration Regime&quot;, &quot;P(Peat Oxidation Loss)&quot;, &quot;P(CH4 Oxidation Active)&quot;, &quot;P(Carbon Sink Persists)&quot;],
+    [
+        [
+            act,
+            fm_cmp[act, &quot;peat_oxidation_loss&quot;],
+            fm_cmp[act, &quot;methane_oxidation_active&quot;],
+            fm_cmp[act, &quot;carbon_sink_persists&quot;],
+        ] for (act, _) in fm_actions
+    ];
+    digits = 4,
+)</code></pre><table><tr><th style="text-align: left">Peatland Restoration Regime</th><th style="text-align: right">P(Peat Oxidation Loss)</th><th style="text-align: right">P(CH4 Oxidation Active)</th><th style="text-align: right">P(Carbon Sink Persists)</th></tr><tr><td style="text-align: left"><code>:drained</code></td><td style="text-align: right">14/25 (0.56)</td><td style="text-align: right">1/5 (0.2)</td><td style="text-align: right">11/25 (0.44)</td></tr><tr><td style="text-align: left"><code>:moss_only</code></td><td style="text-align: right">7/25 (0.28)</td><td style="text-align: right">2/5 (0.4)</td><td style="text-align: right">18/25 (0.72)</td></tr><tr><td style="text-align: left"><code>:rewet_only</code></td><td style="text-align: right">6/25 (0.24)</td><td style="text-align: right">1/2 (0.5)</td><td style="text-align: right">19/25 (0.76)</td></tr><tr><td style="text-align: left"><code>:futuremoss_combined</code></td><td style="text-align: right">9/100 (0.09)</td><td style="text-align: right">4/5 (0.8)</td><td style="text-align: right">91/100 (0.91)</td></tr></table><pre><code class="language-julia hljs">dp_fm = kg_decision_problem(
+    fm_prog,
+    fm_actions,
+    [&quot;carbon_sink_persists&quot; =&gt; 100, &quot;methane_oxidation_active&quot; =&gt; 25];
+    exact = true,
+    states = [&quot;severe_summer_drought&quot;],
+    action_costs = [:drained =&gt; 0, :moss_only =&gt; 22, :rewet_only =&gt; 28, :futuremoss_combined =&gt; 46],
+    baseline = :drained,
+)
+res_fm_meu = decide(dp_fm, MaxExpectedUtility())
+v_fm_evpi = evpi(dp_fm)
+exp_fm = Experiment(
+    Rational{BigInt}[4 // 5 1 // 5; 1 // 5 4 // 5];
+    signals = [:forecast_severe_drought, :forecast_normal_summer],
+    states = dp_fm.payoff.states,
+)
+v_fm_evsi = evsi(dp_fm, exp_fm)
+
+dp_fm_sink = kg_decision_problem(
+    fm_prog,
+    fm_actions,
+    [&quot;carbon_sink_persists&quot; =&gt; 1];
+    exact = true,
+    states = [&quot;severe_summer_drought&quot;],
+)
+gr_fm = ChanceGuardrail(:carbon_sink_floor, dp_fm_sink.payoff, 7 // 10, 1 // 1)
+aud_fm = guardrail_audit(dp_fm, [gr_fm])
+
+md_table(
+    [&quot;Conditional Decision Quantity (Illustrative Priors)&quot;, &quot;Exact Value&quot;],
+    [
+        [&quot;Unconstrained MEU policy (model-conditional)&quot;, first_choice(res_fm_meu)],
+        [&quot;Exact EVPI (resolve severe summer drought state)&quot;, v_fm_evpi],
+        [&quot;Exact EVSI (80%-accurate summer drought forecast)&quot;, v_fm_evsi],
+        [&quot;Guardrail-compliant policy (`P(carbon sink) &gt;= 0.70`)&quot;, aud_fm.pure_action],
+        [&quot;Guardrail shadow cost (illustrative units)&quot;, aud_fm.shadow_cost_pure],
+    ],
+)</code></pre><table><tr><th style="text-align: left">Conditional Decision Quantity (Illustrative Priors)</th><th style="text-align: right">Exact Value</th></tr><tr><td style="text-align: left">Unconstrained MEU policy (model-conditional)</td><td style="text-align: right"><code>:futuremoss_combined</code></td></tr><tr><td style="text-align: left">Exact EVPI (resolve severe summer drought state)</td><td style="text-align: right">33/10 (3.3)</td></tr><tr><td style="text-align: left">Exact EVSI (80%-accurate summer drought forecast)</td><td style="text-align: right">27/25 (1.08)</td></tr><tr><td style="text-align: left">Guardrail-compliant policy (<code>P(carbon sink) &gt;= 0.70</code>)</td><td style="text-align: right"><code>:futuremoss_combined</code></td></tr><tr><td style="text-align: left">Guardrail shadow cost (illustrative units)</td><td style="text-align: right">0/1 (0.0)</td></tr></table><p>Now sweep <code>severe_summer_drought</code> probability across <code>p_drought ∈ [0.10, 0.80]</code>:</p><pre><code class="language-julia hljs">function futuremoss_drought_sweep_problog(r_dr::Rational{BigInt})
+    return ProbLog.parse_problog(
+        &quot;&quot;&quot;
+        $(numerator(r_dr))/$(denominator(r_dr))::severe_summer_drought.
+        1/5::water_table_rewetting.
+        1/5::drought_tolerant_sphagnum.
+
+        4/5::peat_oxidation_loss :- severe_summer_drought, \\+water_table_rewetting, \\+drought_tolerant_sphagnum.
+        9/20::peat_oxidation_loss :- severe_summer_drought, water_table_rewetting, \\+drought_tolerant_sphagnum.
+        2/5::peat_oxidation_loss :- severe_summer_drought, \\+water_table_rewetting, drought_tolerant_sphagnum.
+        3/20::peat_oxidation_loss :- severe_summer_drought, water_table_rewetting, drought_tolerant_sphagnum.
+
+        2/5::peat_oxidation_loss :- \\+severe_summer_drought, \\+water_table_rewetting, \\+drought_tolerant_sphagnum.
+        1/10::peat_oxidation_loss :- \\+severe_summer_drought, water_table_rewetting, \\+drought_tolerant_sphagnum.
+        1/5::peat_oxidation_loss :- \\+severe_summer_drought, \\+water_table_rewetting, drought_tolerant_sphagnum.
+        1/20::peat_oxidation_loss :- \\+severe_summer_drought, water_table_rewetting, drought_tolerant_sphagnum.
+
+        carbon_sink_persists :- \\+peat_oxidation_loss.
+
+        query(carbon_sink_persists).
+        &quot;&quot;&quot;,
+    )
+end
+
+dr_grid = Rational{BigInt}[1 // 10, 1 // 5, 3 // 10, 2 // 5, 1 // 2, 3 // 5, 7 // 10, 4 // 5]
+s_drn = Float64[]
+s_mos = Float64[]
+s_rew = Float64[]
+s_cmb = Float64[]
+
+for r in dr_grid
+    sw = compare_policy_scenarios(futuremoss_drought_sweep_problog(r), fm_actions; exact = true)
+    push!(s_drn, Float64(sw[:drained, &quot;carbon_sink_persists&quot;]))
+    push!(s_mos, Float64(sw[:moss_only, &quot;carbon_sink_persists&quot;]))
+    push!(s_rew, Float64(sw[:rewet_only, &quot;carbon_sink_persists&quot;]))
+    push!(s_cmb, Float64(sw[:futuremoss_combined, &quot;carbon_sink_persists&quot;]))
+end</code></pre><pre><code class="language-julia hljs">fm_lbls = [&quot;Drained\nBaseline&quot;, &quot;Moss\nOnly&quot;, &quot;Rewet\nOnly&quot;, &quot;Rewet +\nFutureMoss&quot;]
+fm_syms = [:drained, :moss_only, :rewet_only, :futuremoss_combined]
+v_snk = [Float64(fm_cmp[a, &quot;carbon_sink_persists&quot;]) for a in fm_syms]
+v_ch4 = [Float64(fm_cmp[a, &quot;methane_oxidation_active&quot;]) for a in fm_syms]
+xf = collect(1:4)
+
+q1 = Plots.bar(
+    xf .- 0.18,
+    v_snk;
+    bar_width = 0.34,
+    color = &quot;#009E73&quot;,
+    label = &quot;Carbon Sink&quot;,
+    xticks = (xf, fm_lbls),
+    xlims = (0.4, 4.6),
+    yticks = 0.0:0.25:1.0,
+    ylims = (0.0, 1.20),
+    ylabel = &quot;Exact ProbLog probability&quot;,
+    title = &quot;Baseline FutureMoss Regimes (Illustrative Priors)&quot;,
+    legend = :top,
+    legend_columns = 2,
+)
+Plots.bar!(q1, xf .+ 0.18, v_ch4; bar_width = 0.34, color = &quot;#0072B2&quot;, alpha = 0.88, label = &quot;CH4 Oxidation&quot;)
+Plots.hline!(q1, [0.70]; linestyle = :dash, color = &quot;#1A202C&quot;, linewidth = 1, label = false)
+Plots.annotate!(q1, 0.48, 0.74, Plots.text(&quot;70% floor&quot;, 8, :left, &quot;#1A202C&quot;))
+
+x_dr = Float64.(dr_grid)
+q2 = Plots.plot(
+    x_dr,
+    s_cmb;
+    color = &quot;#0072B2&quot;,
+    marker = :circle,
+    markersize = 4,
+    linewidth = 2,
+    label = &quot;Combined&quot;,
+    xlabel = &quot;Severe summer drought probability&quot;,
+    ylabel = &quot;P(carbon sink persists)&quot;,
+    title = &quot;Sensitivity to Summer Drought Frequency&quot;,
+    xlims = (0.08, 0.82),
+    yticks = 0.2:0.2:1.0,
+    ylims = (0.20, 1.14),
+    legend = :top,
+    legend_columns = 2,
+)
+Plots.plot!(q2, x_dr, s_rew; color = &quot;#009E73&quot;, marker = :diamond, markersize = 4, linewidth = 2, label = &quot;Rewet only&quot;)
+Plots.plot!(q2, x_dr, s_mos; color = &quot;#E69F00&quot;, marker = :utriangle, markersize = 4, linewidth = 2, label = &quot;Moss only&quot;)
+Plots.plot!(q2, x_dr, s_drn; color = &quot;#D55E00&quot;, linestyle = :dash, linewidth = 2, label = &quot;Drained baseline&quot;)
+Plots.vline!(q2, [0.40]; linestyle = :dashdot, color = &quot;#64748B&quot;, linewidth = 1, label = false)
+Plots.annotate!(q2, 0.42, 0.27, Plots.text(&quot;Baseline (0.40)&quot;, 8, :left, &quot;#475569&quot;))
+
+fig_fm2 = Plots.plot(
+    q1,
+    q2;
+    layout = (1, 2),
+    size = (980, 450),
+    left_margin = 8Plots.mm,
+    right_margin = 5Plots.mm,
+    bottom_margin = 8Plots.mm,
+    top_margin = 5Plots.mm,
+)
+png_figure(fig_fm2)</code></pre><p><img src="../09_futuremoss_peatland_sphagnum_kg_files/figure-commonmark/fig-futuremoss-problog-sensitivity-output-1.png" alt/></p><p>Figure 3: Left: exact ProbLog peatland carbon-sink persistence and methanotrophic <span>$\mathrm{CH}_4$</span>-oxidation probabilities across four restoration regimes under baseline illustrative priors (<code>p_drought = 0.40</code>), showing why only combined rewetting + drought-tolerant <em>Sphagnum</em> clears the 70% worst-season carbon-sink guardrail. Right: sensitivity of <code>P(carbon_sink_persists)</code> across rising summer-drought frequencies (<code>p_drought ∈ [0.10, 0.80]</code>).</p><h2 id="4.-Per-Entry-W3C-PROV-O-Export"><a class="docs-heading-anchor" href="#4.-Per-Entry-W3C-PROV-O-Export">4. Per-Entry W3C PROV-O Export</a><a id="4.-Per-Entry-W3C-PROV-O-Export-1"></a><a class="docs-heading-anchor-permalink" href="#4.-Per-Entry-W3C-PROV-O-Export" title="Permalink"></a></h2><p>Every <em>Sphagnum</em> species, ENVO microhabitat, microbial guild, site placeholder, and <code>EvidenceLedger</code> Dryad DOI exports directly to W3C PROV-O Turtle:</p><pre><code class="language-julia hljs">prov_fm = export_prov_o(g_fm)
+println(&quot;FutureMoss Peatland PROV-O: &quot;, length(split(prov_fm, &#39;\n&#39;)), &quot; lines (&quot;, length(prov_fm), &quot; bytes)\n&quot;)
+
+prov_lines = split(prov_fm, &#39;\n&#39;)
+for anchor in [&quot;ekg:sphagnum_fuscum a prov:Entity&quot;, &quot;ekg:thorne_moors a prov:Entity&quot;]
+    idx = findfirst(l -&gt; startswith(l, anchor), prov_lines)
+    if idx !== nothing
+        println(&quot;Per-entry PROV-O excerpt (&quot;, anchor, &quot;):&quot;)
+        for line in prov_lines[idx:min(idx + 12, length(prov_lines))]
+            println(&quot;  &quot;, line)
+        end
+    end
+end</code></pre><pre><code class="nohighlight hljs">FutureMoss Peatland PROV-O: 1613 lines (77714 bytes)
+
+Per-entry PROV-O excerpt (ekg:sphagnum_fuscum a prov:Entity):
+  ekg:sphagnum_fuscum a prov:Entity ;
+      rdfs:label &quot;Rusty Bog-moss&quot; ;
+      prov:wasDerivedFrom ekg:prov_entity_sphagnum_fuscum ;
+      eco:evidenceGrade &quot;empirical&quot; ;
+      eco:uncertaintyAxis &quot;epistemic&quot; ;
+      eco:citationKey &quot;BengtssonEtAl2016&quot; ;
+      eco:doi &quot;10.5061/dryad.0p36h&quot; ;
+      eco:source &quot;BRYOATT &amp; Bengtsson et al. (2016, 2018, 2020) Sphagnum trait datasets&quot; ;
+      eco:note &quot;Curated Ellenberg moisture/pH scores and Holarctic Sphagnum drought/decay functional traits&quot; .
+  
+  ekg:prov_entity_sphagnum_fuscum a prov:Entity, eco:EntryProvenance ;
+      eco:evidenceGrade &quot;empirical&quot; ;
+      eco:uncertaintyAxis &quot;epistemic&quot; ;
+Per-entry PROV-O excerpt (ekg:thorne_moors a prov:Entity):
+  ekg:thorne_moors a prov:Entity ;
+      rdfs:label &quot;Thorne &amp; Hatfield Moors&quot; ;
+      prov:wasDerivedFrom ekg:prov_entity_thorne_moors ;
+      eco:evidenceGrade &quot;knowledge_gap&quot; ;
+      eco:uncertaintyAxis &quot;mixed&quot; ;
+      eco:gapClass &quot;observational_proxy&quot; ;
+      eco:citationKey &quot;IllustrativePeatlandSites&quot; ;
+      eco:source &quot;Illustrative UK peatland restoration site profiles&quot; ;
+      eco:note &quot;Real UK bog locations paired with illustrative summary peat-depth and species-presence placeholders pending site-level quadrat inventory&quot; .
+  
+  ekg:prov_entity_thorne_moors a prov:Entity, eco:EntryProvenance ;
+      eco:evidenceGrade &quot;knowledge_gap&quot; ;
+      eco:uncertaintyAxis &quot;mixed&quot; ;</code></pre><h2 id="5.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation"><a class="docs-heading-anchor" href="#5.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation">5. Limitations of This Model Class &amp; Open-Set Multi-Model Triangulation</a><a id="5.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation-1"></a><a class="docs-heading-anchor-permalink" href="#5.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation" title="Permalink"></a></h2><p>While <code>futuremoss_peatland_kg()</code> unites BRYOATT, Bengtsson et al. functional traits, ENVO peatland classes, and auditable donor-screening rules, a static typed graph and propositional ProbLog program omit key ecohydrological, biogeochemical, and spatial feedbacks needed for operational peatland restoration or carbon accounting:</p><ul><li><strong>Continuous water-table hydrographs:</strong> real UK blanket and raised bogs exhibit daily water-table fluctuations driven by rainfall–evapotranspiration balance, grip-blocking hydraulics, and lateral seepage rather than a static binary <code>water_table_rewetting</code> flag.</li><li><strong>Peat accumulation and subsidence feedbacks:</strong> vertical peat growth, acrotelm–catotelm compaction, and mire-breathing surface oscillations couple vegetation cover to hydrological resilience over decades to centuries.</li><li><strong>Nonlinear <span>$\mathrm{CH}_4$</span>/<span>$\mathrm{CO}_2$</span> flux kinetics:</strong> rewetting suppresses aerobic <span>$\mathrm{CO}_2$</span> loss but can generate transient <span>$\mathrm{CH}_4$</span> emission spikes and dissolved organic carbon export depending on water depth, substrate quality, and vascular aerenchyma pathways.</li><li><strong>Microtopographic hummock–hollow spatial dynamics:</strong> lateral expansion of hummock <em>Sphagnum</em> patches, vascular shrub encroachment (<em>Calluna</em>, <em>Molinia</em>) under nitrogen deposition, and self-organised surface patterning are inherently spatial processes.</li><li><strong>Wildfire tipping points:</strong> drained and drought-stressed peatlands risk deep smouldering fires that instantaneously reverse centuries of carbon sequestration.</li><li><strong>Contested peatland governance and land-use values:</strong> grazing, grouse-moor burning, forestry removal, and voluntary peatland carbon markets involve competing stakeholder objectives and contested definitions of restoration success (Newman and Peres-Neto 2026).</li></ul><p>Accordingly, <code>futuremoss_peatland_kg()</code> should serve strictly as an <strong>auditable trait screening and provenance-tracking layer</strong>, triangulated within an open-set multi-model workflow across complementary <code>ecorecipes</code> packages:</p><ul><li><code>DynamicalResilience.jl</code> for peatland hydrological tipping points, bog–heath regime shifts, and early-warning resilience indicators;</li><li><code>LandscapeDisturbance.jl</code> for spatial hummock–hollow mosaics, drainage-ditch hydrology, and peatland wildfire propagation;</li><li><code>CausalLoopDiagrams.jl</code> and <code>LogicalEcologicalNetworks.jl</code> for qualitative feedback-loop analysis of water-table–<em>Sphagnum</em>–acidification–carbon feedbacks;</li><li><code>PopulationViability.jl</code> for stochastic establishment and persistence of translocated <em>Sphagnum</em> plugs across drought regimes; and</li><li><code>AdaptiveManagement.jl</code> for sequential restoration monitoring across Forsinard, Flanders Moss, and drained lowland bog trials.</li></ul><h2 id="References"><a class="docs-heading-anchor" href="#References">References</a><a id="References-1"></a><a class="docs-heading-anchor-permalink" href="#References" title="Permalink"></a></h2><ul><li>Abiteboul, Serge, Richard Hull, and Victor Vianu. 1995. <em>Foundations of Databases</em>. Addison-Wesley.</li></ul><ul><li>Buttigieg, Pier Luigi, Norman Morrison, Barry Smith, Christopher J. Mungall, and Suzanna E. Lewis. 2013. “The Environment Ontology: Contextualising Biological and Biomedical Entities.” <em>Journal of Biomedical Semantics</em> 4: 43. <a href="https://doi.org/10.1186/2041-1480-4-43">https://doi.org/10.1186/2041-1480-4-43</a>.</li></ul><ul><li>De Raedt, Luc, Angelika Kimmig, and Hannu Toivonen. 2007. “ProbLog: A Probabilistic Prolog and Its Application in Link Discovery.” <em>Proceedings of the 20th International Joint Conference on Artificial Intelligence (IJCAI)</em>, 2468–73.</li></ul><ul><li>Newman, Erica A., and Pedro R. Peres-Neto. 2026. “Essentially Contested Concepts in Ecology.” <em>Ecological Monographs</em>, ahead of print. <a href="https://doi.org/10.1002/ecm.70098">https://doi.org/10.1002/ecm.70098</a>.</li></ul></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../08_pollinator_multistressor_and_spillover_kg/">« UK Pollinator Multi-Stressor, Viral Spillover &amp; Immunity Knowledge Graph</a><a class="docs-footer-nextpage" href="../10_marram_dune_and_biosafety_kg/">Marram Grass Coastal Dune Adaptation &amp; TA5 Biosafety Governance Knowledge Graph »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Thursday 10 December 2026 03:44">Thursday 10 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>

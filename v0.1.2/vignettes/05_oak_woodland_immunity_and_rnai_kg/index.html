@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>UK Oak Woodland Immunity &amp; RNAi Off-Target Screening Knowledge Graph · EcologicalKnowledgeGraphs.jl</title><meta name="title" content="UK Oak Woodland Immunity &amp; RNAi Off-Target Screening Knowledge Graph · EcologicalKnowledgeGraphs.jl"/><meta property="og:title" content="UK Oak Woodland Immunity &amp; RNAi Off-Target Screening Knowledge Graph · EcologicalKnowledgeGraphs.jl"/><meta property="twitter:title" content="UK Oak Woodland Immunity &amp; RNAi Off-Target Screening Knowledge Graph · EcologicalKnowledgeGraphs.jl"/><meta name="description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="og:description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="twitter:description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="og:url" content="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/05_oak_woodland_immunity_and_rnai_kg/"/><meta property="twitter:url" content="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/05_oak_woodland_immunity_and_rnai_kg/"/><link rel="canonical" href="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/05_oak_woodland_immunity_and_rnai_kg/"/><script data-outdated-warner src="../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../assets/documenter.js"></script><script src="../../search_index.js"></script><script src="../../siteinfo.js"></script><script src="../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href="../../">EcologicalKnowledgeGraphs.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../">Home</a></li><li><a class="tocitem" href="../../guide/">User Guide</a></li><li><span class="tocitem">Vignettes</span><ul><li><a class="tocitem" href="../01_marine_food_web_knowledge_graph/">Northeastern Atlantic Marine Food Web Knowledge Graph</a></li><li><a class="tocitem" href="../02_uk_ash_dieback_knowledge_graph/">UK Ash Dieback Knowledge Graph: Disease Triage and Conditional Policy Analysis</a></li><li><a class="tocitem" href="../03_rocky_shore_intertidal_bbnet_kg/">Rocky Shore Intertidal Community Knowledge Graph: Five-Paradigm Triangulation</a></li><li><a class="tocitem" href="../04_mpa_socioecological_bbnet_kg/">Marine Protected Area Socio-Ecological Network Knowledge Graph</a></li><li class="is-active"><a class="tocitem" href>UK Oak Woodland Immunity &amp; RNAi Off-Target Screening Knowledge Graph</a><ul class="internal"><li><a class="tocitem" href="#1.-Loading-the-Oak-Woodland-KG-and-Per-Entry-Provenance-Audit"><span>1. Loading the Oak Woodland KG &amp; Per-Entry Provenance Audit</span></a></li><li><a class="tocitem" href="#2.-SHACL-Contract-Validation-and-Multi-Hop-Ecological-Queries"><span>2. SHACL Contract Validation &amp; Multi-Hop Ecological Queries</span></a></li><li><a class="tocitem" href="#3.-Stratified-Datalog-Off-Target-Screening-and-Weakest-Premise-Materialisation"><span>3. Stratified Datalog Off-Target Screening &amp; Weakest-Premise Materialisation</span></a></li><li><a class="tocitem" href="#4.-Exact-ProbLog-Policy-Regimes,-Sensitivity-Sweep-and-Conditional-VOI"><span>4. Exact ProbLog Policy Regimes, Sensitivity Sweep &amp; Conditional VOI</span></a></li><li><a class="tocitem" href="#5.-Per-Entry-W3C-PROV-O-Export"><span>5. Per-Entry W3C PROV-O Export</span></a></li><li><a class="tocitem" href="#6.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation"><span>6. Limitations of This Model Class &amp; Open-Set Multi-Model Triangulation</span></a></li><li><a class="tocitem" href="#References"><span>References</span></a></li></ul></li><li><a class="tocitem" href="../06_flowering_time_and_seed_priming_kg/">Tree Flowering-Time Regulatory Network &amp; Seed-Priming Knowledge Graph</a></li><li><a class="tocitem" href="../07_shield_amphibian_holobiont_kg/">SHIELD Amphibian Skin-Holobiont &amp; Chytrid Biosafety Knowledge Graph</a></li><li><a class="tocitem" href="../08_pollinator_multistressor_and_spillover_kg/">UK Pollinator Multi-Stressor, Viral Spillover &amp; Immunity Knowledge Graph</a></li><li><a class="tocitem" href="../09_futuremoss_peatland_sphagnum_kg/">FutureMoss Peatland Sphagnum Drought Resilience &amp; Carbon Knowledge Graph</a></li><li><a class="tocitem" href="../10_marram_dune_and_biosafety_kg/">Marram Grass Coastal Dune Adaptation &amp; TA5 Biosafety Governance Knowledge Graph</a></li></ul></li><li><a class="tocitem" href="../../api/">API Reference</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Vignettes</a></li><li class="is-active"><a href>UK Oak Woodland Immunity &amp; RNAi Off-Target Screening Knowledge Graph</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>UK Oak Woodland Immunity &amp; RNAi Off-Target Screening Knowledge Graph</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/ecorecipes/EcologicalKnowledgeGraphs.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/ecorecipes/EcologicalKnowledgeGraphs.jl/blob/main/docs/src/vignettes/05_oak_woodland_immunity_and_rnai_kg.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="UK-Oak-Woodland-Immunity-and-RNAi-Off-Target-Screening-Knowledge-Graph"><a class="docs-heading-anchor" href="#UK-Oak-Woodland-Immunity-and-RNAi-Off-Target-Screening-Knowledge-Graph">UK Oak Woodland Immunity &amp; RNAi Off-Target Screening Knowledge Graph</a><a id="UK-Oak-Woodland-Immunity-and-RNAi-Off-Target-Screening-Knowledge-Graph-1"></a><a class="docs-heading-anchor-permalink" href="#UK-Oak-Woodland-Immunity-and-RNAi-Off-Target-Screening-Knowledge-Graph" title="Permalink"></a></h1><p>Simon Frost</p><ul><li><a href="#1-loading-the-oak-woodland-kg--per-entry-provenance-audit">1. Loading the Oak Woodland KG &amp; Per-Entry Provenance Audit</a></li><li><a href="#2-shacl-contract-validation--multi-hop-ecological-queries">2. SHACL Contract Validation &amp; Multi-Hop Ecological Queries</a></li><li><a href="#3-stratified-datalog-off-target-screening--weakest-premise-materialisation">3. Stratified Datalog Off-Target Screening &amp; Weakest-Premise Materialisation</a></li><li><a href="#4-exact-problog-policy-regimes-sensitivity-sweep--conditional-voi">4. Exact ProbLog Policy Regimes, Sensitivity Sweep &amp; Conditional VOI</a></li><li><a href="#5-per-entry-w3c-prov-o-export">5. Per-Entry W3C PROV-O Export</a></li><li><a href="#6-limitations-of-this-model-class--open-set-multi-model-triangulation">6. Limitations of This Model Class &amp; Open-Set Multi-Model Triangulation</a></li></ul><blockquote><p><strong>Scope and Epistemic Status.</strong> This vignette analyses a single static knowledge-graph, stratified Datalog, and propositional ProbLog screening model built around <code>oak_woodland_kg()</code>. It is <strong>not</strong> a clinical field-trial endorsement, an ecological risk forecast, or a regulatory biosafety clearance for foliar dsRNA or systemic immune-priming deployment in UK woodlands. The graph integrates published UK oak biodiversity, fungal guild, and pathogen-effector databases (<code>:empirical</code> and <code>:meta_analysis</code>, grounded in <strong>OakEcol</strong> (Mitchell et al. 2019), <strong>FungalTraits</strong> (Põlme et al. 2020), and <strong>PHI-base</strong> (Urban et al. 2025)) alongside cross-taxon ectomycorrhizal ortholog conservation proxies (<code>:proxy_taxon</code>), conceptual immune-priming links aligned with public ARIA TA1 <em>IMPULSA</em>, <em>Cardiff RNAi</em>, and <em>Syntato</em> programme descriptions (<code>:expert_elicitation</code>), and exploratory candidate RNAi interventions, illustrative site-level pathogen presence placeholders, and uncalibrated ProbLog efficacy/off-target priors and budget costs (<code>:knowledge_gap</code>). Every entity and relation carries a machine-auditable <code>EntryProvenance</code> annotation so published database facts remain clearly separated from exploratory hypotheses.</p></blockquote><p>Native British oaks (<em>Quercus robur</em> and <em>Quercus petraea</em>) support over 2,300 associated biodiversity species — including 326 obligate oak specialists — whilst facing compounding pressures from powdery mildew (<em>Erysiphe alphitoides</em>), Acute Oak Decline (<em>Brenneria goodwinii</em> complexes), <em>Phytophthora ramorum</em>, honey fungus (<em>Armillaria mellea</em>), and summer drought (Mitchell et al. 2019). Public ARIA TA1 plant-health concepts such as systemic innate immune priming (<em>IMPULSA</em>), cross-kingdom foliar dsRNA silencing (<em>Cardiff RNAi</em>), and landscape-scale resilience screening (<em>Syntato</em>) motivate structured, biosafety-first screening before field deployment.</p><p>This standalone vignette focuses exclusively on <code>oak_woodland_kg()</code> and demonstrates:</p><ol><li><strong>Per-entry scientific provenance auditing</strong> across all five  <code>ModelProvenance</code> grades (<code>:empirical</code>, <code>:meta_analysis</code>,  <code>:proxy_taxon</code>, <code>:expert_elicitation</code>, <code>:knowledge_gap</code>);</li><li><strong>Declarative SHACL-inspired schema &amp; provenance validation</strong>  (<code>validate_graph</code> with <code>require_provenance = true</code>) catching missing  ecological links and unattributed interventions;</li><li><strong>Multi-hop property-path queries</strong> tracing candidate dsRNA targets  to ectomycorrhizal orthologs and quantifying OakEcol  replacement-tree biodiversity overlap;</li><li><strong>Stratified <code>Datalog.jl</code> off-target screening, conservation triage,  and weakest-premise provenance materialisation</strong>  (<code>oak_rnai_safety_rules</code>, <code>explain_derivation</code>,  <code>materialize_datalog!</code>; (Abiteboul et al. 1995));</li><li><strong>Exact <code>Rational{BigInt}</code> <code>ProbLog.jl</code> policy pathways &amp; off-target  sensitivity sweeps</strong> (<code>oak_impulsa_problog</code>; (De Raedt et al. 2007))  comparing no intervention, foliar RNAi spray, systemic immune  priming, and combined regimes; and</li><li><strong>Model-conditional <code>DecisionAnalysis.jl</code> VOI and ECM biosafety  guardrails</strong> (<code>evpi</code>, <code>evsi</code>, <code>ChanceGuardrail</code>), followed by  per-entry W3C PROV-O export and an explicit review of mechanisms  omitted by static graphs.</li></ol><h2 id="1.-Loading-the-Oak-Woodland-KG-and-Per-Entry-Provenance-Audit"><a class="docs-heading-anchor" href="#1.-Loading-the-Oak-Woodland-KG-and-Per-Entry-Provenance-Audit">1. Loading the Oak Woodland KG &amp; Per-Entry Provenance Audit</a><a id="1.-Loading-the-Oak-Woodland-KG-and-Per-Entry-Provenance-Audit-1"></a><a class="docs-heading-anchor-permalink" href="#1.-Loading-the-Oak-Woodland-KG-and-Per-Entry-Provenance-Audit" title="Permalink"></a></h2><pre><code class="language-julia hljs">using Datalog: Datalog
+using DecisionAnalysis: ChanceGuardrail, Experiment, MaxExpectedUtility, decide, evpi,
+    evsi, first_choice, guardrail_audit
+using EcologicalKnowledgeGraphs
+using ProbLog: ProbLog
+
+g_oak, vs_oak = oak_woodland_kg()
+sm = graph_summary(g_oak)
+prov_audit = assert_complete_provenance(g_oak)
+
+md_table(
+    [&quot;Entity Class&quot;, &quot;Count&quot;],
+    [
+        [&quot;Focal oaks (*Q. robur*, *Q. petraea*) &amp; 6 OakEcol replacements&quot;, sm.entity_counts[:TreeSpecies]],
+        [&quot;Oak pathogens (*E. alphitoides*, *P. ramorum*, *B. goodwinii*, *A. mellea*)&quot;, sm.entity_counts[:Pathogen]],
+        [&quot;Beneficial ectomycorrhizal root symbionts (FungalTraits)&quot;, sm.entity_counts[:FungalSymbiont]],
+        [&quot;PHI-base virulence effector / conserved fungal gene families&quot;, sm.entity_counts[:GeneFamily]],
+        [&quot;Representative OakEcol UK oak-associated species&quot;, sm.entity_counts[:AssociatedSpecies]],
+        [&quot;Candidate management interventions&quot;, sm.entity_counts[:Intervention]],
+        [&quot;UK woodland research / monitoring sites&quot;, sm.entity_counts[:WoodlandSite]],
+    ],
+)</code></pre><table><tr><th style="text-align: left">Entity Class</th><th style="text-align: right">Count</th></tr><tr><td style="text-align: left">Focal oaks (<em>Q. robur</em>, <em>Q. petraea</em>) &amp; 6 OakEcol replacements</td><td style="text-align: right">8</td></tr><tr><td style="text-align: left">Oak pathogens (<em>E. alphitoides</em>, <em>P. ramorum</em>, <em>B. goodwinii</em>, <em>A. mellea</em>)</td><td style="text-align: right">4</td></tr><tr><td style="text-align: left">Beneficial ectomycorrhizal root symbionts (FungalTraits)</td><td style="text-align: right">4</td></tr><tr><td style="text-align: left">PHI-base virulence effector / conserved fungal gene families</td><td style="text-align: right">5</td></tr><tr><td style="text-align: left">Representative OakEcol UK oak-associated species</td><td style="text-align: right">12</td></tr><tr><td style="text-align: left">Candidate management interventions</td><td style="text-align: right">3</td></tr><tr><td style="text-align: left">UK woodland research / monitoring sites</td><td style="text-align: right">6</td></tr></table><p>Auditing every entity and directed edge confirms 100% attribution (<code>complete = true</code>) and exposes all five <code>ModelProvenance</code> evidence grades simultaneously within a single graph:</p><pre><code class="language-julia hljs">println(prov_audit)
+provenance_audit_table(g_oak)</code></pre><pre><code class="nohighlight hljs">ProvenanceAudit(:oak_woodland_ta1, entities=42/42, edges=103/103, complete=true)</code></pre><table><tr><th style="text-align: left">Evidence Grade</th><th style="text-align: right">Entities</th><th style="text-align: right">Edges</th><th style="text-align: right">Total Entries</th><th style="text-align: right">Share (%)</th></tr><tr><td style="text-align: left"><code>:empirical</code></td><td style="text-align: right">39</td><td style="text-align: right">69</td><td style="text-align: right">108</td><td style="text-align: right">74.5%</td></tr><tr><td style="text-align: left"><code>:meta_analysis</code></td><td style="text-align: right">1</td><td style="text-align: right">13</td><td style="text-align: right">14</td><td style="text-align: right">9.7%</td></tr><tr><td style="text-align: left"><code>:proxy_taxon</code></td><td style="text-align: right">0</td><td style="text-align: right">4</td><td style="text-align: right">4</td><td style="text-align: right">2.8%</td></tr><tr><td style="text-align: left"><code>:expert_elicitation</code></td><td style="text-align: right">1</td><td style="text-align: right">1</td><td style="text-align: right">2</td><td style="text-align: right">1.4%</td></tr><tr><td style="text-align: left"><code>:knowledge_gap</code></td><td style="text-align: right">1</td><td style="text-align: right">16</td><td style="text-align: right">17</td><td style="text-align: right">11.7%</td></tr><tr><td style="text-align: left"><strong>Total (attributed)</strong></td><td style="text-align: right">42/42</td><td style="text-align: right">103/103</td><td style="text-align: right">145/145</td><td style="text-align: right">100.0% (<code>complete = true</code>)</td></tr></table><pre><code class="language-julia hljs">png_figure(provenance_breakdown_plot(g_oak; title = &quot;Oak Woodland &amp; RNAi KG: Per-Entry Provenance&quot;))</code></pre><p><img src="../05_oak_woodland_immunity_and_rnai_kg_files/figure-commonmark/fig-oak-provenance-output-1.png" alt/></p><p>Figure 1: Per-entry <code>ModelProvenance</code> evidence-grade breakdown for <code>oak_woodland_kg()</code> across all 42 entities and 103 directed edges. Database-grounded OakEcol, FungalTraits, and PHI-base records are <code>:empirical</code> or <code>:meta_analysis</code>, conserved fungal sequence-homology edges are <code>:proxy_taxon</code>, conceptual immune priming is <code>:expert_elicitation</code>, and candidate foliar RNAi deployment plus illustrative site pathogen presence links are explicitly flagged <code>:knowledge_gap</code>.</p><p>Inspecting representative entries via <code>entity_provenance</code> and <code>edge_provenance</code> illustrates all five evidence tiers side by side:</p><pre><code class="language-julia hljs">spot_oak = [
+    (&quot;Entity `:quercus_robur`&quot;, entity_provenance(g_oak, :quercus_robur)),
+    (&quot;Entity `:replacement_diversification`&quot;, entity_provenance(g_oak, :replacement_diversification)),
+    (&quot;Edge `cenococcum_geophilum --has_ortholog--&gt; phi_chitin_synthase_chs1`&quot;, edge_provenance(g_oak, :cenococcum_geophilum, :has_ortholog, :phi_chitin_synthase_chs1)),
+    (&quot;Entity `:impulsa_primedmax`&quot;, entity_provenance(g_oak, :impulsa_primedmax)),
+    (&quot;Entity `:rnai_effector_spray`&quot;, entity_provenance(g_oak, :rnai_effector_spray)),
+    (&quot;Edge `alice_holt --site_has_pathogen--&gt; brenneria_goodwinii`&quot;, edge_provenance(g_oak, :alice_holt, :site_has_pathogen, :brenneria_goodwinii)),
+]
+
+md_table(
+    [&quot;Graph Entry&quot;, &quot;Grade&quot;, &quot;Gap Class&quot;, &quot;Citation Key&quot;, &quot;Source Summary&quot;],
+    [[lbl, p.grade, p.gap_class, p.citation_key, p.source] for (lbl, p) in spot_oak],
+)</code></pre><table><tr><th style="text-align: left">Graph Entry</th><th style="text-align: right">Grade</th><th style="text-align: right">Gap Class</th><th style="text-align: right">Citation Key</th><th style="text-align: right">Source Summary</th></tr><tr><td style="text-align: left">Entity <code>:quercus_robur</code></td><td style="text-align: right"><code>:empirical</code></td><td style="text-align: right">—</td><td style="text-align: right">MitchellEtAl2019OakEcol</td><td style="text-align: right">OakEcol (Mitchell et al. 2019, Data in Brief / NERC EIDC)</td></tr><tr><td style="text-align: left">Entity <code>:replacement_diversification</code></td><td style="text-align: right"><code>:meta_analysis</code></td><td style="text-align: right">—</td><td style="text-align: right">MitchellEtAl2019OakEcol</td><td style="text-align: right">Mitchell et al. (2019) Biological Conservation (OakEcol replacement synthesis)</td></tr><tr><td style="text-align: left">Edge <code>cenococcum_geophilum --has_ortholog--&gt; phi_chitin_synthase_chs1</code></td><td style="text-align: right"><code>:proxy_taxon</code></td><td style="text-align: right">—</td><td style="text-align: right">UrbanEtAl2025</td><td style="text-align: right">PHI-base conserved fungal homology cross-checked against FungalTraits ectomycorrhizae</td></tr><tr><td style="text-align: left">Entity <code>:impulsa_primedmax</code></td><td style="text-align: right"><code>:expert_elicitation</code></td><td style="text-align: right">—</td><td style="text-align: right">ARIATA1IMPULSA</td><td style="text-align: right">ARIA TA1 IMPULSA systemic immune-priming concept (PRGdb context)</td></tr><tr><td style="text-align: left">Entity <code>:rnai_effector_spray</code></td><td style="text-align: right"><code>:knowledge_gap</code></td><td style="text-align: right"><code>:structural</code></td><td style="text-align: right">ARIATA1CardiffRNAi</td><td style="text-align: right">Candidate cross-kingdom foliar dsRNA spray (not yet field-trialled in mature UK oaks)</td></tr><tr><td style="text-align: left">Edge <code>alice_holt --site_has_pathogen--&gt; brenneria_goodwinii</code></td><td style="text-align: right"><code>:knowledge_gap</code></td><td style="text-align: right"><code>:observational_proxy</code></td><td style="text-align: right">IllustrativeOakPathogenSurveillance</td><td style="text-align: right">Illustrative site-level oak pathogen presence matrix</td></tr></table><h2 id="2.-SHACL-Contract-Validation-and-Multi-Hop-Ecological-Queries"><a class="docs-heading-anchor" href="#2.-SHACL-Contract-Validation-and-Multi-Hop-Ecological-Queries">2. SHACL Contract Validation &amp; Multi-Hop Ecological Queries</a><a id="2.-SHACL-Contract-Validation-and-Multi-Hop-Ecological-Queries-1"></a><a class="docs-heading-anchor-permalink" href="#2.-SHACL-Contract-Validation-and-Multi-Hop-Ecological-Queries" title="Permalink"></a></h2><p>The strict <code>ValidationSchema</code> returned alongside <code>oak_woodland_kg()</code> enforces both domain-specific ecological links (every <code>:AssociatedSpecies</code> must link to an oak host; every <code>:FungalSymbiont</code> must link to an oak host; every <code>:WoodlandSite</code> must record at least one tree species) and mandatory per-entry attribution (<code>require_provenance = true</code>):</p><pre><code class="language-julia hljs">println(&quot;Baseline Oak Woodland KG conforms (schema + provenance): &quot;, validate_graph(g_oak, vs_oak).conforms)
+
+g_bad = copy(g_oak)
+add_entity!(
+    g_bad,
+    :unscreened_spray,
+    :Intervention;
+    label = &quot;Unattributed Candidate Spray&quot;,
+    properties = (mechanism = &quot;Uncharacterised foliar spray&quot;, ta1_team = &quot;Unknown&quot;),
+)
+add_entity!(
+    g_bad,
+    :orphan_lichen,
+    :AssociatedSpecies;
+    label = &quot;Orphan Lichen Record&quot;,
+    properties = (
+        common_name = &quot;Orphan Lichen&quot;,
+        latin_name = &quot;Lichen sp.&quot;,
+        taxon_group = :lichen,
+        oak_dependency = :obligate,
+        conservation_status = :vulnerable,
+    ),
+)
+rep_bad = validate_graph(g_bad, vs_oak)
+println(&quot;With unattributed intervention &amp; orphan associate — conforms: &quot;, rep_bad.conforms, &quot; (&quot;, length(rep_bad.violations), &quot; violations):&quot;)
+for v in rep_bad.violations
+    println(&quot;  - [&quot;, v.constraint_name, &quot;] &quot;, v.message)
+end</code></pre><pre><code class="nohighlight hljs">Baseline Oak Woodland KG conforms (schema + provenance): true
+With unattributed intervention &amp; orphan associate — conforms: false (3 violations):
+  - [depends_on_oak] Entity :orphan_lichen has 0 :depends_on_oak link(s), fewer than min_count = 1
+  - [provenance] Entity :unscreened_spray is missing required EntryProvenance
+  - [provenance] Entity :orphan_lichen is missing required EntryProvenance</code></pre><p>Multi-hop property paths immediately trace candidate dsRNA targets to beneficial ectomycorrhizal symbionts (<code>targets_gene_family / ^has_ortholog</code>) and quantify how much of UK oak-associated biodiversity is covered by candidate replacement trees from <strong>OakEcol</strong> (Mitchell et al. 2019):</p><pre><code class="language-julia hljs">ecm_exposed = path_query(
+    g_oak,
+    :rnai_effector_spray,
+    path_seq(EdgeStep(:targets_gene_family), inv_step(:has_ortholog)),
+)
+alice_holt_affected = path_query(
+    g_oak,
+    :alice_holt,
+    path_seq(EdgeStep(:site_has_pathogen), EdgeStep(:affects_tree), inv_step(:depends_on_oak)),
+)
+println(&quot;Ectomycorrhizal symbionts sharing conserved gene targets with rnai_effector_spray (&quot;, length(ecm_exposed), &quot;): &quot;, join([entity(g_oak, s).label for s in ecm_exposed], &quot;, &quot;))
+println(&quot;Oak-associated species exposed via Alice Holt pathogen pathways: &quot;, length(alice_holt_affected))
+
+trees_sorted = sort(
+    entities(g_oak; kind = :TreeSpecies);
+    by = e -&gt; e.properties[:oak_biodiversity_overlap_pct],
+    rev = true,
+)
+md_table(
+    [&quot;Tree Species&quot;, &quot;Latin Name&quot;, &quot;Role&quot;, &quot;OakEcol Overlap (%)&quot;],
+    [
+        [
+            e.label,
+            &quot;*&quot; * e.properties[:latin_name] * &quot;*&quot;,
+            e.properties[:tree_role],
+            e.properties[:oak_biodiversity_overlap_pct],
+        ] for e in trees_sorted
+    ];
+    digits = 1,
+)</code></pre><pre><code class="nohighlight hljs">Ectomycorrhizal symbionts sharing conserved gene targets with rnai_effector_spray (4): The Blusher, Black Ectomycorrhiza, Amethyst Deceiver, Ochre Brittlegill
+Oak-associated species exposed via Alice Holt pathogen pathways: 12</code></pre><table><tr><th style="text-align: left">Tree Species</th><th style="text-align: right">Latin Name</th><th style="text-align: right">Role</th><th style="text-align: right">OakEcol Overlap (%)</th></tr><tr><td style="text-align: left">English Oak</td><td style="text-align: right"><em>Quercus robur</em></td><td style="text-align: right"><code>:focal_oak</code></td><td style="text-align: right">100</td></tr><tr><td style="text-align: left">Sessile Oak</td><td style="text-align: right"><em>Quercus petraea</em></td><td style="text-align: right"><code>:focal_oak</code></td><td style="text-align: right">94</td></tr><tr><td style="text-align: left">European Beech</td><td style="text-align: right"><em>Fagus sylvatica</em></td><td style="text-align: right"><code>:replacement</code></td><td style="text-align: right">41</td></tr><tr><td style="text-align: left">Silver Birch</td><td style="text-align: right"><em>Betula pendula</em></td><td style="text-align: right"><code>:replacement</code></td><td style="text-align: right">38</td></tr><tr><td style="text-align: left">Common Hazel</td><td style="text-align: right"><em>Corylus avellana</em></td><td style="text-align: right"><code>:replacement</code></td><td style="text-align: right">33</td></tr><tr><td style="text-align: left">Sweet Chestnut</td><td style="text-align: right"><em>Castanea sativa</em></td><td style="text-align: right"><code>:replacement</code></td><td style="text-align: right">28</td></tr><tr><td style="text-align: left">Hornbeam</td><td style="text-align: right"><em>Carpinus betulus</em></td><td style="text-align: right"><code>:replacement</code></td><td style="text-align: right">26</td></tr><tr><td style="text-align: left">Rowan</td><td style="text-align: right"><em>Sorbus aucuparia</em></td><td style="text-align: right"><code>:replacement</code></td><td style="text-align: right">24</td></tr></table><pre><code class="language-julia hljs">tr_rev = reverse(trees_sorted)
+tr_lbls = [e.label for e in tr_rev]
+tr_vals = [Float64(e.properties[:oak_biodiversity_overlap_pct]) for e in tr_rev]
+tr_cols = [e.properties[:tree_role] === :focal_oak ? &quot;#0072B2&quot; : &quot;#009E73&quot; for e in tr_rev]
+yt = collect(1:length(tr_lbls))
+
+p1 = Plots.bar(
+    yt,
+    tr_vals;
+    orientation = :h,
+    bar_width = 0.64,
+    color = tr_cols,
+    alpha = 0.90,
+    legend = false,
+    yticks = (yt, tr_lbls),
+    ylims = (0.3, length(yt) + 0.7),
+    xlims = (0.0, 128.0),
+    xticks = 0:25:100,
+    xlabel = &quot;OakEcol biodiversity overlap (%)&quot;,
+    title = &quot;OakEcol Replacement-Tree Coverage&quot;,
+)
+for (idx, val) in enumerate(tr_vals)
+    Plots.annotate!(p1, val + 2.5, idx, Plots.text(&quot;$(Int(round(val)))%&quot;, 8, :left, &quot;#1A202C&quot;))
+end
+
+site_ents = sort(
+    entities(g_oak; kind = :WoodlandSite);
+    by = e -&gt; (length(neighbors(g_oak, e.id, :site_has_pathogen)), e.properties[:aod_confirmed]),
+)
+s_lbls = [e.label for e in site_ents]
+s_npath = [Float64(length(neighbors(g_oak, e.id, :site_has_pathogen))) for e in site_ents]
+dr_col = Dict(:high =&gt; &quot;#D55E00&quot;, :moderate =&gt; &quot;#E69F00&quot;, :low =&gt; &quot;#0072B2&quot;)
+s_cols = [dr_col[e.properties[:drought_exposure]] for e in site_ents]
+ys = collect(1:length(s_lbls))
+
+p2 = Plots.bar(
+    ys,
+    s_npath;
+    orientation = :h,
+    bar_width = 0.62,
+    color = s_cols,
+    alpha = 0.90,
+    legend = false,
+    yticks = (ys, s_lbls),
+    ylims = (0.3, length(ys) + 0.7),
+    xlims = (0.0, 6.4),
+    xticks = 0:1:4,
+    xlabel = &quot;Illustrative recorded pathogen links&quot;,
+    title = &quot;UK Oak Sites: Drought × AOD Risk&quot;,
+)
+for (idx, e) in enumerate(site_ents)
+    tag = &quot;$(e.properties[:drought_exposure]) drought&quot; * (e.properties[:aod_confirmed] ? &quot;, AOD+&quot; : &quot;&quot;)
+    Plots.annotate!(p2, s_npath[idx] + 0.12, idx, Plots.text(tag, 8, :left, &quot;#1A202C&quot;))
+end
+
+fig1 = Plots.plot(
+    p1,
+    p2;
+    layout = (1, 2),
+    size = (980, 430),
+    left_margin = 10Plots.mm,
+    right_margin = 5Plots.mm,
+    bottom_margin = 7Plots.mm,
+    top_margin = 5Plots.mm,
+)
+png_figure(fig1)</code></pre><p><img src="../05_oak_woodland_immunity_and_rnai_kg_files/figure-commonmark/fig-oak-biodiversity-and-sites-output-1.png" alt/></p><p>Figure 2: Left: OakEcol UK oak-associated biodiversity overlap (%) across focal oaks (<em>Q. robur</em>, <em>Q. petraea</em>) and six candidate replacement trees (Mitchell et al. 2019), showing why replacement diversification alone leaves \&gt;50% of oak-associated biodiversity uncovered. Right: UK oak woodland research sites summarised by illustrative pathogen load (<code>:knowledge_gap</code> placeholder links) and drought exposure / Acute Oak Decline (AOD) status.</p><h2 id="3.-Stratified-Datalog-Off-Target-Screening-and-Weakest-Premise-Materialisation"><a class="docs-heading-anchor" href="#3.-Stratified-Datalog-Off-Target-Screening-and-Weakest-Premise-Materialisation">3. Stratified Datalog Off-Target Screening &amp; Weakest-Premise Materialisation</a><a id="3.-Stratified-Datalog-Off-Target-Screening-and-Weakest-Premise-Materialisation-1"></a><a class="docs-heading-anchor-permalink" href="#3.-Stratified-Datalog-Off-Target-Screening-and-Weakest-Premise-Materialisation" title="Permalink"></a></h2><p>We execute <code>oak_rnai_safety_rules()</code> alongside three binary derived predicates to screen candidate RNAi targets against ectomycorrhizal orthologs, flag uncovered threatened obligate oak specialists, identify drought × AOD hotspots, and demonstrate conservative weakest-premise provenance propagation across <code>:empirical</code>, <code>:proxy_taxon</code>, and <code>:knowledge_gap</code> chains under <code>materialize_datalog!</code>:</p><pre><code class="language-julia hljs">extra_mat_rules = &quot;&quot;&quot;
+pathogen_threatens_associate(Pathogen, Sp) :-
+    affects_tree(Pathogen, Tree),
+    depends_on_oak(Sp, Tree).
+
+symbiont_shared_pathogen(Symb, Pathogen) :-
+    has_ortholog(Symb, Gene),
+    carries_gene_family(Pathogen, Gene).
+
+rnai_symbiont_conflict(Intv, Symb) :-
+    targets_gene_family(Intv, Gene),
+    has_ortholog(Symb, Gene),
+    fungal_guild(Symb, ectomycorrhizal).
+&quot;&quot;&quot;
+
+dl_oak = reason_datalog(g_oak, oak_rnai_safety_rules() * &quot;\n&quot; * extra_mat_rules; track_provenance = true)
+off_risks = sort(collect(Datalog.facts(dl_oak, :rnai_offtarget_risk)); by = string)
+safe_tgts = sort(collect(Datalog.facts(dl_oak, :rnai_safe_target)); by = string)
+prio_sp = sort([t[1] for t in Datalog.facts(dl_oak, :priority_oak_conservation)])
+hot_sites = sort([t[1] for t in Datalog.facts(dl_oak, :high_risk_woodland)])
+
+println(&quot;Flagged RNAi off-target ectomycorrhizal links: &quot;, length(off_risks))
+for t in off_risks
+    println(&quot;  - &quot;, t[1], &quot; -&gt; &quot;, t[2], &quot; (ortholog in &quot;, entity(g_oak, t[3]).label, &quot;)&quot;)
+end
+println(&quot;Clean pathogen-specific RNAi targets: &quot;, [t[2] for t in safe_tgts])
+println(&quot;Uncovered threatened obligate oak specialists: &quot;, [entity(g_oak, s).label for s in prio_sp])
+println(&quot;Drought × AOD high-risk woodlands (illustrative): &quot;, [entity(g_oak, s).label for s in hot_sites])
+
+println(&quot;\nProof tree for CHS1 off-target risk in Cenococcum geophilum:&quot;)
+println(
+    explain_derivation(
+        dl_oak,
+        :rnai_offtarget_risk,
+        :rnai_effector_spray,
+        :phi_chitin_synthase_chs1,
+        :cenococcum_geophilum,
+    ),
+)
+
+# Materialise binary derivations onto a copy and inspect conservative weakest-premise grades
+g_mat = copy(g_oak)
+n_pt = materialize_datalog!(g_mat, dl_oak, :pathogen_threatens_associate)
+n_ss = materialize_datalog!(g_mat, dl_oak, :symbiont_shared_pathogen)
+n_rc = materialize_datalog!(g_mat, dl_oak, :rnai_symbiont_conflict)
+
+p_pt = edge_provenance(g_mat, :erysiphe_alphitoides, :pathogen_threatens_associate, :gnorimus_variabilis)
+p_ss = edge_provenance(g_mat, :cenococcum_geophilum, :symbiont_shared_pathogen, :erysiphe_alphitoides)
+p_rc = edge_provenance(g_mat, :rnai_effector_spray, :rnai_symbiont_conflict, :cenococcum_geophilum)
+
+println(&quot;\nMaterialised edges: &quot;, n_pt, &quot; pathogen_threatens_associate, &quot;, n_ss, &quot; symbiont_shared_pathogen, &quot;, n_rc, &quot; rnai_symbiont_conflict (complete = &quot;, provenance_audit(g_mat).complete, &quot;).&quot;)
+println(&quot;  erysiphe_alphitoides --pathogen_threatens_associate--&gt; gnorimus_variabilis: &quot;, p_pt.grade)
+println(&quot;  cenococcum_geophilum --symbiont_shared_pathogen--&gt; erysiphe_alphitoides:    &quot;, p_ss.grade)
+println(&quot;  rnai_effector_spray --rnai_symbiont_conflict--&gt; cenococcum_geophilum:       &quot;, p_rc.grade, &quot; (gap_class = &quot;, p_rc.gap_class, &quot;)&quot;)</code></pre><pre><code class="nohighlight hljs">Flagged RNAi off-target ectomycorrhizal links: 4
+  - rnai_effector_spray -&gt; phi_chitin_synthase_chs1 (ortholog in Black Ectomycorrhiza)
+  - rnai_effector_spray -&gt; phi_chitin_synthase_chs1 (ortholog in Ochre Brittlegill)
+  - rnai_effector_spray -&gt; phi_mapk_pmk1 (ortholog in The Blusher)
+  - rnai_effector_spray -&gt; phi_mapk_pmk1 (ortholog in Amethyst Deceiver)
+Clean pathogen-specific RNAi targets: [:phi_csep_effector]
+Uncovered threatened obligate oak specialists: [&quot;Invasive Oak Lichen&quot;, &quot;Dark Crimson Underwing&quot;, &quot;Variable Chafer&quot;]
+Drought × AOD high-risk woodlands (illustrative): [&quot;Alice Holt Forest&quot;, &quot;New Forest Ancient Oakwoods&quot;, &quot;Sherwood Forest NNR&quot;]
+
+Proof tree for CHS1 off-target risk in Cenococcum geophilum:
+rnai_offtarget_risk(rnai_effector_spray, phi_chitin_synthase_chs1, cenococcum_geophilum) [rule 1]
+  targets_gene_family(rnai_effector_spray, phi_chitin_synthase_chs1) [EDB]
+  has_ortholog(cenococcum_geophilum, phi_chitin_synthase_chs1) [EDB]
+  fungal_guild(cenococcum_geophilum, ectomycorrhizal) [EDB]
+
+Materialised edges: 48 pathogen_threatens_associate, 8 symbiont_shared_pathogen, 4 rnai_symbiont_conflict (complete = true).
+  erysiphe_alphitoides --pathogen_threatens_associate--&gt; gnorimus_variabilis: empirical
+  cenococcum_geophilum --symbiont_shared_pathogen--&gt; erysiphe_alphitoides:    proxy_taxon
+  rnai_effector_spray --rnai_symbiont_conflict--&gt; cenococcum_geophilum:       knowledge_gap (gap_class = structural)</code></pre><p>Notice the three-tier weakest-premise propagation: database-backed pathogen-to-associate exposure remains <code>:empirical</code>, cross-species fungal ortholog sharing conservatively drops to <code>:proxy_taxon</code>, and any RNAi conflict touching <code>:rnai_effector_spray</code> inherits <code>:knowledge_gap</code> (<code>gap_class = :structural</code>) until in-situ dsRNA persistence trials exist.</p><h2 id="4.-Exact-ProbLog-Policy-Regimes,-Sensitivity-Sweep-and-Conditional-VOI"><a class="docs-heading-anchor" href="#4.-Exact-ProbLog-Policy-Regimes,-Sensitivity-Sweep-and-Conditional-VOI">4. Exact ProbLog Policy Regimes, Sensitivity Sweep &amp; Conditional VOI</a><a id="4.-Exact-ProbLog-Policy-Regimes,-Sensitivity-Sweep-and-Conditional-VOI-1"></a><a class="docs-heading-anchor-permalink" href="#4.-Exact-ProbLog-Policy-Regimes,-Sensitivity-Sweep-and-Conditional-VOI" title="Permalink"></a></h2><p>We evaluate <code>oak_impulsa_problog()</code> across four causal <code>do</code>-intervention regimes — <code>:no_intervention</code>, <code>:rnai_spray</code>, <code>:impulsa_primedmax</code>, and <code>:combined_regime</code> — and pair the baseline evaluation with a <strong>parametric sensitivity sweep</strong> over the uncalibrated drought × RNAi off-target symbiont loss probability <code>p_offtarget_drought ∈ [0, 0.5]</code> (spanning effector-specific dsRNA designs with near-zero non-target risk through broad conserved fungal targets such as <code>CHS1</code>/<code>PMK1</code>).</p><p>All probabilities, action costs (<code>0</code>, <code>22</code>, <code>60</code>, <code>82</code> illustrative budget units), utility weights (<code>100</code> for <code>oak_canopy_healthy</code>, <code>-40</code> for <code>aod_decline</code>, <code>-30</code> for <code>offtarget_symbiont_loss</code>), EVPI, EVSI, and guardrail shadow costs below are strictly <strong>conditional on this propositional model and illustrative parameterisation</strong> — not operational woodland intervention advice or regulatory clearance.</p><pre><code class="language-julia hljs">oak_prog = oak_impulsa_problog()
+oak_actions = [
+    :no_intervention =&gt; [&quot;impulsa_primedmax&quot; =&gt; false, &quot;rnai_spray&quot; =&gt; false],
+    :rnai_spray =&gt; [&quot;impulsa_primedmax&quot; =&gt; false, &quot;rnai_spray&quot; =&gt; true],
+    :impulsa_primedmax =&gt; [&quot;impulsa_primedmax&quot; =&gt; true, &quot;rnai_spray&quot; =&gt; false],
+    :combined_regime =&gt; [&quot;impulsa_primedmax&quot; =&gt; true, &quot;rnai_spray&quot; =&gt; true],
+]
+oak_cmp = compare_policy_scenarios(oak_prog, oak_actions; exact = true)
+
+md_table(
+    [&quot;Oak Policy Regime&quot;, &quot;P(Mildew)&quot;, &quot;P(AOD Decline)&quot;, &quot;P(ECM Off-Target)&quot;, &quot;P(Canopy Healthy)&quot;],
+    [
+        [
+            act,
+            oak_cmp[act, &quot;mildew_outbreak&quot;],
+            oak_cmp[act, &quot;aod_decline&quot;],
+            oak_cmp[act, &quot;offtarget_symbiont_loss&quot;],
+            oak_cmp[act, &quot;oak_canopy_healthy&quot;],
+        ] for (act, _) in oak_actions
+    ];
+    digits = 4,
+)</code></pre><table><tr><th style="text-align: left">Oak Policy Regime</th><th style="text-align: right">P(Mildew)</th><th style="text-align: right">P(AOD Decline)</th><th style="text-align: right">P(ECM Off-Target)</th><th style="text-align: right">P(Canopy Healthy)</th></tr><tr><td style="text-align: left"><code>:no_intervention</code></td><td style="text-align: right">14/25 (0.56)</td><td style="text-align: right">63/500 (0.126)</td><td style="text-align: right">0/1 (0.0)</td><td style="text-align: right">4807/12500 (0.3846)</td></tr><tr><td style="text-align: left"><code>:rnai_spray</code></td><td style="text-align: right">7/40 (0.175)</td><td style="text-align: right">102/625 (0.1632)</td><td style="text-align: right">3/20 (0.15)</td><td style="text-align: right">31053/50000 (0.6211)</td></tr><tr><td style="text-align: left"><code>:impulsa_primedmax</code></td><td style="text-align: right">7/50 (0.14)</td><td style="text-align: right">39/1000 (0.039)</td><td style="text-align: right">0/1 (0.0)</td><td style="text-align: right">961/1000 (0.961)</td></tr><tr><td style="text-align: left"><code>:combined_regime</code></td><td style="text-align: right">7/100 (0.07)</td><td style="text-align: right">417/5000 (0.0834)</td><td style="text-align: right">3/20 (0.15)</td><td style="text-align: right">16409/20000 (0.8204)</td></tr></table><p>Notice a striking structural trade-off under the baseline unscreened RNAi priors: combining <code>:impulsa_primedmax</code> with <code>:rnai_spray</code> halves <code>P(mildew_outbreak)</code> relative to priming alone (<code>0.0700</code> vs. <code>0.1400</code>), <strong>yet</strong> lowers <code>P(oak_canopy_healthy)</code> from <code>0.9610</code> to <code>0.8204</code> and more than doubles <code>P(aod_decline)</code> (<code>0.0834</code> vs. <code>0.0390</code>) because <code>rnai_spray</code> introduces a <code>15%</code> off-target ectomycorrhizal loss probability that aggravates drought-linked Acute Oak Decline.</p><p>Now wire all four regimes into <code>DecisionAnalysis.jl</code> with a <code>ChanceGuardrail</code> capping <code>P(offtarget_symbiont_loss) &lt;= 1/20</code> (<code>5%</code>) in every seasonal drought state, and run the exact rational sensitivity sweep over <code>p_offtarget_drought</code>:</p><pre><code class="language-julia hljs">dp_oak = kg_decision_problem(
+    oak_prog,
+    oak_actions,
+    [&quot;oak_canopy_healthy&quot; =&gt; 100, &quot;aod_decline&quot; =&gt; -40, &quot;offtarget_symbiont_loss&quot; =&gt; -30];
+    exact = true,
+    states = [&quot;summer_drought&quot;],
+    action_costs = [
+        :no_intervention =&gt; 0,
+        :rnai_spray =&gt; 22,
+        :impulsa_primedmax =&gt; 60,
+        :combined_regime =&gt; 82,
+    ],
+    baseline = :no_intervention,
+)
+meu_oak = decide(dp_oak, MaxExpectedUtility())
+v_oak_evpi = evpi(dp_oak)
+
+# Illustrative seasonal drought forecast: 80% accuracy
+exp_oak = Experiment(
+    Rational{BigInt}[4 // 5 1 // 5; 1 // 5 4 // 5];
+    signals = [:forecast_drought, :forecast_normal],
+    states = dp_oak.payoff.states,
+)
+v_oak_evsi = evsi(dp_oak, exp_oak)
+
+dp_oak_off = kg_decision_problem(
+    oak_prog,
+    oak_actions,
+    [&quot;offtarget_symbiont_loss&quot; =&gt; -1];
+    exact = true,
+    states = [&quot;summer_drought&quot;],
+)
+gr_ecm = ChanceGuardrail(:ecm_safety_cap, dp_oak_off.payoff, -1 // 20, 1 // 1)
+aud_oak = guardrail_audit(dp_oak, [gr_ecm])
+
+md_table(
+    [&quot;Conditional Decision Quantity (Illustrative Priors)&quot;, &quot;Exact Value&quot;],
+    [
+        [&quot;Unconstrained MEU regime (model-conditional)&quot;, first_choice(meu_oak)],
+        [&quot;Exact EVPI (resolve summer drought state)&quot;, v_oak_evpi],
+        [&quot;Exact EVSI (80%-accurate seasonal drought forecast)&quot;, v_oak_evsi],
+        [&quot;ECM-safe guardrail action (`P(ECM loss) &lt;= 0.05`)&quot;, aud_oak.pure_action],
+        [&quot;ECM guardrail shadow cost (illustrative units)&quot;, aud_oak.shadow_cost_pure],
+    ],
+)</code></pre><table><tr><th style="text-align: left">Conditional Decision Quantity (Illustrative Priors)</th><th style="text-align: right">Exact Value</th></tr><tr><td style="text-align: left">Unconstrained MEU regime (model-conditional)</td><td style="text-align: right"><code>:impulsa_primedmax</code></td></tr><tr><td style="text-align: left">Exact EVPI (resolve summer drought state)</td><td style="text-align: right">11847/2000 (5.924)</td></tr><tr><td style="text-align: left">Exact EVSI (80%-accurate seasonal drought forecast)</td><td style="text-align: right">24617/10000 (2.462)</td></tr><tr><td style="text-align: left">ECM-safe guardrail action (<code>P(ECM loss) &lt;= 0.05</code>)</td><td style="text-align: right"><code>:impulsa_primedmax</code></td></tr><tr><td style="text-align: left">ECM guardrail shadow cost (illustrative units)</td><td style="text-align: right">0/1 (0.0)</td></tr></table><pre><code class="language-julia hljs">function oak_offtarget_sweep_problog(r_drought::Rational{BigInt})
+    r_norm = r_drought // 6
+    off_rules = if r_drought == 0
+        &quot;&quot;
+    else
+        &quot;&quot;&quot;
+        $(numerator(r_norm))/$(denominator(r_norm))::offtarget_symbiont_loss :- rnai_spray, \\+summer_drought.
+        $(numerator(r_drought))/$(denominator(r_drought))::offtarget_symbiont_loss :- rnai_spray, summer_drought.
+        &quot;&quot;&quot;
+    end
+    return ProbLog.parse_problog(
+        &quot;&quot;&quot;
+        2/5::summer_drought.
+        3/10::aod_pathogen_load.
+        7/10::mildew_inoculum.
+        1/5::impulsa_primedmax.
+        1/5::rnai_spray.
+        $off_rules
+        4/5::mildew_outbreak :- mildew_inoculum, \\+impulsa_primedmax, \\+rnai_spray.
+        1/5::mildew_outbreak :- mildew_inoculum, impulsa_primedmax, \\+rnai_spray.
+        1/4::mildew_outbreak :- mildew_inoculum, rnai_spray, \\+impulsa_primedmax.
+        1/10::mildew_outbreak :- mildew_inoculum, impulsa_primedmax, rnai_spray.
+
+        3/4::aod_decline :- aod_pathogen_load, summer_drought, \\+impulsa_primedmax.
+        1/4::aod_decline :- aod_pathogen_load, summer_drought, impulsa_primedmax.
+        1/5::aod_decline :- aod_pathogen_load, \\+summer_drought, \\+impulsa_primedmax.
+        1/20::aod_decline :- aod_pathogen_load, \\+summer_drought, impulsa_primedmax.
+        2/5::aod_decline :- offtarget_symbiont_loss, summer_drought.
+
+        oak_canopy_healthy :- \\+aod_decline, \\+mildew_outbreak, \\+offtarget_symbiont_loss.
+        oak_canopy_healthy :- impulsa_primedmax, \\+aod_decline, \\+offtarget_symbiont_loss.
+
+        query(offtarget_symbiont_loss).
+        query(oak_canopy_healthy).
+        &quot;&quot;&quot;,
+    )
+end
+
+sweep_grid = Rational{BigInt}[0 // 1, 1 // 20, 1 // 10, 3 // 20, 1 // 5, 3 // 10, 2 // 5, 1 // 2]
+h_rnai = Float64[]
+h_comb = Float64[]
+h_prim = Float64[]
+ecm_rnai = Float64[]
+
+for r in sweep_grid
+    sw = compare_policy_scenarios(oak_offtarget_sweep_problog(r), oak_actions; exact = true)
+    push!(h_rnai, Float64(sw[:rnai_spray, &quot;oak_canopy_healthy&quot;]))
+    push!(h_comb, Float64(sw[:combined_regime, &quot;oak_canopy_healthy&quot;]))
+    push!(h_prim, Float64(sw[:impulsa_primedmax, &quot;oak_canopy_healthy&quot;]))
+    push!(ecm_rnai, Float64(sw[:rnai_spray, &quot;offtarget_symbiont_loss&quot;]))
+end</code></pre><pre><code class="language-julia hljs">oak_lbls = [&quot;No\nInterv.&quot;, &quot;RNAi\nSpray&quot;, &quot;IMPULSA\nPriming&quot;, &quot;Combined\nRegime&quot;]
+oak_syms = [:no_intervention, :rnai_spray, :impulsa_primedmax, :combined_regime]
+xo = collect(1:4)
+v_hlth = [Float64(oak_cmp[a, &quot;oak_canopy_healthy&quot;]) for a in oak_syms]
+v_aod = [Float64(oak_cmp[a, &quot;aod_decline&quot;]) for a in oak_syms]
+v_ecm = [Float64(oak_cmp[a, &quot;offtarget_symbiont_loss&quot;]) for a in oak_syms]
+
+q1 = Plots.bar(
+    xo .- 0.25,
+    v_hlth;
+    bar_width = 0.23,
+    color = &quot;#009E73&quot;,
+    label = &quot;Healthy&quot;,
+    xticks = (xo, oak_lbls),
+    xlims = (0.4, 4.6),
+    yticks = 0.0:0.25:1.0,
+    ylims = (0.0, 1.22),
+    ylabel = &quot;Exact ProbLog probability&quot;,
+    title = &quot;Baseline Oak Regimes (Illustrative Priors)&quot;,
+    legend = :top,
+    legend_columns = 3,
+)
+Plots.bar!(q1, xo, v_aod; bar_width = 0.23, color = &quot;#E69F00&quot;, label = &quot;AOD&quot;)
+Plots.bar!(q1, xo .+ 0.25, v_ecm; bar_width = 0.23, color = &quot;#D55E00&quot;, label = &quot;ECM Risk&quot;)
+Plots.hline!(q1, [0.05]; linestyle = :dash, color = &quot;#D55E00&quot;, linewidth = 1, label = false)
+
+x_sw = Float64.(sweep_grid)
+q2 = Plots.plot(
+    x_sw,
+    h_prim;
+    color = &quot;#009E73&quot;,
+    linestyle = :dash,
+    linewidth = 2,
+    label = &quot;IMPULSA&quot;,
+    xlabel = &quot;Drought × RNAi off-target risk p(ECM loss | drought)&quot;,
+    ylabel = &quot;Exact ProbLog probability&quot;,
+    title = &quot;Sensitivity to Uncalibrated RNAi Off-Target Risk&quot;,
+    xlims = (0.0, 0.52),
+    yticks = 0.0:0.25:1.0,
+    ylims = (0.0, 1.26),
+    legend = :top,
+    legend_columns = 2,
+)
+Plots.plot!(q2, x_sw, h_comb; color = &quot;#0072B2&quot;, marker = :circle, markersize = 4, linewidth = 2, label = &quot;Combined&quot;)
+Plots.plot!(q2, x_sw, h_rnai; color = &quot;#E69F00&quot;, marker = :diamond, markersize = 4, linewidth = 2, label = &quot;RNAi spray&quot;)
+Plots.plot!(q2, x_sw, ecm_rnai; color = &quot;#D55E00&quot;, linestyle = :dot, marker = :utriangle, markersize = 4, linewidth = 2, label = &quot;P(ECM loss)&quot;)
+Plots.vline!(q2, [0.30]; linestyle = :dashdot, color = &quot;#64748B&quot;, linewidth = 1, label = false)
+Plots.annotate!(q2, 0.31, 0.35, Plots.text(&quot;Baseline (0.30)&quot;, 8, :left, &quot;#475569&quot;))
+
+fig2 = Plots.plot(
+    q1,
+    q2;
+    layout = (1, 2),
+    size = (980, 460),
+    left_margin = 8Plots.mm,
+    right_margin = 5Plots.mm,
+    bottom_margin = 8Plots.mm,
+    top_margin = 5Plots.mm,
+)
+png_figure(fig2)</code></pre><p><img src="../05_oak_woodland_immunity_and_rnai_kg_files/figure-commonmark/fig-oak-problog-sensitivity-output-1.png" alt/></p><p>Figure 3: Left: exact ProbLog UK oak woodland outcomes across four regimes under baseline illustrative priors (<code>p_offtarget_drought = 0.30</code>), showing why both RNAi-containing regimes breach the 5% ectomycorrhizal safety cap when conserved fungal genes are targeted. Right: sensitivity of <code>P(oak_canopy_healthy)</code> and <code>P(offtarget_symbiont_loss)</code> across <code>p_offtarget_drought ∈ [0.0, 0.5]</code>, demonstrating that effector-specific dsRNA (near <code>0.0</code>) restores parity for combined priming + RNAi.</p><h2 id="5.-Per-Entry-W3C-PROV-O-Export"><a class="docs-heading-anchor" href="#5.-Per-Entry-W3C-PROV-O-Export">5. Per-Entry W3C PROV-O Export</a><a id="5.-Per-Entry-W3C-PROV-O-Export-1"></a><a class="docs-heading-anchor-permalink" href="#5.-Per-Entry-W3C-PROV-O-Export" title="Permalink"></a></h2><p>Every entity, relation, <code>EvidenceLedger</code> parameter (with primary DOIs), and <code>CommitmentLedger</code> entry exports directly to W3C PROV-O Turtle:</p><pre><code class="language-julia hljs">prov_oak = export_prov_o(g_oak)
+println(&quot;Oak Woodland PROV-O: &quot;, length(split(prov_oak, &#39;\n&#39;)), &quot; lines (&quot;, length(prov_oak), &quot; bytes)\n&quot;)
+
+prov_lines = split(prov_oak, &#39;\n&#39;)
+for anchor in [&quot;ekg:quercus_robur a prov:Entity&quot;, &quot;ekg:rnai_effector_spray a prov:Entity&quot;]
+    idx = findfirst(l -&gt; startswith(l, anchor), prov_lines)
+    if idx !== nothing
+        println(&quot;Per-entry PROV-O excerpt (&quot;, anchor, &quot;):&quot;)
+        for line in prov_lines[idx:min(idx + 12, length(prov_lines))]
+            println(&quot;  &quot;, line)
+        end
+    end
+end</code></pre><pre><code class="nohighlight hljs">Oak Woodland PROV-O: 2868 lines (138739 bytes)
+
+Per-entry PROV-O excerpt (ekg:quercus_robur a prov:Entity):
+  ekg:quercus_robur a prov:Entity ;
+      rdfs:label &quot;English Oak&quot; ;
+      prov:wasDerivedFrom ekg:prov_entity_quercus_robur ;
+      eco:evidenceGrade &quot;empirical&quot; ;
+      eco:uncertaintyAxis &quot;epistemic&quot; ;
+      eco:citationKey &quot;MitchellEtAl2019OakEcol&quot; ;
+      eco:doi &quot;10.1016/j.dib.2019.104120&quot; ;
+      eco:source &quot;OakEcol (Mitchell et al. 2019, Data in Brief / NERC EIDC)&quot; ;
+      eco:note &quot;Curated UK oak species, oak-associated biodiversity, and replacement-tree overlap dataset&quot; .
+  
+  ekg:prov_entity_quercus_robur a prov:Entity, eco:EntryProvenance ;
+      eco:evidenceGrade &quot;empirical&quot; ;
+      eco:uncertaintyAxis &quot;epistemic&quot; ;
+Per-entry PROV-O excerpt (ekg:rnai_effector_spray a prov:Entity):
+  ekg:rnai_effector_spray a prov:Entity ;
+      rdfs:label &quot;Cross-Kingdom dsRNA Effector Spray&quot; ;
+      prov:wasDerivedFrom ekg:prov_entity_rnai_effector_spray ;
+      eco:evidenceGrade &quot;knowledge_gap&quot; ;
+      eco:uncertaintyAxis &quot;epistemic&quot; ;
+      eco:gapClass &quot;structural&quot; ;
+      eco:citationKey &quot;ARIATA1CardiffRNAi&quot; ;
+      eco:source &quot;Candidate cross-kingdom foliar dsRNA spray (not yet field-trialled in mature UK oaks)&quot; ;
+      eco:note &quot;Illustrative synthetic candidate RNAi intervention pending in-situ foliar-to-rhizosphere persistence and non-target symbiont field trials&quot; .
+  
+  ekg:prov_entity_rnai_effector_spray a prov:Entity, eco:EntryProvenance ;
+      eco:evidenceGrade &quot;knowledge_gap&quot; ;
+      eco:uncertaintyAxis &quot;epistemic&quot; ;</code></pre><h2 id="6.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation"><a class="docs-heading-anchor" href="#6.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation">6. Limitations of This Model Class &amp; Open-Set Multi-Model Triangulation</a><a id="6.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation-1"></a><a class="docs-heading-anchor-permalink" href="#6.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation" title="Permalink"></a></h2><p>While <code>oak_woodland_kg()</code> unites OakEcol, FungalTraits, and PHI-base with transparent per-entry provenance and biosafety screening rules, a static typed graph and propositional ProbLog program necessarily omit biophysical, demographic, and governance mechanisms essential for evaluating real woodland immunity or dsRNA interventions:</p><ul><li><strong>Multi-decadal stand demography:</strong> <em>Quercus robur</em> and <em>Q. petraea</em> live for centuries; sapling recruitment, mast-year dynamics, thinning, and veteran-tree habitat maturation span timescales far beyond a single-season binary <code>oak_canopy_healthy</code> indicator.</li><li><strong>dsRNA environmental degradation and uptake kinetics:</strong> UV photolysis, rain wash-off, cuticular barrier penetration, phloem translocation, and rhizosphere persistence govern both field efficacy and realised non-target ectomycorrhizal exposure — currently flagged as a <code>:structural</code> knowledge gap.</li><li><strong>Canopy phenology and spring frost synchrony:</strong> oak budburst timing relative to powdery mildew sporulation and defoliating Lepidoptera (<em>Tortrix viridana</em>) modulates seasonal vulnerability dynamically.</li><li><strong>Polygenic host resistance:</strong> natural standing genetic variation in oak immune pathways and drought tolerance interacts with priming treatments across provenances.</li><li><strong>Non-target arthropod food-web exposure:</strong> topical dsRNA sprays could expose herbivorous and saproxylic insects (including obligate oak cynipid gall wasps and moths) beyond the fungal ectomycorrhizal guild screened here.</li><li><strong>Regulatory risk governance and public legitimacy:</strong> environmental release of novel biopesticides or priming formulations involves statutory biosafety review, stakeholder deliberation, and contested definitions of acceptable woodland intervention (Newman and Peres-Neto 2026).</li></ul><p>Accordingly, <code>oak_woodland_kg()</code> should serve strictly as an <strong>early-stage biosafety screening and knowledge-organisation layer</strong>, triangulated within an open-set multi-model workflow across complementary <code>ecorecipes</code> packages:</p><ul><li><code>MatrixProjectionModels.jl</code> for multi-decadal age- and size-structured oak woodland demography;</li><li><code>LandscapeDisturbance.jl</code> for spatial drought, windthrow, and landscape-scale canopy connectivity;</li><li><code>WildlifeEpidemiology.jl</code> for multi-pathogen epidemiological dynamics across powdery mildew, <em>Phytophthora</em>, and Acute Oak Decline complexes;</li><li><code>QTLSim.jl</code> and <code>AssistedAdaptationDesign.jl</code> for quantitative genetics of host immunity and experimental trial/deployment design;</li><li><code>EcologicalSensitivity.jl</code> for global sensitivity analysis across uncalibrated efficacy, degradation, and off-target exposure parameters; and</li><li><code>AdaptiveManagement.jl</code> for staged field-trial learning with pre-registered stopping rules before any landscape-scale deployment.</li></ul><h2 id="References"><a class="docs-heading-anchor" href="#References">References</a><a id="References-1"></a><a class="docs-heading-anchor-permalink" href="#References" title="Permalink"></a></h2><ul><li>Abiteboul, Serge, Richard Hull, and Victor Vianu. 1995. <em>Foundations of Databases</em>. Addison-Wesley.</li></ul><ul><li>De Raedt, Luc, Angelika Kimmig, and Hannu Toivonen. 2007. “ProbLog: A Probabilistic Prolog and Its Application in Link Discovery.” <em>Proceedings of the 20th International Joint Conference on Artificial Intelligence (IJCAI)</em>, 2468–73.</li></ul><ul><li>Mitchell, R. J., P. E. Bellamy, C. J. Ellis, et al. 2019. “OakEcol: A Database of Oak-Associated Biodiversity Within the UK.” <em>Data in Brief</em> 25: 104120. <a href="https://doi.org/10.1016/j.dib.2019.104120">https://doi.org/10.1016/j.dib.2019.104120</a>.</li></ul><ul><li>Newman, Erica A., and Pedro R. Peres-Neto. 2026. “Essentially Contested Concepts in Ecology.” <em>Ecological Monographs</em>, ahead of print. <a href="https://doi.org/10.1002/ecm.70098">https://doi.org/10.1002/ecm.70098</a>.</li></ul><ul><li>Põlme, Sergei, Kessy Abarenkov, R. Henrik Nilsson, et al. 2020. “FungalTraits: A User-Friendly Traits Database of Fungi and Fungus-Like Stramenopiles.” <em>Fungal Diversity</em> 105: 1–16. <a href="https://doi.org/10.1007/s13225-020-00466-2">https://doi.org/10.1007/s13225-020-00466-2</a>.</li></ul><ul><li>Urban, Martin, Alayne Cuzick, James Seager, et al. 2025. “PHI-base in 2025: A Multi-Species Pathogen-Host Interaction Database.” <em>Nucleic Acids Research</em> 53 (D1). <a href="https://doi.org/10.1093/nar/gkae1084">https://doi.org/10.1093/nar/gkae1084</a>.</li></ul></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../04_mpa_socioecological_bbnet_kg/">« Marine Protected Area Socio-Ecological Network Knowledge Graph</a><a class="docs-footer-nextpage" href="../06_flowering_time_and_seed_priming_kg/">Tree Flowering-Time Regulatory Network &amp; Seed-Priming Knowledge Graph »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Thursday 10 December 2026 03:44">Thursday 10 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>

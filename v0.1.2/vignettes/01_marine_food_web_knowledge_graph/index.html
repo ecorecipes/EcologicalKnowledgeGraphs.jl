@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Northeastern Atlantic Marine Food Web Knowledge Graph · EcologicalKnowledgeGraphs.jl</title><meta name="title" content="Northeastern Atlantic Marine Food Web Knowledge Graph · EcologicalKnowledgeGraphs.jl"/><meta property="og:title" content="Northeastern Atlantic Marine Food Web Knowledge Graph · EcologicalKnowledgeGraphs.jl"/><meta property="twitter:title" content="Northeastern Atlantic Marine Food Web Knowledge Graph · EcologicalKnowledgeGraphs.jl"/><meta name="description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="og:description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="twitter:description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="og:url" content="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/01_marine_food_web_knowledge_graph/"/><meta property="twitter:url" content="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/01_marine_food_web_knowledge_graph/"/><link rel="canonical" href="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/01_marine_food_web_knowledge_graph/"/><script data-outdated-warner src="../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../assets/documenter.js"></script><script src="../../search_index.js"></script><script src="../../siteinfo.js"></script><script src="../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href="../../">EcologicalKnowledgeGraphs.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../">Home</a></li><li><a class="tocitem" href="../../guide/">User Guide</a></li><li><span class="tocitem">Vignettes</span><ul><li class="is-active"><a class="tocitem" href>Northeastern Atlantic Marine Food Web Knowledge Graph</a><ul class="internal"><li><a class="tocitem" href="#1.-Loading-the-Marine-Food-Web-and-Inspecting-Profiles"><span>1. Loading the Marine Food Web &amp; Inspecting Profiles</span></a></li><li><a class="tocitem" href="#2.-Per-Entry-Provenance-Audit"><span>2. Per-Entry Provenance Audit</span></a></li><li><a class="tocitem" href="#3.-SHACL-Inspired-Survey-and-Provenance-Contract-Validation"><span>3. SHACL-Inspired Survey &amp; Provenance Contract Validation</span></a></li><li><a class="tocitem" href="#4.-Multi-Hop-Food-Chains-and-Illustrative-Survey-Abundance"><span>4. Multi-Hop Food Chains &amp; Illustrative Survey Abundance</span></a></li><li><a class="tocitem" href="#5.-Stratified-Datalog-Reasoning-and-Weakest-Premise-Provenance-Materialisation"><span>5. Stratified Datalog Reasoning &amp; Weakest-Premise Provenance Materialisation</span></a></li><li><a class="tocitem" href="#6.-Exact-ProbLog-Trophic-Cascade-and-Conditional-DecisionAnalysis"><span>6. Exact ProbLog Trophic Cascade &amp; Conditional DecisionAnalysis</span></a></li><li><a class="tocitem" href="#7.-Zero-Dependency-Semantic-Web-and-Per-Entry-PROV-O-Export"><span>7. Zero-Dependency Semantic Web &amp; Per-Entry PROV-O Export</span></a></li><li><a class="tocitem" href="#8.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation"><span>8. Limitations of This Model Class &amp; Open-Set Multi-Model Triangulation</span></a></li><li><a class="tocitem" href="#References"><span>References</span></a></li></ul></li><li><a class="tocitem" href="../02_uk_ash_dieback_knowledge_graph/">UK Ash Dieback Knowledge Graph: Disease Triage and Conditional Policy Analysis</a></li><li><a class="tocitem" href="../03_rocky_shore_intertidal_bbnet_kg/">Rocky Shore Intertidal Community Knowledge Graph: Five-Paradigm Triangulation</a></li><li><a class="tocitem" href="../04_mpa_socioecological_bbnet_kg/">Marine Protected Area Socio-Ecological Network Knowledge Graph</a></li><li><a class="tocitem" href="../05_oak_woodland_immunity_and_rnai_kg/">UK Oak Woodland Immunity &amp; RNAi Off-Target Screening Knowledge Graph</a></li><li><a class="tocitem" href="../06_flowering_time_and_seed_priming_kg/">Tree Flowering-Time Regulatory Network &amp; Seed-Priming Knowledge Graph</a></li><li><a class="tocitem" href="../07_shield_amphibian_holobiont_kg/">SHIELD Amphibian Skin-Holobiont &amp; Chytrid Biosafety Knowledge Graph</a></li><li><a class="tocitem" href="../08_pollinator_multistressor_and_spillover_kg/">UK Pollinator Multi-Stressor, Viral Spillover &amp; Immunity Knowledge Graph</a></li><li><a class="tocitem" href="../09_futuremoss_peatland_sphagnum_kg/">FutureMoss Peatland Sphagnum Drought Resilience &amp; Carbon Knowledge Graph</a></li><li><a class="tocitem" href="../10_marram_dune_and_biosafety_kg/">Marram Grass Coastal Dune Adaptation &amp; TA5 Biosafety Governance Knowledge Graph</a></li></ul></li><li><a class="tocitem" href="../../api/">API Reference</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Vignettes</a></li><li class="is-active"><a href>Northeastern Atlantic Marine Food Web Knowledge Graph</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Northeastern Atlantic Marine Food Web Knowledge Graph</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/ecorecipes/EcologicalKnowledgeGraphs.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/ecorecipes/EcologicalKnowledgeGraphs.jl/blob/main/docs/src/vignettes/01_marine_food_web_knowledge_graph.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="Northeastern-Atlantic-Marine-Food-Web-Knowledge-Graph"><a class="docs-heading-anchor" href="#Northeastern-Atlantic-Marine-Food-Web-Knowledge-Graph">Northeastern Atlantic Marine Food Web Knowledge Graph</a><a id="Northeastern-Atlantic-Marine-Food-Web-Knowledge-Graph-1"></a><a class="docs-heading-anchor-permalink" href="#Northeastern-Atlantic-Marine-Food-Web-Knowledge-Graph" title="Permalink"></a></h1><p>Simon Frost</p><ul><li><a href="#1-loading-the-marine-food-web--inspecting-profiles">1. Loading the Marine Food Web &amp; Inspecting Profiles</a></li><li><a href="#2-per-entry-provenance-audit">2. Per-Entry Provenance Audit</a></li><li><a href="#3-shacl-inspired-survey--provenance-contract-validation">3. SHACL-Inspired Survey &amp; Provenance Contract Validation</a></li><li><a href="#4-multi-hop-food-chains--illustrative-survey-abundance">4. Multi-Hop Food Chains &amp; Illustrative Survey Abundance</a></li><li><a href="#5-stratified-datalog-reasoning--weakest-premise-provenance-materialisation">5. Stratified Datalog Reasoning &amp; Weakest-Premise Provenance Materialisation</a></li><li><a href="#6-exact-problog-trophic-cascade--conditional-decisionanalysis">6. Exact ProbLog Trophic Cascade &amp; Conditional DecisionAnalysis</a></li><li><a href="#7-zero-dependency-semantic-web--per-entry-prov-o-export">7. Zero-Dependency Semantic Web &amp; Per-Entry PROV-O Export</a></li><li><a href="#8-limitations-of-this-model-class--open-set-multi-model-triangulation">8. Limitations of This Model Class &amp; Open-Set Multi-Model Triangulation</a></li></ul><blockquote><p><strong>Scope and Epistemic Status.</strong> This vignette analyses a single static knowledge-graph, stratified Datalog, and propositional ProbLog screening model built around <code>marine_food_web_kg()</code>. It is <strong>not</strong> an authoritative ecosystem forecast or an operational fisheries management prescription. The underlying graph explicitly mixes published northeastern Atlantic taxonomy and habitat typology (<code>:empirical</code>) and temperate trophic-level categories (<code>:meta_analysis</code>) with cross-system kelp–urchin generalisations and aggregated plankton guilds (<code>:proxy_taxon</code>), qualitative binary feeding links (<code>:expert_elicitation</code>), and synthetic illustrative survey records plus uncalibrated ProbLog cascade priors and utility weights (<code>:knowledge_gap</code>). Every entity and directed relation carries a machine-auditable <code>EntryProvenance</code> record so readers can distinguish empirical facts from placeholders before interpreting any downstream query or decision calculation.</p></blockquote><p>Moving from structured survey records to provenance-audited logical screening in a single pure-Julia pipeline, this vignette demonstrates:</p><ol><li><strong>Typed ecological schemas and concise entity profiles</strong>  (<code>marine_food_web_kg</code>, <code>graph_summary</code>, <code>entity_profile</code>).</li><li><strong>Live per-entry scientific provenance auditing</strong>  (<code>provenance_audit</code>, <code>assert_complete_provenance</code>,  <code>entity_provenance</code>, <code>edge_provenance</code>) distinguishing empirical  taxonomy from synthetic illustrative surveys.</li><li><strong>Declarative SHACL-inspired data and provenance contracts</strong>  (<code>validate_graph</code> with <code>require_provenance = true</code>) catching both  incomplete and unattributed records.</li><li><strong>Multi-hop property-path queries</strong> (<code>one_or_more</code>, <code>inv_step</code>,  <code>path_query</code>) and survey aggregation (<code>aggregate_by</code>).</li><li><strong>Stratified <code>Datalog.jl</code> reasoning with minimal-depth proof trees  and weakest-premise provenance propagation</strong> (<code>reason_datalog</code>,  <code>explain_derivation</code>, <code>materialize_datalog!</code>) (Abiteboul et al.  1995).</li><li><strong>Exact <code>Rational{BigInt}</code> <code>ProbLog.jl</code> trophic cascades</strong> (Estes  and Palmisano 1974; De Raedt et al. 2007) paired with conditional  <code>DecisionAnalysis.jl</code> sensitivity quantities (<code>kg_decision_problem</code>,  <code>evpi</code>, <code>evsi</code>, and <code>ChanceGuardrail</code>).</li><li><strong>Zero-dependency W3C Turtle, per-entry PROV-O, and GraphViz DOT  export</strong> (<code>export_turtle</code>, <code>export_prov_o</code>, <code>to_dot</code>), followed by  an explicit open-set review of mechanisms omitted by static graphs.</li></ol><h2 id="1.-Loading-the-Marine-Food-Web-and-Inspecting-Profiles"><a class="docs-heading-anchor" href="#1.-Loading-the-Marine-Food-Web-and-Inspecting-Profiles">1. Loading the Marine Food Web &amp; Inspecting Profiles</a><a id="1.-Loading-the-Marine-Food-Web-and-Inspecting-Profiles-1"></a><a class="docs-heading-anchor-permalink" href="#1.-Loading-the-Marine-Food-Web-and-Inspecting-Profiles" title="Permalink"></a></h2><pre><code class="language-julia hljs">using Datalog: Datalog
+using DecisionAnalysis: ChanceGuardrail, Experiment, MaxExpectedUtility, decide, evpi,
+    evsi, first_choice, guardrail_audit, probabilities
+using EcologicalKnowledgeGraphs
+using ProbLog: ProbLog
+
+g = marine_food_web_kg()
+sm = graph_summary(g)
+
+md_table(
+    [&quot;Metric&quot;, &quot;Value&quot;],
+    [
+        [&quot;Entities (total)&quot;, sm.n_entities],
+        [&quot;Species&quot;, sm.entity_counts[:Species]],
+        [&quot;Habitats&quot;, sm.entity_counts[:Habitat]],
+        [&quot;Trophic levels&quot;, sm.entity_counts[:TrophicLevel]],
+        [&quot;Illustrative survey observations&quot;, sm.entity_counts[:Observation]],
+        [&quot;Directed relations (total)&quot;, sm.n_relations],
+        [&quot;Feeding links (`feeds_on`)&quot;, sm.relation_counts[:feeds_on]],
+        [&quot;Symmetric competition links&quot;, sm.relation_counts[:competes_with]],
+        [&quot;Evidence &amp; commitment ledgers attached&quot;, sm.has_evidence_ledger &amp;&amp; sm.has_commitment_ledger],
+    ],
+)</code></pre><table><tr><th style="text-align: left">Metric</th><th style="text-align: right">Value</th></tr><tr><td style="text-align: left">Entities (total)</td><td style="text-align: right">44</td></tr><tr><td style="text-align: left">Species</td><td style="text-align: right">14</td></tr><tr><td style="text-align: left">Habitats</td><td style="text-align: right">5</td></tr><tr><td style="text-align: left">Trophic levels</td><td style="text-align: right">5</td></tr><tr><td style="text-align: left">Illustrative survey observations</td><td style="text-align: right">20</td></tr><tr><td style="text-align: left">Directed relations (total)</td><td style="text-align: right">77</td></tr><tr><td style="text-align: left">Feeding links (<code>feeds_on</code>)</td><td style="text-align: right">18</td></tr><tr><td style="text-align: left">Symmetric competition links</td><td style="text-align: right">4</td></tr><tr><td style="text-align: left">Evidence &amp; commitment ledgers attached</td><td style="text-align: right">yes</td></tr></table><p>Every entity supports a concise bounded description via <code>entity_profile</code>:</p><pre><code class="language-julia hljs">cod = entity_profile(g, :atlantic_cod)
+println(&quot;Species: &quot;, cod.entity.label, &quot; (status = &quot;, cod.properties[:conservation_status], &quot;, size = &quot;, cod.properties[:typical_size_cm], &quot; cm)&quot;)
+println(&quot;  Feeds on:   &quot;, join([e.object for e in cod.outgoing if e.relation === :feeds_on], &quot;, &quot;))
+println(&quot;  Preyed on:  &quot;, join([e.subject for e in cod.incoming if e.relation === :feeds_on], &quot;, &quot;))
+println(&quot;  Habitats:   &quot;, join([e.object for e in cod.outgoing if e.relation === :inhabits], &quot;, &quot;))</code></pre><pre><code class="nohighlight hljs">Species: Atlantic Cod (status = Vulnerable, size = 120.0 cm)
+  Feeds on:   herring, shore_crab
+  Preyed on:  grey_seal
+  Habitats:   pelagic, kelp_forest</code></pre><h2 id="2.-Per-Entry-Provenance-Audit"><a class="docs-heading-anchor" href="#2.-Per-Entry-Provenance-Audit">2. Per-Entry Provenance Audit</a><a id="2.-Per-Entry-Provenance-Audit-1"></a><a class="docs-heading-anchor-permalink" href="#2.-Per-Entry-Provenance-Audit" title="Permalink"></a></h2><p>Rather than treating every triple in <code>marine_food_web_kg()</code> as equally well supported, <code>EcologicalKnowledgeGraphs.jl</code> attaches an immutable <code>EntryProvenance</code> annotation grounded in <code>ModelProvenance</code>’s five-grade evidence typology to every single entity and edge. We audit coverage programmatically with <code>provenance_audit</code> and <code>assert_complete_provenance</code>:</p><pre><code class="language-julia hljs">prov_audit = assert_complete_provenance(g)
+println(prov_audit)
+provenance_audit_table(g)</code></pre><pre><code class="nohighlight hljs">ProvenanceAudit(:marine_food_web, entities=44/44, edges=77/77, complete=true)</code></pre><table><tr><th style="text-align: left">Evidence Grade</th><th style="text-align: right">Entities</th><th style="text-align: right">Edges</th><th style="text-align: right">Total Entries</th><th style="text-align: right">Share (%)</th></tr><tr><td style="text-align: left"><code>:empirical</code></td><td style="text-align: right">16</td><td style="text-align: right">31</td><td style="text-align: right">47</td><td style="text-align: right">38.8%</td></tr><tr><td style="text-align: left"><code>:meta_analysis</code></td><td style="text-align: right">5</td><td style="text-align: right">0</td><td style="text-align: right">5</td><td style="text-align: right">4.1%</td></tr><tr><td style="text-align: left"><code>:proxy_taxon</code></td><td style="text-align: right">2</td><td style="text-align: right">6</td><td style="text-align: right">8</td><td style="text-align: right">6.6%</td></tr><tr><td style="text-align: left"><code>:expert_elicitation</code></td><td style="text-align: right">0</td><td style="text-align: right">20</td><td style="text-align: right">20</td><td style="text-align: right">16.5%</td></tr><tr><td style="text-align: left"><code>:knowledge_gap</code></td><td style="text-align: right">21</td><td style="text-align: right">20</td><td style="text-align: right">41</td><td style="text-align: right">33.9%</td></tr><tr><td style="text-align: left"><strong>Total (attributed)</strong></td><td style="text-align: right">44/44</td><td style="text-align: right">77/77</td><td style="text-align: right">121/121</td><td style="text-align: right">100.0% (<code>complete = true</code>)</td></tr></table><pre><code class="language-julia hljs">png_figure(provenance_breakdown_plot(g; title = &quot;Marine Food Web KG: Per-Entry Provenance Breakdown&quot;))</code></pre><p><img src="../01_marine_food_web_knowledge_graph_files/figure-commonmark/fig-marine-provenance-output-1.png" alt/></p><p>Figure 1: Per-entry <code>ModelProvenance</code> evidence-grade breakdown for <code>marine_food_web_kg()</code> across all 44 entities and 77 directed edges. Whilst taxonomic and habitat anchors are <code>:empirical</code> or <code>:meta_analysis</code>, binary food-web topology relies on <code>:expert_elicitation</code> / <code>:proxy_taxon</code> transfers, and all 20 illustrative survey observations (plus <code>:orca</code> IUCN Data Deficient status) are explicitly flagged as <code>:knowledge_gap</code>.</p><p>Direct spot checks with <code>entity_provenance</code> and <code>edge_provenance</code> confirm how contrasting epistemic grades coexist transparently inside one graph:</p><pre><code class="language-julia hljs">spot_rows = [
+    (&quot;Entity `:atlantic_cod`&quot;, entity_provenance(g, :atlantic_cod)),
+    (&quot;Entity `:phytoplankton`&quot;, entity_provenance(g, :phytoplankton)),
+    (&quot;Entity `:orca`&quot;, entity_provenance(g, :orca)),
+    (&quot;Entity `:obs_1` (survey)&quot;, entity_provenance(g, :obs_1)),
+    (&quot;Edge `sea_urchin --feeds_on--&gt; kelp`&quot;, edge_provenance(g, :sea_urchin, :feeds_on, :kelp)),
+    (&quot;Edge `orca --feeds_on--&gt; grey_seal`&quot;, edge_provenance(g, :orca, :feeds_on, :grey_seal)),
+]
+
+md_table(
+    [&quot;Graph Entry&quot;, &quot;Grade&quot;, &quot;Gap Class&quot;, &quot;Citation Key&quot;, &quot;Source Summary&quot;],
+    [
+        [lbl, p.grade, p.gap_class, p.citation_key, p.source] for (lbl, p) in spot_rows
+    ],
+)</code></pre><table><tr><th style="text-align: left">Graph Entry</th><th style="text-align: right">Grade</th><th style="text-align: right">Gap Class</th><th style="text-align: right">Citation Key</th><th style="text-align: right">Source Summary</th></tr><tr><td style="text-align: left">Entity <code>:atlantic_cod</code></td><td style="text-align: right"><code>:empirical</code></td><td style="text-align: right">—</td><td style="text-align: right">NEAtlanticMarineTaxonomy</td><td style="text-align: right">NE Atlantic coastal marine fauna and flora reference traits</td></tr><tr><td style="text-align: left">Entity <code>:phytoplankton</code></td><td style="text-align: right"><code>:proxy_taxon</code></td><td style="text-align: right">—</td><td style="text-align: right">NEAtlanticMarineTaxonomy</td><td style="text-align: right">Aggregated pelagic plankton functional group</td></tr><tr><td style="text-align: left">Entity <code>:orca</code></td><td style="text-align: right"><code>:knowledge_gap</code></td><td style="text-align: right"><code>:structural</code></td><td style="text-align: right">NEAtlanticMarineTaxonomy</td><td style="text-align: right">NE Atlantic killer whale ecotype status</td></tr><tr><td style="text-align: left">Entity <code>:obs_1</code> (survey)</td><td style="text-align: right"><code>:knowledge_gap</code></td><td style="text-align: right"><code>:observational_proxy</code></td><td style="text-align: right">IllustrativeMarineSurvey</td><td style="text-align: right">Illustrative synthetic Scottish east-coast survey table</td></tr><tr><td style="text-align: left">Edge <code>sea_urchin --feeds_on--&gt; kelp</code></td><td style="text-align: right"><code>:proxy_taxon</code></td><td style="text-align: right">—</td><td style="text-align: right">EstesPalmisano1974</td><td style="text-align: right">Estes &amp; Palmisano (1974) Science kelp-urchin grazing paradigm transferred to NE Atlantic</td></tr><tr><td style="text-align: left">Edge <code>orca --feeds_on--&gt; grey_seal</code></td><td style="text-align: right"><code>:expert_elicitation</code></td><td style="text-align: right">—</td><td style="text-align: right">NEAtlanticFoodWebSynthesis</td><td style="text-align: right">Qualitative NE Atlantic coastal food-web topology</td></tr></table><p>Notice that nearly half of all entities (<code>21/44</code>, including all 20 synthetic coastal monitoring records and <code>:orca</code>) and just over a quarter of all edges (<code>20/77</code>) are graded <code>:knowledge_gap</code>, whilst the 18 directed <code>:feeds_on</code> links and 4 symmetric <code>:competes_with</code> edges are graded <code>:expert_elicitation</code> or <code>:proxy_taxon</code>. Making that split explicit guards against mistaking an illustrative survey table for calibrated field monitoring data.</p><h2 id="3.-SHACL-Inspired-Survey-and-Provenance-Contract-Validation"><a class="docs-heading-anchor" href="#3.-SHACL-Inspired-Survey-and-Provenance-Contract-Validation">3. SHACL-Inspired Survey &amp; Provenance Contract Validation</a><a id="3.-SHACL-Inspired-Survey-and-Provenance-Contract-Validation-1"></a><a class="docs-heading-anchor-permalink" href="#3.-SHACL-Inspired-Survey-and-Provenance-Contract-Validation" title="Permalink"></a></h2><p>Before analysing observations, we validate the graph against an explicit SHACL-inspired contract that sets <code>require_provenance = true</code>, enforcing both structural completeness (every <code>:Observation</code> must link to exactly one <code>:Species</code>, carry a non-negative integer <code>:count</code>, and specify a survey <code>:date</code>) and mandatory per-entry attribution:</p><pre><code class="language-julia hljs">obs_contract = ValidationSchema(
+    [
+        NodeShape(
+            :Observation;
+            relations = [
+                RelationConstraint(:observed_species; min_count = 1, max_count = 1, target_kind = :Species),
+            ],
+            properties = [
+                PropertyConstraint(:count; min_count = 1, value_type = Int, min_value = 0),
+                PropertyConstraint(:date; min_count = 1, value_type = String),
+            ],
+        ),
+    ];
+    require_provenance = true,
+)
+
+rep_clean = validate_graph(g, obs_contract)
+println(&quot;Baseline survey + provenance validation conforms: &quot;, rep_clean.conforms, &quot; (checked &quot;, rep_clean.checked_entities, &quot; observations)&quot;)
+
+# Inject an incomplete, unattributed survey record to verify fail-closed detection
+g_test = copy(g)
+add_entity!(g_test, :obs_incomplete, :Observation; properties = (site = &quot;Unknown Site&quot;,))
+rep_bad = validate_graph(g_test, obs_contract)
+println(&quot;With incomplete unattributed observation — conforms: &quot;, rep_bad.conforms, &quot; (&quot;, length(rep_bad.violations), &quot; violations):&quot;)
+for v in rep_bad.violations
+    println(&quot;  - [&quot;, v.constraint_name, &quot;] &quot;, v.message)
+end</code></pre><pre><code class="nohighlight hljs">Baseline survey + provenance validation conforms: true (checked 20 observations)
+With incomplete unattributed observation — conforms: false (4 violations):
+  - [observed_species] Entity :obs_incomplete has 0 :observed_species link(s), fewer than min_count = 1
+  - [count] Entity :obs_incomplete is missing required property :count
+  - [date] Entity :obs_incomplete is missing required property :date
+  - [provenance] Entity :obs_incomplete is missing required EntryProvenance</code></pre><p>The provenance gate catches the missing <code>EntryProvenance</code> (<code>[:provenance]</code>) alongside the missing <code>:observed_species</code> relation, <code>:count</code>, and <code>:date</code> properties, preventing unattributed records from entering downstream reasoning silently.</p><h2 id="4.-Multi-Hop-Food-Chains-and-Illustrative-Survey-Abundance"><a class="docs-heading-anchor" href="#4.-Multi-Hop-Food-Chains-and-Illustrative-Survey-Abundance">4. Multi-Hop Food Chains &amp; Illustrative Survey Abundance</a><a id="4.-Multi-Hop-Food-Chains-and-Illustrative-Survey-Abundance-1"></a><a class="docs-heading-anchor-permalink" href="#4.-Multi-Hop-Food-Chains-and-Illustrative-Survey-Abundance" title="Permalink"></a></h2><p>Property paths evaluate arbitrary transitive chains (<code>feeds_on+</code>) and inverse consumer pathways (<code>^feeds_on+</code>) without writing manual recursion.</p><pre><code class="language-julia hljs">orca_prey = path_query(g, :orca, one_or_more(:feeds_on))
+phyto_deps = path_query(g, :phytoplankton, one_or_more(inv_step(:feeds_on)))
+kelp_consumers = path_query(g, :kelp, one_or_more(inv_step(:feeds_on)))
+
+println(&quot;Orca transitive food chain (&quot;, length(orca_prey), &quot; species): &quot;, join(orca_prey, &quot;, &quot;))
+println(&quot;Species transitively dependent on phytoplankton (&quot;, length(phyto_deps), &quot;): &quot;, join(phyto_deps, &quot;, &quot;))
+println(&quot;Direct &amp; indirect consumers of kelp (&quot;, length(kelp_consumers), &quot;): &quot;, join(kelp_consumers, &quot;, &quot;))</code></pre><pre><code class="nohighlight hljs">Orca transitive food chain (10 species): atlantic_cod, barnacle, blue_mussel, common_limpet, coralline_algae, grey_seal, herring, phytoplankton, shore_crab, zooplankton
+Species transitively dependent on phytoplankton (9): atlantic_cod, barnacle, blue_mussel, common_starfish, grey_seal, herring, orca, shore_crab, zooplankton
+Direct &amp; indirect consumers of kelp (2): common_starfish, sea_urchin</code></pre><pre><code class="language-julia hljs">sp_counts = aggregate_by(g, :Observation, :observed_species, :count; agg = sum)
+sp_sorted = sort(collect(sp_counts); by = last, rev = true)
+top_k = sp_sorted[1:min(10, length(sp_sorted))]
+top_labels = [entity(g, s).label for (s, _) in reverse(top_k)]
+top_vals = [Float64(v) for (_, v) in reverse(top_k)]
+y1 = collect(1:length(top_labels))
+
+p1 = Plots.bar(
+    y1,
+    top_vals;
+    orientation = :h,
+    bar_width = 0.65,
+    color = &quot;#1F6AA5&quot;,
+    alpha = 0.88,
+    legend = false,
+    yticks = (y1, top_labels),
+    ylims = (0.3, length(y1) + 0.7),
+    xlabel = &quot;Illustrative surveyed count (all sites)&quot;,
+    title = &quot;Illustrative Survey Abundance (Top 10)&quot;,
+    xlims = (0, maximum(top_vals) * 1.24),
+)
+for (idx, val) in enumerate(top_vals)
+    Plots.annotate!(p1, val + maximum(top_vals) * 0.02, idx, Plots.text(string(Int(val)), 8, :left, &quot;#1A202C&quot;))
+end
+
+tl_rank = Dict(
+    :producer =&gt; 1,
+    :primary_consumer =&gt; 2,
+    :secondary_consumer =&gt; 3,
+    :tertiary_consumer =&gt; 4,
+    :apex_predator =&gt; 5,
+)
+all_sp = entities(g; kind = :Species)
+sort!(all_sp; by = e -&gt; (tl_rank[first(neighbors(g, e.id, :has_trophic_level))], e.label))
+sp_names = [e.label for e in all_sp]
+n_prey = [length(path_query(g, e.id, one_or_more(:feeds_on))) for e in all_sp]
+n_pred = [length(path_query(g, e.id, one_or_more(inv_step(:feeds_on)))) for e in all_sp]
+
+y_pos = collect(1:length(all_sp))
+p2 = Plots.bar(
+    y_pos .- 0.18,
+    n_prey;
+    orientation = :h,
+    bar_width = 0.34,
+    color = &quot;#2E8B57&quot;,
+    label = &quot;Transitive prey (feeds_on+)&quot;,
+    yticks = (y_pos, sp_names),
+    ylims = (0.3, length(y_pos) + 3.4),
+    xlabel = &quot;Number of species&quot;,
+    title = &quot;Multi-Hop Trophic Reach by Species&quot;,
+    xlims = (0, max(maximum(n_prey), maximum(n_pred)) + 1.8),
+    legend = :top,
+    legend_columns = 1,
+)
+Plots.bar!(
+    p2,
+    y_pos .+ 0.18,
+    n_pred;
+    orientation = :h,
+    bar_width = 0.34,
+    color = &quot;#C0392B&quot;,
+    alpha = 0.85,
+    label = &quot;Transitive predators (^feeds_on+)&quot;,
+)
+
+fig1 = Plots.plot(
+    p1,
+    p2;
+    layout = (1, 2),
+    size = (960, 450),
+    left_margin = 9Plots.mm,
+    right_margin = 5Plots.mm,
+    bottom_margin = 7Plots.mm,
+    top_margin = 5Plots.mm,
+)
+png_figure(fig1)</code></pre><p><img src="../01_marine_food_web_knowledge_graph_files/figure-commonmark/fig-marine-survey-structure-output-1.png" alt/></p><p>Figure 2: Left: total illustrative surveyed counts across the ten most abundant taxa across four Fife/Angus sites (synthetic <code>:knowledge_gap</code> placeholder records). Right: multi-hop trophic reach across all 14 NE Atlantic species (prey transitively depended upon via <code>feeds_on+</code> vs. transitive predators via <code>^feeds_on+</code>).</p><h2 id="5.-Stratified-Datalog-Reasoning-and-Weakest-Premise-Provenance-Materialisation"><a class="docs-heading-anchor" href="#5.-Stratified-Datalog-Reasoning-and-Weakest-Premise-Provenance-Materialisation">5. Stratified Datalog Reasoning &amp; Weakest-Premise Provenance Materialisation</a><a id="5.-Stratified-Datalog-Reasoning-and-Weakest-Premise-Provenance-Materialisation-1"></a><a class="docs-heading-anchor-permalink" href="#5.-Stratified-Datalog-Reasoning-and-Weakest-Premise-Provenance-Materialisation" title="Permalink"></a></h2><p>We lower the knowledge graph into <code>Datalog.jl</code> to derive transitive trophic dependence (<code>depends_on</code>), shared-prey competition (<code>shares_prey</code>), and observation-to-prey links (<code>surveyed_prey</code>), then inspect both the minimal-depth proof tree and the conservative weakest-premise provenance propagated when edges are written back via <code>materialize_datalog!</code>.</p><pre><code class="language-julia hljs">dl_rules = &quot;&quot;&quot;
+depends_on(X, Y) :- feeds_on(X, Y).
+depends_on(X, Z) :- depends_on(X, Y), depends_on(Y, Z).
+shares_prey(X, Y) :- feeds_on(X, Z), feeds_on(Y, Z), X != Y.
+surveyed_prey(Obs, Prey) :- observed_species(Obs, Pred), feeds_on(Pred, Prey).
+&quot;&quot;&quot;
+
+dl_res = reason_datalog(g, dl_rules; track_provenance = true)
+n_dep = length(Datalog.facts(dl_res, :depends_on))
+n_share = length(Datalog.facts(dl_res, :shares_prey)) ÷ 2
+println(&quot;Derived &quot;, n_dep, &quot; transitive depends_on pairs and &quot;, n_share, &quot; unordered shared-prey competitor pairs.&quot;)
+
+proof = explain_derivation(dl_res, :depends_on, :orca, :phytoplankton)
+println(&quot;\nMinimal-depth proof tree for depends_on(orca, phytoplankton) (depth = &quot;, Datalog.proof_depth(proof), &quot;):&quot;)
+println(proof)
+
+# Materialise derived relations onto a copy and inspect conservative provenance inheritance
+g_mat = copy(g)
+n_added_dep = materialize_datalog!(g_mat, dl_res, :depends_on)
+n_added_surv = materialize_datalog!(g_mat, dl_res, :surveyed_prey)
+
+p_dep_orca = edge_provenance(g_mat, :orca, :depends_on, :phytoplankton)
+p_dep_urchin = edge_provenance(g_mat, :sea_urchin, :depends_on, :kelp)
+p_surv_cod = edge_provenance(g_mat, :obs_12, :surveyed_prey, :herring)
+
+println(&quot;\nMaterialised &quot;, n_added_dep, &quot; :depends_on and &quot;, n_added_surv, &quot; :surveyed_prey edges (complete = &quot;, provenance_audit(g_mat).complete, &quot;).&quot;)
+println(&quot;  orca --depends_on--&gt; phytoplankton:    &quot;, p_dep_orca.grade, &quot; (&quot;, p_dep_orca.note, &quot;)&quot;)
+println(&quot;  sea_urchin --depends_on--&gt; kelp:       &quot;, p_dep_urchin.grade, &quot; (&quot;, p_dep_urchin.note, &quot;)&quot;)
+println(&quot;  obs_12 --surveyed_prey--&gt; herring:     &quot;, p_surv_cod.grade, &quot; (gap_class = &quot;, p_surv_cod.gap_class, &quot;)&quot;)</code></pre><pre><code class="nohighlight hljs">Derived 47 transitive depends_on pairs and 7 unordered shared-prey competitor pairs.
+
+Minimal-depth proof tree for depends_on(orca, phytoplankton) (depth = 3):
+depends_on(orca, phytoplankton) [rule 2]
+  depends_on(orca, herring) [rule 2]
+    depends_on(orca, grey_seal) [rule 1]
+      feeds_on(orca, grey_seal) [EDB]
+    depends_on(grey_seal, herring) [rule 1]
+      feeds_on(grey_seal, herring) [EDB]
+  depends_on(herring, phytoplankton) [rule 2]
+    depends_on(herring, zooplankton) [rule 1]
+      feeds_on(herring, zooplankton) [EDB]
+    depends_on(zooplankton, phytoplankton) [rule 1]
+      feeds_on(zooplankton, phytoplankton) [EDB]
+
+Materialised 47 :depends_on and 30 :surveyed_prey edges (complete = true).
+  orca --depends_on--&gt; phytoplankton:    expert_elicitation (Derived via stratified Datalog rule :depends_on (conservative weakest-premise grade across 4 premise(s)))
+  sea_urchin --depends_on--&gt; kelp:       proxy_taxon (Derived via stratified Datalog rule :depends_on (conservative weakest-premise grade across 1 premise(s)))
+  obs_12 --surveyed_prey--&gt; herring:     knowledge_gap (gap_class = observational_proxy)</code></pre><p>Notice how <code>materialize_datalog!</code> prevents silent epistemic inflation: <code>sea_urchin --depends_on--&gt; kelp</code> inherits <code>:proxy_taxon</code> from its single premise, <code>orca --depends_on--&gt; phytoplankton</code> inherits <code>:expert_elicitation</code> across its multi-hop chain, and <code>obs_12 --surveyed_prey--&gt; herring</code> drops conservatively to <code>:knowledge_gap</code> because it rests on an illustrative survey observation.</p><h2 id="6.-Exact-ProbLog-Trophic-Cascade-and-Conditional-DecisionAnalysis"><a class="docs-heading-anchor" href="#6.-Exact-ProbLog-Trophic-Cascade-and-Conditional-DecisionAnalysis">6. Exact ProbLog Trophic Cascade &amp; Conditional DecisionAnalysis</a><a id="6.-Exact-ProbLog-Trophic-Cascade-and-Conditional-DecisionAnalysis-1"></a><a class="docs-heading-anchor-permalink" href="#6.-Exact-ProbLog-Trophic-Cascade-and-Conditional-DecisionAnalysis" title="Permalink"></a></h2><p>Following Estes &amp; Palmisano (Estes and Palmisano 1974), we encode a stylised kelp-forest predator–grazer–producer cascade in exact <code>Rational{BigInt}</code> <code>ProbLog</code> arithmetic, comparing baseline conditioning against causal <code>do</code>-interventions. Crucially, the propositional failure probabilities, utility weights (<code>100</code> for <code>kelp_forest</code>, <code>30</code> for <code>healthy_reef</code>), intervention cost (<code>45</code>), and acoustic-survey operating characteristics below are <strong>illustrative parameters</strong>, not calibrated NE Atlantic fisheries estimates. Accordingly, all expected-utility rankings, EVPI, EVSI, and <code>ChanceGuardrail</code> shadow costs should be read strictly as <strong>conditional on this single rule-based model and illustrative parameterisation</strong>, rather than operational marine management advice.</p><pre><code class="language-julia hljs">kelp_cascade = ProbLog.parse_problog(
+    &quot;&quot;&quot;
+    2/5::orca_predation.
+    4/5::otters_present :- \\+orca_predation.
+    1/5::otters_present :- orca_predation.
+    17/20::urchins_present.
+    9/10::kelp_present.
+    7/10::mussels_present.
+
+    urchins_controlled :- otters_present.
+    urchin_barren :- urchins_present, \\+urchins_controlled.
+    kelp_forest :- kelp_present, \\+urchin_barren.
+    healthy_reef :- kelp_forest, mussels_present.
+    degraded_reef :- urchin_barren.
+
+    query(urchin_barren).
+    query(kelp_forest).
+    query(healthy_reef).
+    query(degraded_reef).
+    &quot;&quot;&quot;,
+)
+
+policy_cmp = compare_policy_scenarios(
+    kelp_cascade,
+    [
+        :baseline =&gt; nothing,
+        :do_reintroduce =&gt; [&quot;otters_present&quot; =&gt; true],
+        :do_remove =&gt; [&quot;otters_present&quot; =&gt; false],
+    ];
+    exact = true,
+)
+
+indicators = [&quot;urchin_barren&quot;, &quot;kelp_forest&quot;, &quot;healthy_reef&quot;, &quot;degraded_reef&quot;]
+md_table(
+    [&quot;Indicator&quot;, &quot;Baseline&quot;, &quot;do(Otters Present)&quot;, &quot;do(Otters Absent)&quot;],
+    [
+        [
+            ind,
+            policy_cmp[:baseline, ind],
+            policy_cmp[:do_reintroduce, ind],
+            policy_cmp[:do_remove, ind],
+        ] for ind in indicators
+    ];
+    digits = 4,
+)</code></pre><table><tr><th style="text-align: left">Indicator</th><th style="text-align: right">Baseline</th><th style="text-align: right">do(Otters Present)</th><th style="text-align: right">do(Otters Absent)</th></tr><tr><td style="text-align: left">urchin_barren</td><td style="text-align: right">187/500 (0.374)</td><td style="text-align: right">0/1 (0.0)</td><td style="text-align: right">17/20 (0.85)</td></tr><tr><td style="text-align: left">kelp_forest</td><td style="text-align: right">2817/5000 (0.5634)</td><td style="text-align: right">9/10 (0.9)</td><td style="text-align: right">27/200 (0.135)</td></tr><tr><td style="text-align: left">healthy_reef</td><td style="text-align: right">19719/50000 (0.3944)</td><td style="text-align: right">63/100 (0.63)</td><td style="text-align: right">189/2000 (0.0945)</td></tr><tr><td style="text-align: left">degraded_reef</td><td style="text-align: right">187/500 (0.374)</td><td style="text-align: right">0/1 (0.0)</td><td style="text-align: right">17/20 (0.85)</td></tr></table><p>Wiring this illustrative cascade into <code>DecisionAnalysis.jl</code> quantifies how sensitive policy choice is to the exogenous <code>orca_predation</code> state and to an illustrative Safe Minimum Standard <code>ChanceGuardrail</code> (<code>P(kelp_forest) &gt;= 1/2</code> in every state):</p><pre><code class="language-julia hljs">actions = [
+    :do_nothing =&gt; Pair{String, Bool}[],
+    :reintroduce_otters =&gt; [&quot;otters_present&quot; =&gt; true],
+]
+dp_marine = kg_decision_problem(
+    kelp_cascade,
+    actions,
+    [&quot;kelp_forest&quot; =&gt; 100, &quot;healthy_reef&quot; =&gt; 30];
+    exact = true,
+    states = [&quot;orca_predation&quot;],
+    action_costs = [:do_nothing =&gt; 0, :reintroduce_otters =&gt; 45],
+    baseline = :do_nothing,
+)
+meu_res = decide(dp_marine, MaxExpectedUtility())
+v_evpi = evpi(dp_marine)
+
+# Illustrative acoustic survey for orca predation: 85% sensitivity, 90% specificity
+exp_acoustic = Experiment(
+    Rational{BigInt}[
+        17 // 20 1 // 10;
+        3 // 20 9 // 10
+    ];
+    signals = [:orca_detected, :no_orca_detected],
+    states = dp_marine.payoff.states,
+)
+v_evsi = evsi(dp_marine, exp_acoustic)
+
+dp_kelp_prob = kg_decision_problem(
+    kelp_cascade,
+    actions,
+    [&quot;kelp_forest&quot; =&gt; 1];
+    exact = true,
+    states = [&quot;orca_predation&quot;],
+)
+guardrail = ChanceGuardrail(:kelp_floor, dp_kelp_prob.payoff, 1 // 2, 1 // 1)
+audit = guardrail_audit(dp_marine, [guardrail])
+
+md_table(
+    [&quot;Conditional Decision Quantity (Illustrative Priors)&quot;, &quot;Exact Rational Value&quot;],
+    [
+        [&quot;Unconstrained MEU action (model-conditional)&quot;, first_choice(meu_res)],
+        [&quot;Exact EVPI (resolve orca predation state)&quot;, v_evpi],
+        [&quot;Exact EVSI (acoustic survey, 85% sens / 90% spec)&quot;, v_evsi],
+        [&quot;Guardrail-compliant pure action (`P(kelp) &gt;= 0.5`)&quot;, audit.pure_action],
+        [&quot;Exact Safe Minimum Standard shadow cost&quot;, audit.shadow_cost_pure],
+    ],
+)</code></pre><table><tr><th style="text-align: left">Conditional Decision Quantity (Illustrative Priors)</th><th style="text-align: right">Exact Rational Value</th></tr><tr><td style="text-align: left">Unconstrained MEU action (model-conditional)</td><td style="text-align: right"><code>:do_nothing</code></td></tr><tr><td style="text-align: left">Exact EVPI (resolve orca predation state)</td><td style="text-align: right">7263/625 (11.621)</td></tr><tr><td style="text-align: left">Exact EVSI (acoustic survey, 85% sens / 90% spec)</td><td style="text-align: right">414423/50000 (8.288)</td></tr><tr><td style="text-align: left">Guardrail-compliant pure action (<code>P(kelp) &gt;= 0.5</code>)</td><td style="text-align: right"><code>:reintroduce_otters</code></td></tr><tr><td style="text-align: left">Exact Safe Minimum Standard shadow cost</td><td style="text-align: right">21357/5000 (4.271)</td></tr></table><pre><code class="language-julia hljs">ind_labels = [&quot;Urchin\nBarren&quot;, &quot;Kelp\nForest&quot;, &quot;Healthy\nReef&quot;, &quot;Degraded\nReef&quot;]
+p_base = [Float64(policy_cmp[:baseline, k]) for k in indicators]
+p_yes = [Float64(policy_cmp[:do_reintroduce, k]) for k in indicators]
+p_no = [Float64(policy_cmp[:do_remove, k]) for k in indicators]
+
+x_ind = collect(1:4)
+q1 = Plots.bar(
+    x_ind .- 0.25,
+    p_base;
+    bar_width = 0.23,
+    color = &quot;#64748B&quot;,
+    label = &quot;Baseline&quot;,
+    xticks = (x_ind, ind_labels),
+    ylims = (0.0, 1.18),
+    ylabel = &quot;Exact probability&quot;,
+    title = &quot;Illustrative ProbLog Cascade Outcomes&quot;,
+    legend = :top,
+    legend_columns = 3,
+)
+Plots.bar!(q1, x_ind, p_yes; bar_width = 0.23, color = &quot;#2E8B57&quot;, label = &quot;do(Otters +)&quot;)
+Plots.bar!(q1, x_ind .+ 0.25, p_no; bar_width = 0.23, color = &quot;#C0392B&quot;, label = &quot;do(Otters -)&quot;)
+
+p_state = Float64.(probabilities(dp_marine.belief))
+eu_do_nothing = sum(p_state[j] * Float64(dp_marine.payoff.Q[1, j]) for j in eachindex(p_state))
+eu_reintro = sum(p_state[j] * Float64(dp_marine.payoff.Q[2, j]) for j in eachindex(p_state))
+dec_labels = [&quot;EU:\nBaseline&quot;, &quot;EU:\nReintro.&quot;, &quot;Exact\nEVPI&quot;, &quot;Acoustic\nEVSI&quot;, &quot;SMS\nShadow&quot;]
+dec_vals = [eu_do_nothing, eu_reintro, Float64(v_evpi), Float64(v_evsi), Float64(audit.shadow_cost_pure)]
+dec_cols = [&quot;#4A6FA5&quot;, &quot;#2E8B57&quot;, &quot;#D97706&quot;, &quot;#0D9488&quot;, &quot;#C0392B&quot;]
+x2 = collect(1:length(dec_labels))
+
+q2 = Plots.bar(
+    x2,
+    dec_vals;
+    bar_width = 0.62,
+    color = dec_cols,
+    legend = false,
+    xticks = (x2, dec_labels),
+    xlims = (0.4, 5.6),
+    ylabel = &quot;Illustrative utility units&quot;,
+    title = &quot;Conditional Value, VOI &amp; Guardrail Cost&quot;,
+    ylims = (0, maximum(dec_vals) * 1.22),
+)
+for (idx, val) in enumerate(dec_vals)
+    Plots.annotate!(q2, idx, val + maximum(dec_vals) * 0.03, Plots.text(string(round(val; digits = 2)), 8, :center, &quot;#1A202C&quot;))
+end
+
+fig2 = Plots.plot(
+    q1,
+    q2;
+    layout = (1, 2),
+    size = (960, 440),
+    left_margin = 7Plots.mm,
+    right_margin = 5Plots.mm,
+    bottom_margin = 8Plots.mm,
+    top_margin = 5Plots.mm,
+)
+png_figure(fig2)</code></pre><p><img src="../01_marine_food_web_knowledge_graph_files/figure-commonmark/fig-marine-cascade-decision-output-1.png" alt/></p><p>Figure 3: Left: exact ProbLog indicator probabilities across baseline, <code>do(otters_present = true)</code>, and <code>do(otters_present = false)</code> under illustrative cascade priors. Right: model-conditional expected utility by action alongside exact EVPI, acoustic-survey EVSI, and Safe Minimum Standard shadow cost in illustrative utility units.</p><h2 id="7.-Zero-Dependency-Semantic-Web-and-Per-Entry-PROV-O-Export"><a class="docs-heading-anchor" href="#7.-Zero-Dependency-Semantic-Web-and-Per-Entry-PROV-O-Export">7. Zero-Dependency Semantic Web &amp; Per-Entry PROV-O Export</a><a id="7.-Zero-Dependency-Semantic-Web-and-Per-Entry-PROV-O-Export-1"></a><a class="docs-heading-anchor-permalink" href="#7.-Zero-Dependency-Semantic-Web-and-Per-Entry-PROV-O-Export" title="Permalink"></a></h2><p>The full knowledge graph, its <code>ModelProvenance</code> ledgers, and every per-entity and per-edge <code>EntryProvenance</code> annotation serialise directly to standards-compliant W3C Turtle, PROV-O, and GraphViz DOT with zero external RDF or GraphViz binary dependencies:</p><pre><code class="language-julia hljs">ttl = export_turtle(g)
+prov = export_prov_o(g)
+dot = to_dot(g; relations = [:feeds_on], title = &quot;NE Atlantic Marine Food Web&quot;)
+
+println(&quot;Turtle export:  &quot;, length(split(ttl, &#39;\n&#39;)), &quot; lines (&quot;, length(ttl), &quot; bytes)&quot;)
+println(&quot;PROV-O export:  &quot;, length(split(prov, &#39;\n&#39;)), &quot; lines (&quot;, length(prov), &quot; bytes)&quot;)
+println(&quot;GraphViz DOT:   &quot;, length(split(dot, &#39;\n&#39;)), &quot; lines (&quot;, length(dot), &quot; bytes)\n&quot;)
+
+# Extract per-entry PROV-O blocks for :atlantic_cod and :obs_1
+prov_lines = split(prov, &#39;\n&#39;)
+for anchor in [&quot;ekg:atlantic_cod a prov:Entity&quot;, &quot;ekg:obs_1 a prov:Entity&quot;]
+    idx = findfirst(l -&gt; startswith(l, anchor), prov_lines)
+    if idx !== nothing
+        println(&quot;Per-entry PROV-O excerpt (&quot;, anchor, &quot;):&quot;)
+        for line in prov_lines[idx:min(idx + 12, length(prov_lines))]
+            println(&quot;  &quot;, line)
+        end
+    end
+end</code></pre><pre><code class="nohighlight hljs">Turtle export:  1585 lines (69695 bytes)
+PROV-O export:  2281 lines (111609 bytes)
+GraphViz DOT:   40 lines (2546 bytes)
+
+Per-entry PROV-O excerpt (ekg:atlantic_cod a prov:Entity):
+  ekg:atlantic_cod a prov:Entity ;
+      rdfs:label &quot;Atlantic Cod&quot; ;
+      prov:wasDerivedFrom ekg:prov_entity_atlantic_cod ;
+      eco:evidenceGrade &quot;empirical&quot; ;
+      eco:uncertaintyAxis &quot;epistemic&quot; ;
+      eco:citationKey &quot;NEAtlanticMarineTaxonomy&quot; ;
+      eco:source &quot;NE Atlantic coastal marine fauna and flora reference traits&quot; ;
+      eco:note &quot;Representative NE Atlantic taxon identity, habitat affinity, and typical adult size&quot; .
+  
+  ekg:prov_entity_atlantic_cod a prov:Entity, eco:EntryProvenance ;
+      eco:evidenceGrade &quot;empirical&quot; ;
+      eco:uncertaintyAxis &quot;epistemic&quot; ;
+      eco:citationKey &quot;NEAtlanticMarineTaxonomy&quot; ;
+Per-entry PROV-O excerpt (ekg:obs_1 a prov:Entity):
+  ekg:obs_1 a prov:Entity ;
+      rdfs:label &quot;obs_1&quot; ;
+      prov:wasDerivedFrom ekg:prov_entity_obs_1 ;
+      eco:evidenceGrade &quot;knowledge_gap&quot; ;
+      eco:uncertaintyAxis &quot;mixed&quot; ;
+      eco:gapClass &quot;observational_proxy&quot; ;
+      eco:citationKey &quot;IllustrativeMarineSurvey&quot; ;
+      eco:source &quot;Illustrative synthetic Scottish east-coast survey table&quot; ;
+      eco:note &quot;Illustrative synthetic placeholder counts for St Andrews, Arbroath, Bell Rock, and Crail pending empirical field survey ingestion&quot; .
+  
+  ekg:prov_entity_obs_1 a prov:Entity, eco:EntryProvenance ;
+      eco:evidenceGrade &quot;knowledge_gap&quot; ;
+      eco:uncertaintyAxis &quot;mixed&quot; ;</code></pre><h2 id="8.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation"><a class="docs-heading-anchor" href="#8.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation">8. Limitations of This Model Class &amp; Open-Set Multi-Model Triangulation</a><a id="8.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation-1"></a><a class="docs-heading-anchor-permalink" href="#8.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation" title="Permalink"></a></h2><p>A typed knowledge graph paired with Datalog and propositional ProbLog excels at data-contract enforcement, qualitative pathway auditing, and transparent causal bookkeeping, yet it necessarily leaves out key ecological mechanisms that govern real northeastern Atlantic coastal ecosystems:</p><ul><li><strong>Continuous biomass and size-structured dynamics:</strong> binary <code>:feeds_on</code> links collapse ontogenetic diet shifts (e.g. juvenile vs. adult <em>Gadus morhua</em> predation) and biomass pools into presence/absence relations.</li><li><strong>Nonlinear predator–prey functional responses:</strong> Type II/III handling times, interference competition, and kelp-urchin alternative stable states (hysteresis and tipping thresholds) cannot be captured by acyclic propositional ProbLog rules alone.</li><li><strong>Recruitment stochasticity and environmental forcing:</strong> inter-annual planktonic variability, ocean warming, and storm-driven kelp dislodgement introduce demographic and environmental variance absent from static binary graphs.</li><li><strong>Spatial dispersal and metapopulation connectivity:</strong> larval transport across the North Sea and haul-out movements of grey seals and killer whales violate the closed four-site unit boundary recorded in the graph’s <code>CommitmentLedger</code> (Newman and Peres-Neto 2026).</li><li><strong>Fishery effort feedbacks:</strong> fleet reallocation, quota compliance, and trophic down-fishing create dynamic human–natural feedbacks omitted from static policy actions.</li></ul><p>In an open-set multi-model workflow within the <code>ecorecipes</code> ecosystem, this knowledge graph should therefore serve as an <strong>auditable structural layer and screening gate</strong>, triangulated against complementary dynamical and decision-theoretic packages:</p><ul><li><code>FoodWebDynamics.jl</code> for continuous bioenergetic allometric trophic-network ODEs and functional-response sensitivity;</li><li><code>MatrixCommunityModels.jl</code> for linearised press-perturbation and community-matrix stability analysis;</li><li><code>PopulationViability.jl</code> for stochastic extinction-risk trajectories of focal species such as Vulnerable <em>Gadus morhua</em>;</li><li><code>DynamicalResilience.jl</code> for tipping-point, basin-of-attraction, and early-warning indicators across kelp-forest versus urchin-barren regimes; and</li><li><code>AdaptiveManagement.jl</code> for sequential closed-loop learning and dynamic fisheries control as empirical survey data replace the current <code>:knowledge_gap</code> placeholders.</li></ul><h2 id="References"><a class="docs-heading-anchor" href="#References">References</a><a id="References-1"></a><a class="docs-heading-anchor-permalink" href="#References" title="Permalink"></a></h2><ul><li>Abiteboul, Serge, Richard Hull, and Victor Vianu. 1995. <em>Foundations of Databases</em>. Addison-Wesley.</li></ul><ul><li>De Raedt, Luc, Angelika Kimmig, and Hannu Toivonen. 2007. “ProbLog: A Probabilistic Prolog and Its Application in Link Discovery.” <em>Proceedings of the 20th International Joint Conference on Artificial Intelligence (IJCAI)</em>, 2468–73.</li></ul><ul><li>Estes, James A., and John F. Palmisano. 1974. “Sea Otters: Their Role in Structuring Nearshore Communities.” <em>Science</em> 185 (4156): 1058–60. <a href="https://doi.org/10.1126/science.185.4156.1058">https://doi.org/10.1126/science.185.4156.1058</a>.</li></ul><ul><li>Newman, Erica A., and Pedro R. Peres-Neto. 2026. “Essentially Contested Concepts in Ecology.” <em>Ecological Monographs</em>, ahead of print. <a href="https://doi.org/10.1002/ecm.70098">https://doi.org/10.1002/ecm.70098</a>.</li></ul></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../../guide/">« User Guide</a><a class="docs-footer-nextpage" href="../02_uk_ash_dieback_knowledge_graph/">UK Ash Dieback Knowledge Graph: Disease Triage and Conditional Policy Analysis »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Thursday 10 December 2026 03:44">Thursday 10 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>

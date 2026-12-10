@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Marram Grass Coastal Dune Adaptation &amp; TA5 Biosafety Governance Knowledge Graph · EcologicalKnowledgeGraphs.jl</title><meta name="title" content="Marram Grass Coastal Dune Adaptation &amp; TA5 Biosafety Governance Knowledge Graph · EcologicalKnowledgeGraphs.jl"/><meta property="og:title" content="Marram Grass Coastal Dune Adaptation &amp; TA5 Biosafety Governance Knowledge Graph · EcologicalKnowledgeGraphs.jl"/><meta property="twitter:title" content="Marram Grass Coastal Dune Adaptation &amp; TA5 Biosafety Governance Knowledge Graph · EcologicalKnowledgeGraphs.jl"/><meta name="description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="og:description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="twitter:description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="og:url" content="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/10_marram_dune_and_biosafety_kg/"/><meta property="twitter:url" content="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/10_marram_dune_and_biosafety_kg/"/><link rel="canonical" href="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/10_marram_dune_and_biosafety_kg/"/><script data-outdated-warner src="../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../assets/documenter.js"></script><script src="../../search_index.js"></script><script src="../../siteinfo.js"></script><script src="../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href="../../">EcologicalKnowledgeGraphs.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../">Home</a></li><li><a class="tocitem" href="../../guide/">User Guide</a></li><li><span class="tocitem">Vignettes</span><ul><li><a class="tocitem" href="../01_marine_food_web_knowledge_graph/">Northeastern Atlantic Marine Food Web Knowledge Graph</a></li><li><a class="tocitem" href="../02_uk_ash_dieback_knowledge_graph/">UK Ash Dieback Knowledge Graph: Disease Triage and Conditional Policy Analysis</a></li><li><a class="tocitem" href="../03_rocky_shore_intertidal_bbnet_kg/">Rocky Shore Intertidal Community Knowledge Graph: Five-Paradigm Triangulation</a></li><li><a class="tocitem" href="../04_mpa_socioecological_bbnet_kg/">Marine Protected Area Socio-Ecological Network Knowledge Graph</a></li><li><a class="tocitem" href="../05_oak_woodland_immunity_and_rnai_kg/">UK Oak Woodland Immunity &amp; RNAi Off-Target Screening Knowledge Graph</a></li><li><a class="tocitem" href="../06_flowering_time_and_seed_priming_kg/">Tree Flowering-Time Regulatory Network &amp; Seed-Priming Knowledge Graph</a></li><li><a class="tocitem" href="../07_shield_amphibian_holobiont_kg/">SHIELD Amphibian Skin-Holobiont &amp; Chytrid Biosafety Knowledge Graph</a></li><li><a class="tocitem" href="../08_pollinator_multistressor_and_spillover_kg/">UK Pollinator Multi-Stressor, Viral Spillover &amp; Immunity Knowledge Graph</a></li><li><a class="tocitem" href="../09_futuremoss_peatland_sphagnum_kg/">FutureMoss Peatland Sphagnum Drought Resilience &amp; Carbon Knowledge Graph</a></li><li class="is-active"><a class="tocitem" href>Marram Grass Coastal Dune Adaptation &amp; TA5 Biosafety Governance Knowledge Graph</a><ul class="internal"><li><a class="tocitem" href="#1.-Loading-the-Marram-Dune-and-TA5-KG-and-Per-Entry-Provenance-Audit"><span>1. Loading the Marram Dune &amp; TA5 KG &amp; Per-Entry Provenance Audit</span></a></li><li><a class="tocitem" href="#2.-SHACL-Contract-Validation,-Trait-Asymmetry-and-TA5-Datalog-Governance-Gates"><span>2. SHACL Contract Validation, Trait Asymmetry &amp; TA5 Datalog Governance Gates</span></a></li><li><a class="tocitem" href="#3.-Exact-ProbLog-Coastal-Protection-vs.-TA5-Biosafety-Trade-Off-and-Conditional-VOI"><span>3. Exact ProbLog Coastal Protection vs. TA5 Biosafety Trade-Off &amp; Conditional VOI</span></a></li><li><a class="tocitem" href="#4.-Per-Entry-W3C-PROV-O-Export"><span>4. Per-Entry W3C PROV-O Export</span></a></li><li><a class="tocitem" href="#5.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation"><span>5. Limitations of This Model Class &amp; Open-Set Multi-Model Triangulation</span></a></li><li><a class="tocitem" href="#References"><span>References</span></a></li></ul></li></ul></li><li><a class="tocitem" href="../../api/">API Reference</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Vignettes</a></li><li class="is-active"><a href>Marram Grass Coastal Dune Adaptation &amp; TA5 Biosafety Governance Knowledge Graph</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Marram Grass Coastal Dune Adaptation &amp; TA5 Biosafety Governance Knowledge Graph</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/ecorecipes/EcologicalKnowledgeGraphs.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/ecorecipes/EcologicalKnowledgeGraphs.jl/blob/main/docs/src/vignettes/10_marram_dune_and_biosafety_kg.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="Marram-Grass-Coastal-Dune-Adaptation-and-TA5-Biosafety-Governance-Knowledge-Graph"><a class="docs-heading-anchor" href="#Marram-Grass-Coastal-Dune-Adaptation-and-TA5-Biosafety-Governance-Knowledge-Graph">Marram Grass Coastal Dune Adaptation &amp; TA5 Biosafety Governance Knowledge Graph</a><a id="Marram-Grass-Coastal-Dune-Adaptation-and-TA5-Biosafety-Governance-Knowledge-Graph-1"></a><a class="docs-heading-anchor-permalink" href="#Marram-Grass-Coastal-Dune-Adaptation-and-TA5-Biosafety-Governance-Knowledge-Graph" title="Permalink"></a></h1><p>Simon Frost</p><ul><li><a href="#1-loading-the-marram-dune--ta5-kg--per-entry-provenance-audit">1. Loading the Marram Dune &amp; TA5 KG &amp; Per-Entry Provenance Audit</a></li><li><a href="#2-shacl-contract-validation-trait-asymmetry--ta5-datalog-governance-gates">2. SHACL Contract Validation, Trait Asymmetry &amp; TA5 Datalog Governance Gates</a></li><li><a href="#3-exact-problog-coastal-protection-vs-ta5-biosafety-trade-off--conditional-voi">3. Exact ProbLog Coastal Protection vs. TA5 Biosafety Trade-Off &amp; Conditional VOI</a></li><li><a href="#4-per-entry-w3c-prov-o-export">4. Per-Entry W3C PROV-O Export</a></li><li><a href="#5-limitations-of-this-model-class--open-set-multi-model-triangulation">5. Limitations of This Model Class &amp; Open-Set Multi-Model Triangulation</a></li></ul><blockquote><p><strong>Scope and Epistemic Status.</strong> This vignette analyses a single structured conceptual, Datalog, and propositional ProbLog biosafety-screening model built around <code>marram_dune_kg()</code>. It is <strong>not</strong> a coastal engineering flood-defence design, an aeolian sediment-transport simulation, or a statutory GMO/biosecurity risk assessment. Per-entry <code>ModelProvenance</code> annotations separate curated ecological trait, ENVO coastal-zonation, UK NNR site-location, and <strong>IUCN GISD / sPlotOpen</strong> native-versus-invasive biogeographic records (<strong>44 of 84 entries, 52.4% <code>:empirical</code></strong> from <strong>TRY v5</strong> (Kattge et al. 2020), <strong>LEDA Traitbase</strong> (Kleyer et al. 2008), <strong>sPlotOpen</strong> (Sabatini et al. 2021), and <strong>ENVO</strong> (Buttigieg et al. 2013)) and European coastal dune phytosociology stabilisation syntheses (<strong>11 of 84 entries, 13.1% <code>:meta_analysis</code></strong>) from illustrative UK site species-presence placeholders (<code>gap_class = :observational_proxy</code>), hypothetical ARIA TA1 <em>ResilientCoastlines</em> / <em>Sheffield Marram Grass</em> and <strong>TA5</strong> geographic-containment test proposals (<code>gap_class = :governance_value_frame</code>), and uncalibrated ProbLog coastal-protection / invasion-hazard priors (<strong>29 of 84 entries, 34.5% <code>:knowledge_gap</code></strong>).</p></blockquote><p>European marram grass (<em>Ammophila arenaria</em>) is a classic dual-context ecosystem engineer. Across its native UK and North Sea Atlantic range, its ability to tolerate up to 100 cm yr⁻¹ of vertical wind-blown sand burial and spread clonally at ~2.5 m yr⁻¹ builds resilient mobile foredunes that buffer coastal communities from extreme storm surges (Kattge et al. 2020; Kleyer et al. 2008). Outside Europe — notably along the US Pacific Northwest, southeastern Australia, and New Zealand — those exact same traits make <em>A. arenaria</em> a destructive invasive species that steepens foredunes and displaces native coastal flora and beach-nesting wildlife (Sabatini et al. 2021). Moreover, within European dunes <em>A. arenaria</em> naturally hybridises with wood small-reed (<em>Calamagrostis epigejos</em>) to form sterile hybrid <em>× Calammophila baltica</em>, underscoring why any adapted-marram proposal requires explicit biogeographic and gene-flow containment under public ARIA TA1 <em>ResilientCoastlines</em> and TA5 risk-governance concepts.</p><p>This standalone vignette focuses exclusively on <code>marram_dune_kg()</code> and demonstrates:</p><ol><li><strong>Per-entry provenance auditing</strong> distinguishing <code>:empirical</code>  TRY/LEDA/sPlotOpen/ENVO records and <code>:meta_analysis</code> phytosociology  links from <code>:observational_proxy</code> site surveys and  <code>:governance_value_frame</code> TA5 test proposals;</li><li><strong>SHACL-style contract validation (<code>require_provenance = true</code>)</strong>  enforcing that every <code>:DeploymentProposal</code> declares exactly one  species and one target jurisdiction;</li><li><strong>Stratified <code>Datalog.jl</code> foredune-engineering and TA5  geographic-containment gate reasoning</strong> (<code>marram_biosafety_rules</code>,  <code>explain_derivation</code>, <code>materialize_datalog!</code>; (Abiteboul et al.  1995)), automatically blocking clonal-spread enhancements in IUCN  GISD invasive jurisdictions whilst clearing native Atlantic/North  Sea trials;</li><li><strong>Exact <code>Rational{BigInt}</code> <code>ProbLog.jl</code> flood-protection  vs. invasion-hazard trade-offs and storm-surge sensitivity sweeps</strong>  (<code>marram_dune_problog</code>; (De Raedt et al. 2007)) wired into  model-conditional <code>DecisionAnalysis.jl</code> <code>evpi</code>, <code>evsi</code>, and the hard  5% TA5 <code>ChanceGuardrail</code>; and</li><li><strong>Per-entry W3C PROV-O export</strong> and an explicit audit of  coastal-hydrodynamic, introgression-genetic, and  stakeholder-governance mechanisms omitted by static graphs.</li></ol><h2 id="1.-Loading-the-Marram-Dune-and-TA5-KG-and-Per-Entry-Provenance-Audit"><a class="docs-heading-anchor" href="#1.-Loading-the-Marram-Dune-and-TA5-KG-and-Per-Entry-Provenance-Audit">1. Loading the Marram Dune &amp; TA5 KG &amp; Per-Entry Provenance Audit</a><a id="1.-Loading-the-Marram-Dune-and-TA5-KG-and-Per-Entry-Provenance-Audit-1"></a><a class="docs-heading-anchor-permalink" href="#1.-Loading-the-Marram-Dune-and-TA5-KG-and-Per-Entry-Provenance-Audit" title="Permalink"></a></h2><pre><code class="language-julia hljs">using Datalog: Datalog
+using DecisionAnalysis: ChanceGuardrail, Experiment, MaxExpectedUtility, decide, evpi,
+    evsi, first_choice, guardrail_audit
+using EcologicalKnowledgeGraphs
+using ProbLog: ProbLog
+
+g_mr, vs_mr = marram_dune_kg()
+sm = graph_summary(g_mr)
+prov_audit = assert_complete_provenance(g_mr)
+
+md_table(
+    [&quot;Entity Class&quot;, &quot;Count&quot;, &quot;Summary&quot;],
+    [
+        [&quot;:DunePlant&quot;, sm.entity_counts[:DunePlant], &quot;6 coastal plants (*A. arenaria*, *E. juncea*, *L. arenarius*, *F. rubra*, *C. arenaria*, *C. maritima*)&quot;],
+        [&quot;:DuneZone&quot;, sm.entity_counts[:DuneZone], &quot;5 ENVO coastal dune zones (embryo dune through humid dune slack)&quot;],
+        [&quot;:CoastalSite&quot;, sm.entity_counts[:CoastalSite], &quot;4 UK dune NNR sites (Sefton Coast, Braunton Burrows, Newborough Warren, Culbin Sands)&quot;],
+        [&quot;:Jurisdiction&quot;, sm.entity_counts[:Jurisdiction], &quot;5 IUCN GISD regions (2 native European vs. 3 invasive overseas containment zones)&quot;],
+        [&quot;:DeploymentProposal&quot;, sm.entity_counts[:DeploymentProposal], &quot;4 hypothetical TA5 governance test proposals (2 native-range, 2 off-range)&quot;],
+    ],
+)</code></pre><table><tr><th style="text-align: left">Entity Class</th><th style="text-align: right">Count</th><th style="text-align: right">Summary</th></tr><tr><td style="text-align: left">:DunePlant</td><td style="text-align: right">6</td><td style="text-align: right">6 coastal plants (<em>A. arenaria</em>, <em>E. juncea</em>, <em>L. arenarius</em>, <em>F. rubra</em>, <em>C. arenaria</em>, <em>C. maritima</em>)</td></tr><tr><td style="text-align: left">:DuneZone</td><td style="text-align: right">5</td><td style="text-align: right">5 ENVO coastal dune zones (embryo dune through humid dune slack)</td></tr><tr><td style="text-align: left">:CoastalSite</td><td style="text-align: right">4</td><td style="text-align: right">4 UK dune NNR sites (Sefton Coast, Braunton Burrows, Newborough Warren, Culbin Sands)</td></tr><tr><td style="text-align: left">:Jurisdiction</td><td style="text-align: right">5</td><td style="text-align: right">5 IUCN GISD regions (2 native European vs. 3 invasive overseas containment zones)</td></tr><tr><td style="text-align: left">:DeploymentProposal</td><td style="text-align: right">4</td><td style="text-align: right">4 hypothetical TA5 governance test proposals (2 native-range, 2 off-range)</td></tr></table><p>Auditing every entity and directed edge confirms 100% attribution (<code>complete = true</code>) and separates published trait/biogeographic facts from illustrative NVC site placeholders and synthetic governance test cases:</p><pre><code class="language-julia hljs">println(prov_audit)
+provenance_audit_table(g_mr)</code></pre><pre><code class="nohighlight hljs">ProvenanceAudit(:marram_dune_ta1, entities=24/24, edges=60/60, complete=true)</code></pre><table><tr><th style="text-align: left">Evidence Grade</th><th style="text-align: right">Entities</th><th style="text-align: right">Edges</th><th style="text-align: right">Total Entries</th><th style="text-align: right">Share (%)</th></tr><tr><td style="text-align: left"><code>:empirical</code></td><td style="text-align: right">20</td><td style="text-align: right">24</td><td style="text-align: right">44</td><td style="text-align: right">52.4%</td></tr><tr><td style="text-align: left"><code>:meta_analysis</code></td><td style="text-align: right">0</td><td style="text-align: right">11</td><td style="text-align: right">11</td><td style="text-align: right">13.1%</td></tr><tr><td style="text-align: left"><code>:proxy_taxon</code></td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">0.0%</td></tr><tr><td style="text-align: left"><code>:expert_elicitation</code></td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">0.0%</td></tr><tr><td style="text-align: left"><code>:knowledge_gap</code></td><td style="text-align: right">4</td><td style="text-align: right">25</td><td style="text-align: right">29</td><td style="text-align: right">34.5%</td></tr><tr><td style="text-align: left"><strong>Total (attributed)</strong></td><td style="text-align: right">24/24</td><td style="text-align: right">60/60</td><td style="text-align: right">84/84</td><td style="text-align: right">100.0% (<code>complete = true</code>)</td></tr></table><pre><code class="language-julia hljs">png_figure(provenance_breakdown_plot(g_mr; title = &quot;Marram Grass Dune &amp; TA5 KG: Per-Entry Provenance&quot;))</code></pre><p><img src="../10_marram_dune_and_biosafety_kg_files/figure-commonmark/fig-marram-provenance-output-1.png" alt/></p><p>Figure 1: Per-entry <code>ModelProvenance</code> evidence-grade breakdown for <code>marram_dune_kg()</code> across all 24 entities and 60 directed edges (84 entries total). Curated TRY/LEDA traits, ENVO zones, UK NNR locations, and IUCN GISD/sPlotOpen range records are <code>:empirical</code> (44/84), European phytosociology stabilisation roles are <code>:meta_analysis</code> (11/84), and illustrative site occurrence links plus hypothetical TA5 test proposals carry <code>:knowledge_gap</code> (29/84).</p><p>Inspecting concrete entries via <code>entity_provenance</code> and <code>edge_provenance</code> highlights both knowledge-gap classes (<code>:observational_proxy</code> and <code>:governance_value_frame</code>) alongside empirical and meta-analytic records:</p><pre><code class="language-julia hljs">spot_mr = [
+    (&quot;Entity `:ammophila_arenaria`&quot;, entity_provenance(g_mr, :ammophila_arenaria)),
+    (&quot;Edge `ammophila_arenaria --invasive_in--&gt; us_pacific_nw`&quot;, edge_provenance(g_mr, :ammophila_arenaria, :invasive_in, :us_pacific_nw)),
+    (&quot;Edge `ammophila_arenaria --stabilises_zone--&gt; foredune`&quot;, edge_provenance(g_mr, :ammophila_arenaria, :stabilises_zone, :foredune)),
+    (&quot;Edge `ammophila_arenaria --occurs_at_coastal_site--&gt; sefton_coast`&quot;, edge_provenance(g_mr, :ammophila_arenaria, :occurs_at_coastal_site, :sefton_coast)),
+    (&quot;Entity `:pacific_nw_clonal_release`&quot;, entity_provenance(g_mr, :pacific_nw_clonal_release)),
+    (&quot;Edge `uk_foredune_adaptation --targets_jurisdiction--&gt; uk_atlantic`&quot;, edge_provenance(g_mr, :uk_foredune_adaptation, :targets_jurisdiction, :uk_atlantic)),
+]
+
+md_table(
+    [&quot;Graph Entry&quot;, &quot;Grade&quot;, &quot;Gap Class&quot;, &quot;Citation Key&quot;, &quot;Source Summary&quot;],
+    [[lbl, p.grade, p.gap_class, p.citation_key, p.source] for (lbl, p) in spot_mr],
+)</code></pre><table><tr><th style="text-align: left">Graph Entry</th><th style="text-align: right">Grade</th><th style="text-align: right">Gap Class</th><th style="text-align: right">Citation Key</th><th style="text-align: right">Source Summary</th></tr><tr><td style="text-align: left">Entity <code>:ammophila_arenaria</code></td><td style="text-align: right"><code>:empirical</code></td><td style="text-align: right">—</td><td style="text-align: right">KattgeEtAl2020</td><td style="text-align: right">TRY v5, LEDA Traitbase &amp; PLANTATT (Kattge et al. 2020; Kleyer et al. 2008)</td></tr><tr><td style="text-align: left">Edge <code>ammophila_arenaria --invasive_in--&gt; us_pacific_nw</code></td><td style="text-align: right"><code>:empirical</code></td><td style="text-align: right">—</td><td style="text-align: right">SabatiniEtAl2021</td><td style="text-align: right">IUCN GISD &amp; sPlotOpen global coastal distribution records</td></tr><tr><td style="text-align: left">Edge <code>ammophila_arenaria --stabilises_zone--&gt; foredune</code></td><td style="text-align: right"><code>:meta_analysis</code></td><td style="text-align: right">—</td><td style="text-align: right">KleyerEtAl2008</td><td style="text-align: right">LEDA Traitbase &amp; European coastal dune phytosociology</td></tr><tr><td style="text-align: left">Edge <code>ammophila_arenaria --occurs_at_coastal_site--&gt; sefton_coast</code></td><td style="text-align: right"><code>:knowledge_gap</code></td><td style="text-align: right"><code>:observational_proxy</code></td><td style="text-align: right">IllustrativeDuneSurveys</td><td style="text-align: right">Illustrative UK coastal dune species presence matrix</td></tr><tr><td style="text-align: left">Entity <code>:pacific_nw_clonal_release</code></td><td style="text-align: right"><code>:knowledge_gap</code></td><td style="text-align: right"><code>:governance_value_frame</code></td><td style="text-align: right">IllustrativeTA5Governance</td><td style="text-align: right">Hypothetical TA5 deployment governance test proposals</td></tr><tr><td style="text-align: left">Edge <code>uk_foredune_adaptation --targets_jurisdiction--&gt; uk_atlantic</code></td><td style="text-align: right"><code>:knowledge_gap</code></td><td style="text-align: right"><code>:governance_value_frame</code></td><td style="text-align: right">IllustrativeTA5Governance</td><td style="text-align: right">Hypothetical TA5 deployment governance test proposals</td></tr></table><h2 id="2.-SHACL-Contract-Validation,-Trait-Asymmetry-and-TA5-Datalog-Governance-Gates"><a class="docs-heading-anchor" href="#2.-SHACL-Contract-Validation,-Trait-Asymmetry-and-TA5-Datalog-Governance-Gates">2. SHACL Contract Validation, Trait Asymmetry &amp; TA5 Datalog Governance Gates</a><a id="2.-SHACL-Contract-Validation,-Trait-Asymmetry-and-TA5-Datalog-Governance-Gates-1"></a><a class="docs-heading-anchor-permalink" href="#2.-SHACL-Contract-Validation,-Trait-Asymmetry-and-TA5-Datalog-Governance-Gates" title="Permalink"></a></h2><p>The strict <code>ValidationSchema</code> for <code>marram_dune_kg()</code> enforces that every <code>:DunePlant</code> links to stabilised zones and native jurisdictions, every <code>:DeploymentProposal</code> declares <em>exactly one</em> proposed species and <em>exactly one</em> target jurisdiction, and every entry carries provenance (<code>require_provenance = true</code>):</p><pre><code class="language-julia hljs">println(&quot;Baseline Marram Dune KG conforms (schema + provenance): &quot;, validate_graph(g_mr, vs_mr).conforms)
+
+g_bad = copy(g_mr)
+add_entity!(
+    g_bad,
+    :unscreened_release,
+    :DeploymentProposal;
+    label = &quot;Unattributed Undocumented Release&quot;,
+    properties = (enhances_clonal_spread = true,),
+)
+rep_bad = validate_graph(g_bad, vs_mr)
+println(&quot;With unattributed proposal lacking species/jurisdiction — conforms: &quot;, rep_bad.conforms, &quot; (&quot;, length(rep_bad.violations), &quot; violations):&quot;)
+for v in rep_bad.violations
+    println(&quot;  - [&quot;, v.constraint_name, &quot;] &quot;, v.message)
+end</code></pre><pre><code class="nohighlight hljs">Baseline Marram Dune KG conforms (schema + provenance): true
+With unattributed proposal lacking species/jurisdiction — conforms: false (3 violations):
+  - [proposes_species] Entity :unscreened_release has 0 :proposes_species link(s), fewer than min_count = 1
+  - [targets_jurisdiction] Entity :unscreened_release has 0 :targets_jurisdiction link(s), fewer than min_count = 1
+  - [provenance] Entity :unscreened_release is missing required EntryProvenance</code></pre><p>Comparing all six coastal dune plants across <strong>TRY v5</strong> / <strong>LEDA</strong> traits and <strong>IUCN GISD</strong> biogeographic status reveals why <em>Ammophila arenaria</em> is uniquely potent as a UK foredune engineer and uniquely hazardous outside Europe:</p><pre><code class="language-julia hljs">plants_sorted = sort(
+    entities(g_mr; kind = :DunePlant);
+    by = e -&gt; Float64(e.properties[:burial_tolerance_cm_yr]),
+    rev = true,
+)
+
+md_table(
+    [&quot;Coastal Species&quot;, &quot;Latin Name&quot;, &quot;Burial Tol. (cm/yr)&quot;, &quot;Clonal Spread (m/yr)&quot;, &quot;SLA (mm²/mg)&quot;, &quot;Native Regions&quot;, &quot;Invasive Regions&quot;],
+    [
+        [
+            e.label,
+            &quot;*&quot; * e.properties[:latin_name] * &quot;*&quot;,
+            e.properties[:burial_tolerance_cm_yr],
+            e.properties[:clonal_spread_m_yr],
+            e.properties[:sla_mm2_mg],
+            length(neighbors(g_mr, e.id, :native_in)),
+            length(neighbors(g_mr, e.id, :invasive_in)),
+        ] for e in plants_sorted
+    ];
+    digits = 1,
+)</code></pre><table><tr><th style="text-align: left">Coastal Species</th><th style="text-align: right">Latin Name</th><th style="text-align: right">Burial Tol. (cm/yr)</th><th style="text-align: right">Clonal Spread (m/yr)</th><th style="text-align: right">SLA (mm²/mg)</th><th style="text-align: right">Native Regions</th><th style="text-align: right">Invasive Regions</th></tr><tr><td style="text-align: left">Marram Grass</td><td style="text-align: right"><em>Ammophila arenaria</em></td><td style="text-align: right">100</td><td style="text-align: right">2.5</td><td style="text-align: right">7.2</td><td style="text-align: right">2</td><td style="text-align: right">3</td></tr><tr><td style="text-align: left">Lyme Grass</td><td style="text-align: right"><em>Leymus arenarius</em></td><td style="text-align: right">60</td><td style="text-align: right">1.8</td><td style="text-align: right">9.4</td><td style="text-align: right">2</td><td style="text-align: right">0</td></tr><tr><td style="text-align: left">Sand Couch</td><td style="text-align: right"><em>Elytrigia juncea</em></td><td style="text-align: right">40</td><td style="text-align: right">1.4</td><td style="text-align: right">11.5</td><td style="text-align: right">2</td><td style="text-align: right">2</td></tr><tr><td style="text-align: left">Sand Sedge</td><td style="text-align: right"><em>Carex arenaria</em></td><td style="text-align: right">20</td><td style="text-align: right">1.1</td><td style="text-align: right">13.2</td><td style="text-align: right">2</td><td style="text-align: right">0</td></tr><tr><td style="text-align: left">Sea Rocket</td><td style="text-align: right"><em>Cakile maritima</em></td><td style="text-align: right">15</td><td style="text-align: right">0.1</td><td style="text-align: right">21.4</td><td style="text-align: right">2</td><td style="text-align: right">3</td></tr><tr><td style="text-align: left">Red Fescue</td><td style="text-align: right"><em>Festuca rubra</em></td><td style="text-align: right">10</td><td style="text-align: right">0.4</td><td style="text-align: right">16.8</td><td style="text-align: right">2</td><td style="text-align: right">0</td></tr></table><p>Next we execute <code>marram_biosafety_rules()</code> alongside binary materialisable predicates to audit all four deployment proposals against IUCN GISD native vs. invasive jurisdictions, print full derivation proof trees for both a TA5-blocked and a TA5-cleared proposal, and verify three-tier weakest-premise provenance propagation under <code>materialize_datalog!</code>:</p><pre><code class="language-julia hljs">extra_mr_rules = &quot;&quot;&quot;
+blocked_proposal_target(Prop, Jur) :-
+    proposal_ta5_blocked(Prop, _, Jur).
+
+cleared_proposal_target(Prop, Jur) :-
+    proposal_ta5_cleared(Prop, _, Jur).
+&quot;&quot;&quot;
+
+dl_mr = reason_datalog(g_mr, marram_biosafety_rules() * &quot;\n&quot; * extra_mr_rules; track_provenance = true)
+mr_conf = sort(collect(Datalog.facts(dl_mr, :invasive_range_conflict)); by = string)
+mr_high = sort(collect(Datalog.facts(dl_mr, :high_burial_specialist)); by = string)
+mr_blocked = sort(collect(Datalog.facts(dl_mr, :proposal_ta5_blocked)); by = string)
+mr_cleared = sort(collect(Datalog.facts(dl_mr, :proposal_ta5_cleared)); by = string)
+
+println(&quot;High-burial dune engineers (&gt;= 50 cm/yr): &quot;, [(entity(g_mr, t[1]).label, t[2]) for t in mr_high])
+println(&quot;High-spread invasive-range conflicts (clonal &gt;= 1 m/yr): &quot;, length(mr_conf))
+println(&quot;TA5 BLOCKED proposals: &quot;, [(t[1], t[3]) for t in mr_blocked])
+println(&quot;TA5 CLEARED native-range proposals: &quot;, [(t[1], t[3]) for t in mr_cleared])
+
+println(&quot;\nProof tree for TA5 block on US Pacific NW clonal marram proposal:&quot;)
+println(explain_derivation(dl_mr, :proposal_ta5_blocked, :pacific_nw_clonal_release, :ammophila_arenaria, :us_pacific_nw))
+
+println(&quot;Proof tree for TA5 clearance of UK Atlantic native-range trial:&quot;)
+println(explain_derivation(dl_mr, :proposal_ta5_cleared, :uk_foredune_adaptation, :ammophila_arenaria, :uk_atlantic))
+
+g_mat = copy(g_mr)
+n_ic = materialize_datalog!(g_mat, dl_mr, :invasive_range_conflict)
+n_hb = materialize_datalog!(g_mat, dl_mr, :high_burial_specialist)
+n_bl = materialize_datalog!(g_mat, dl_mr, :blocked_proposal_target)
+n_cl = materialize_datalog!(g_mat, dl_mr, :cleared_proposal_target)
+
+p_ic = edge_provenance(g_mat, :ammophila_arenaria, :invasive_range_conflict, :us_pacific_nw)
+p_hb = edge_provenance(g_mat, :ammophila_arenaria, :high_burial_specialist, :foredune)
+p_bl = edge_provenance(g_mat, :pacific_nw_clonal_release, :blocked_proposal_target, :us_pacific_nw)
+
+println(&quot;\nMaterialised edges: &quot;, n_ic, &quot; invasive_range_conflict, &quot;, n_hb, &quot; high_burial_specialist, &quot;, n_bl, &quot; blocked_proposal_target, &quot;, n_cl, &quot; cleared_proposal_target (complete = &quot;, provenance_audit(g_mat).complete, &quot;).&quot;)
+println(&quot;  ammophila_arenaria --invasive_range_conflict--&gt; us_pacific_nw:         &quot;, p_ic.grade)
+println(&quot;  ammophila_arenaria --high_burial_specialist--&gt; foredune:               &quot;, p_hb.grade)
+println(&quot;  pacific_nw_clonal_release --blocked_proposal_target--&gt; us_pacific_nw:  &quot;, p_bl.grade, &quot; (gap_class = &quot;, p_bl.gap_class, &quot;)&quot;)</code></pre><pre><code class="nohighlight hljs">High-burial dune engineers (&gt;= 50 cm/yr): [(&quot;Marram Grass&quot;, :foredune), (&quot;Marram Grass&quot;, :yellow_dune), (&quot;Lyme Grass&quot;, :foredune), (&quot;Lyme Grass&quot;, :yellow_dune)]
+High-spread invasive-range conflicts (clonal &gt;= 1 m/yr): 5
+TA5 BLOCKED proposals: [(:nz_dune_stabilisation, :new_zealand), (:pacific_nw_clonal_release, :us_pacific_nw)]
+TA5 CLEARED native-range proposals: [(:north_sea_burial_trial, :north_sea_europe), (:uk_foredune_adaptation, :uk_atlantic)]
+
+Proof tree for TA5 block on US Pacific NW clonal marram proposal:
+proposal_ta5_blocked(pacific_nw_clonal_release, ammophila_arenaria, us_pacific_nw) [rule 2]
+  proposes_species(pacific_nw_clonal_release, ammophila_arenaria) [EDB]
+  targets_jurisdiction(pacific_nw_clonal_release, us_pacific_nw) [EDB]
+  invasive_in(ammophila_arenaria, us_pacific_nw) [EDB]
+  enhances_clonal_spread(pacific_nw_clonal_release, true) [EDB]
+Proof tree for TA5 clearance of UK Atlantic native-range trial:
+proposal_ta5_cleared(uk_foredune_adaptation, ammophila_arenaria, uk_atlantic) [rule 3]
+  proposes_species(uk_foredune_adaptation, ammophila_arenaria) [EDB]
+  targets_jurisdiction(uk_foredune_adaptation, uk_atlantic) [EDB]
+  native_in(ammophila_arenaria, uk_atlantic) [EDB]
+
+Materialised edges: 5 invasive_range_conflict, 4 high_burial_specialist, 2 blocked_proposal_target, 2 cleared_proposal_target (complete = true).
+  ammophila_arenaria --invasive_range_conflict--&gt; us_pacific_nw:         empirical
+  ammophila_arenaria --high_burial_specialist--&gt; foredune:               meta_analysis
+  pacific_nw_clonal_release --blocked_proposal_target--&gt; us_pacific_nw:  knowledge_gap (gap_class = governance_value_frame)</code></pre><p>Three-tier weakest-premise provenance propagation again preserves epistemic discipline: biogeographic invasive-range conflicts stay <code>:empirical</code>, phytosociological foredune specialists inherit <code>:meta_analysis</code>, and proposal-level governance decisions inherit <code>:knowledge_gap</code> (<code>gap_class = :governance_value_frame</code>) so synthetic test scenarios can never be confused with statutory regulatory approvals.</p><pre><code class="language-julia hljs">pl_ents = entities(g_mr; kind = :DunePlant)
+inv_flag(e) = !isempty(neighbors(g_mr, e.id, :invasive_in))
+
+p1 = Plots.plot(;
+    xlims = (-0.15, 3.05),
+    ylims = (0.0, 122.0),
+    yticks = 0:25:100,
+    xlabel = &quot;Clonal spread rate (m/yr)&quot;,
+    ylabel = &quot;Vertical sand-burial tolerance (cm/yr)&quot;,
+    title = &quot;TRY/LEDA Coastal Trait Trade-Off&quot;,
+    legend = :top,
+    legend_columns = 2,
+)
+Plots.hline!(p1, [50.0]; linestyle = :dash, color = &quot;#0072B2&quot;, linewidth = 1, label = false)
+Plots.vline!(p1, [1.0]; linestyle = :dot, color = &quot;#D55E00&quot;, linewidth = 1, label = false)
+Plots.annotate!(p1, 2.95, 54.0, Plots.text(&quot;High-burial threshold&quot;, 8, :right, &quot;#0072B2&quot;))
+
+for (flag, lbl, col, mk) in [(true, &quot;Invasive (GISD)&quot;, &quot;#D55E00&quot;, :circle), (false, &quot;Native only&quot;, &quot;#009E73&quot;, :diamond)]
+    sub = [e for e in pl_ents if inv_flag(e) == flag]
+    xs = [Float64(e.properties[:clonal_spread_m_yr]) for e in sub]
+    ys = [Float64(e.properties[:burial_tolerance_cm_yr]) for e in sub]
+    Plots.scatter!(p1, xs, ys; color = col, marker = mk, markersize = 7, markerstrokewidth = 1, label = lbl)
+end
+pl_offsets = Dict(
+    :ammophila_arenaria =&gt; (&quot;A. arenaria&quot;, -0.10, -7.5, :right),
+    :leymus_arenarius =&gt; (&quot;L. arenarius&quot;, 0.08, 4.5, :left),
+    :elytrigia_juncea =&gt; (&quot;E. juncea&quot;, 0.08, -4.5, :left),
+    :carex_arenaria =&gt; (&quot;C. arenaria&quot;, 0.08, 2.0, :left),
+    :cakile_maritima =&gt; (&quot;C. maritima&quot;, 0.08, 3.5, :left),
+    :festuca_rubra =&gt; (&quot;F. rubra&quot;, 0.08, -4.0, :left),
+)
+for e in pl_ents
+    txt, dx, dy, al = pl_offsets[e.id]
+    Plots.annotate!(
+        p1,
+        Float64(e.properties[:clonal_spread_m_yr]) + dx,
+        Float64(e.properties[:burial_tolerance_cm_yr]) + dy,
+        Plots.text(txt, 8, al, &quot;#1A202C&quot;),
+    )
+end
+
+pl_rev = reverse(plants_sorted)
+yr = collect(1:length(pl_rev))
+r_lbls = [e.label for e in pl_rev]
+n_nat = [Float64(length(neighbors(g_mr, e.id, :native_in))) for e in pl_rev]
+n_inv = [Float64(length(neighbors(g_mr, e.id, :invasive_in))) for e in pl_rev]
+
+p2 = Plots.bar(
+    yr .+ 0.18,
+    n_nat;
+    orientation = :h,
+    bar_width = 0.34,
+    color = &quot;#0072B2&quot;,
+    alpha = 0.90,
+    label = &quot;Native regions&quot;,
+    yticks = (yr, r_lbls),
+    ylims = (0.3, length(yr) + 1.55),
+    xlims = (0.0, 4.0),
+    xticks = 0:1:3,
+    xlabel = &quot;Jurisdiction count in KG (IUCN GISD)&quot;,
+    title = &quot;Native vs. Invasive Biogeographic Range&quot;,
+    legend = :top,
+    legend_columns = 2,
+)
+nz_inv = findall(&gt;(0.0), n_inv)
+Plots.bar!(
+    p2,
+    yr[nz_inv] .- 0.18,
+    n_inv[nz_inv];
+    orientation = :h,
+    bar_width = 0.34,
+    color = &quot;#D55E00&quot;,
+    alpha = 0.90,
+    label = &quot;Invasive regions&quot;,
+)
+for (idx, (vn, vi)) in enumerate(zip(n_nat, n_inv))
+    Plots.annotate!(p2, vn + 0.08, idx + 0.18, Plots.text(&quot;$(Int(vn))&quot;, 8, :left, &quot;#1A202C&quot;))
+    if vi &gt; 0
+        Plots.annotate!(p2, vi + 0.08, idx - 0.18, Plots.text(&quot;$(Int(vi))&quot;, 8, :left, &quot;#D55E00&quot;))
+    end
+end
+
+fig_mr1 = Plots.plot(
+    p1,
+    p2;
+    layout = (1, 2),
+    size = (980, 440),
+    left_margin = 10Plots.mm,
+    right_margin = 5Plots.mm,
+    bottom_margin = 7Plots.mm,
+    top_margin = 5Plots.mm,
+)
+png_figure(fig_mr1)</code></pre><p><img src="../10_marram_dune_and_biosafety_kg_files/figure-commonmark/fig-marram-traits-and-ranges-output-1.png" alt/></p><p>Figure 2: Left: TRY v5 / LEDA Traitbase vertical sand-burial capacity vs. lateral clonal spread across six UK coastal dune plants, showing why <em>Ammophila arenaria</em> (100 cm/yr burial, 2.5 m/yr spread) sits in an extreme engineering-and-invasion corner. Right: IUCN GISD / sPlotOpen native European vs. invasive overseas jurisdiction counts per species, highlighting why clonal-spread enhancements trigger TA5 geographic containment gates outside Europe.</p><h2 id="3.-Exact-ProbLog-Coastal-Protection-vs.-TA5-Biosafety-Trade-Off-and-Conditional-VOI"><a class="docs-heading-anchor" href="#3.-Exact-ProbLog-Coastal-Protection-vs.-TA5-Biosafety-Trade-Off-and-Conditional-VOI">3. Exact ProbLog Coastal Protection vs. TA5 Biosafety Trade-Off &amp; Conditional VOI</a><a id="3.-Exact-ProbLog-Coastal-Protection-vs.-TA5-Biosafety-Trade-Off-and-Conditional-VOI-1"></a><a class="docs-heading-anchor-permalink" href="#3.-Exact-ProbLog-Coastal-Protection-vs.-TA5-Biosafety-Trade-Off-and-Conditional-VOI" title="Permalink"></a></h2><p>We evaluate <code>marram_dune_problog()</code> across three operational regimes — <code>:unmanaged</code>, <code>:adapted_uncontained</code>, and <code>:adapted_contained</code> — and wire them into <code>DecisionAnalysis.jl</code> under a hard 5% TA5 off-range invasion guardrail (<code>P(off_range_invasion_risk) &lt;= 1/20</code>), paired with a storm-surge frequency sensitivity sweep (<code>p_surge ∈ [0.10, 0.80]</code>).</p><p>All probabilities, action costs (<code>0</code>, <code>12</code>, <code>18</code> illustrative units — where enforcing TA5 quarantine/containment costs 6 additional units), utility weights (<code>100</code> for <code>coastal_flood_protection</code>), EVPI, EVSI, and the guardrail shadow cost below are strictly <strong>conditional on this propositional model and illustrative parameterisation</strong>.</p><pre><code class="language-julia hljs">mr_prog = marram_dune_problog()
+mr_actions = [
+    :unmanaged =&gt; [&quot;burial_adapted_marram&quot; =&gt; false, &quot;ta5_containment_guardrail&quot; =&gt; true],
+    :adapted_uncontained =&gt; [&quot;burial_adapted_marram&quot; =&gt; true, &quot;ta5_containment_guardrail&quot; =&gt; false],
+    :adapted_contained =&gt; [&quot;burial_adapted_marram&quot; =&gt; true, &quot;ta5_containment_guardrail&quot; =&gt; true],
+]
+mr_cmp = compare_policy_scenarios(mr_prog, mr_actions; exact = true)
+
+md_table(
+    [&quot;Coastal Dune Policy Regime&quot;, &quot;P(Foredune Integrity)&quot;, &quot;P(Flood Protection)&quot;, &quot;P(Off-Range Invasion Risk)&quot;],
+    [
+        [
+            act,
+            mr_cmp[act, &quot;foredune_integrity&quot;],
+            mr_cmp[act, &quot;coastal_flood_protection&quot;],
+            mr_cmp[act, &quot;off_range_invasion_risk&quot;],
+        ] for (act, _) in mr_actions
+    ];
+    digits = 4,
+)</code></pre><table><tr><th style="text-align: left">Coastal Dune Policy Regime</th><th style="text-align: right">P(Foredune Integrity)</th><th style="text-align: right">P(Flood Protection)</th><th style="text-align: right">P(Off-Range Invasion Risk)</th></tr><tr><td style="text-align: left"><code>:unmanaged</code></td><td style="text-align: right">31/50 (0.62)</td><td style="text-align: right">161/250 (0.644)</td><td style="text-align: right">0/1 (0.0)</td></tr><tr><td style="text-align: left"><code>:adapted_uncontained</code></td><td style="text-align: right">173/200 (0.865)</td><td style="text-align: right">437/500 (0.874)</td><td style="text-align: right">3/10 (0.3)</td></tr><tr><td style="text-align: left"><code>:adapted_contained</code></td><td style="text-align: right">173/200 (0.865)</td><td style="text-align: right">437/500 (0.874)</td><td style="text-align: right">1/50 (0.02)</td></tr></table><pre><code class="language-julia hljs">dp_mr = kg_decision_problem(
+    mr_prog,
+    mr_actions,
+    [&quot;coastal_flood_protection&quot; =&gt; 100];
+    exact = true,
+    states = [&quot;extreme_storm_surge&quot;],
+    action_costs = [:unmanaged =&gt; 0, :adapted_uncontained =&gt; 12, :adapted_contained =&gt; 18],
+    baseline = :unmanaged,
+)
+res_mr_meu = decide(dp_mr, MaxExpectedUtility())
+v_mr_evpi = evpi(dp_mr)
+exp_mr = Experiment(
+    Rational{BigInt}[4 // 5 1 // 5; 1 // 5 4 // 5];
+    signals = [:forecast_extreme_surge, :forecast_moderate_winter],
+    states = dp_mr.payoff.states,
+)
+v_mr_evsi = evsi(dp_mr, exp_mr)
+
+dp_mr_inv = kg_decision_problem(
+    mr_prog,
+    mr_actions,
+    [&quot;off_range_invasion_risk&quot; =&gt; -1];
+    exact = true,
+    states = [&quot;extreme_storm_surge&quot;],
+)
+gr_ta5 = ChanceGuardrail(:ta5_invasion_cap, dp_mr_inv.payoff, -1 // 20, 1 // 1)
+aud_mr = guardrail_audit(dp_mr, [gr_ta5])
+
+md_table(
+    [&quot;Conditional Decision Quantity (Illustrative Priors)&quot;, &quot;Exact Value&quot;],
+    [
+        [&quot;Unconstrained MEU policy (ignores invasion cap)&quot;, first_choice(res_mr_meu)],
+        [&quot;Exact EVPI (resolve extreme storm-surge state)&quot;, v_mr_evpi],
+        [&quot;Exact EVSI (80%-accurate winter surge forecast)&quot;, v_mr_evsi],
+        [&quot;TA5 guardrail-compliant policy (`P(invasion) &lt;= 0.05`)&quot;, aud_mr.pure_action],
+        [&quot;TA5 containment guardrail shadow cost (illustrative units)&quot;, aud_mr.shadow_cost_pure],
+    ],
+)</code></pre><table><tr><th style="text-align: left">Conditional Decision Quantity (Illustrative Priors)</th><th style="text-align: right">Exact Value</th></tr><tr><td style="text-align: left">Unconstrained MEU policy (ignores invasion cap)</td><td style="text-align: right"><code>:adapted_uncontained</code></td></tr><tr><td style="text-align: left">Exact EVPI (resolve extreme storm-surge state)</td><td style="text-align: right">6/5 (1.2)</td></tr><tr><td style="text-align: left">Exact EVSI (80%-accurate winter surge forecast)</td><td style="text-align: right">0/1 (0.0)</td></tr><tr><td style="text-align: left">TA5 guardrail-compliant policy (<code>P(invasion) &lt;= 0.05</code>)</td><td style="text-align: right"><code>:adapted_contained</code></td></tr><tr><td style="text-align: left">TA5 containment guardrail shadow cost (illustrative units)</td><td style="text-align: right">6/1 (6.0)</td></tr></table><p>Notice the sharp governance lesson exposed by exact guardrail auditing: unconstrained expected-utility maximisation selects <code>:adapted_uncontained</code> purely to save 6 illustrative containment budget units whilst accepting a 30% off-range invasion risk; imposing the hard 5% TA5 <code>ChanceGuardrail</code> automatically rejects <code>:adapted_uncontained</code>, selects <code>:adapted_contained</code> (retaining identical coastal flood protection of <code>437/500 = 0.8740</code> with only <code>1/50 = 0.0200</code> residual invasion risk), and quantifies the exact containment shadow cost (<code>6</code> units).</p><p>Now sweep <code>extreme_storm_surge</code> probability across <code>p_surge ∈ [0.10, 0.80]</code>:</p><pre><code class="language-julia hljs">function marram_surge_sweep_problog(r_surge::Rational{BigInt})
+    return ProbLog.parse_problog(
+        &quot;&quot;&quot;
+        $(numerator(r_surge))/$(denominator(r_surge))::extreme_storm_surge.
+        1/2::sea_level_rise.
+        1/5::burial_adapted_marram.
+        4/5::ta5_containment_guardrail.
+
+        1/5::foredune_integrity :- extreme_storm_surge, sea_level_rise, \\+burial_adapted_marram.
+        7/10::foredune_integrity :- extreme_storm_surge, sea_level_rise, burial_adapted_marram.
+        1/2::foredune_integrity :- extreme_storm_surge, \\+sea_level_rise, \\+burial_adapted_marram.
+        17/20::foredune_integrity :- extreme_storm_surge, \\+sea_level_rise, burial_adapted_marram.
+        7/10::foredune_integrity :- \\+extreme_storm_surge, sea_level_rise, \\+burial_adapted_marram.
+        9/10::foredune_integrity :- \\+extreme_storm_surge, sea_level_rise, burial_adapted_marram.
+        9/10::foredune_integrity :- \\+extreme_storm_surge, \\+sea_level_rise, \\+burial_adapted_marram.
+        19/20::foredune_integrity :- \\+extreme_storm_surge, \\+sea_level_rise, burial_adapted_marram.
+
+        coastal_flood_protection :- foredune_integrity.
+        1/5::coastal_flood_protection :- \\+foredune_integrity, \\+extreme_storm_surge.
+
+        3/10::off_range_invasion_risk :- burial_adapted_marram, \\+ta5_containment_guardrail.
+        1/50::off_range_invasion_risk :- burial_adapted_marram, ta5_containment_guardrail.
+        1/100::off_range_invasion_risk :- \\+burial_adapted_marram, \\+ta5_containment_guardrail.
+
+        query(coastal_flood_protection).
+        query(foredune_integrity).
+        &quot;&quot;&quot;,
+    )
+end
+
+surge_grid = Rational{BigInt}[1 // 10, 1 // 5, 3 // 10, 2 // 5, 1 // 2, 3 // 5, 7 // 10, 4 // 5]
+fp_unm = Float64[]
+fp_adp = Float64[]
+fi_unm = Float64[]
+fi_adp = Float64[]
+
+for r in surge_grid
+    sw = compare_policy_scenarios(marram_surge_sweep_problog(r), mr_actions; exact = true)
+    push!(fp_unm, Float64(sw[:unmanaged, &quot;coastal_flood_protection&quot;]))
+    push!(fp_adp, Float64(sw[:adapted_contained, &quot;coastal_flood_protection&quot;]))
+    push!(fi_unm, Float64(sw[:unmanaged, &quot;foredune_integrity&quot;]))
+    push!(fi_adp, Float64(sw[:adapted_contained, &quot;foredune_integrity&quot;]))
+end</code></pre><pre><code class="language-julia hljs">mr_lbls = [&quot;Unmanaged\nForedune&quot;, &quot;Adapted\n(Uncontained)&quot;, &quot;Adapted +\nTA5 Guardrail&quot;]
+mr_syms = [:unmanaged, :adapted_uncontained, :adapted_contained]
+xm = collect(1:3)
+v_fld = [Float64(mr_cmp[a, &quot;coastal_flood_protection&quot;]) for a in mr_syms]
+v_inv = [Float64(mr_cmp[a, &quot;off_range_invasion_risk&quot;]) for a in mr_syms]
+
+q1 = Plots.bar(
+    xm .- 0.18,
+    v_fld;
+    bar_width = 0.34,
+    color = &quot;#0072B2&quot;,
+    label = &quot;Flood prot.&quot;,
+    xticks = (xm, mr_lbls),
+    xlims = (0.4, 3.85),
+    yticks = 0.0:0.25:1.0,
+    ylims = (0.0, 1.20),
+    ylabel = &quot;Exact ProbLog probability&quot;,
+    title = &quot;Baseline Marram Regimes &amp; 5% TA5 Cap&quot;,
+    legend = :top,
+    legend_columns = 2,
+)
+Plots.bar!(q1, xm .+ 0.18, v_inv; bar_width = 0.34, color = &quot;#D55E00&quot;, alpha = 0.90, label = &quot;Invasion risk&quot;)
+Plots.hline!(q1, [0.05]; linestyle = :dash, color = &quot;#D55E00&quot;, linewidth = 1, label = false)
+Plots.annotate!(q1, 3.04, 0.10, Plots.text(&quot;5% TA5 cap&quot;, 8, :left, &quot;#D55E00&quot;))
+
+x_sg = Float64.(surge_grid)
+q2 = Plots.plot(
+    x_sg,
+    fp_adp;
+    color = &quot;#0072B2&quot;,
+    marker = :circle,
+    markersize = 4,
+    linewidth = 2,
+    label = &quot;Flood (adapted)&quot;,
+    xlabel = &quot;Extreme storm-surge probability&quot;,
+    ylabel = &quot;Exact ProbLog probability&quot;,
+    title = &quot;Sensitivity to Storm-Surge Frequency&quot;,
+    xlims = (0.08, 0.82),
+    yticks = 0.4:0.1:1.0,
+    ylims = (0.38, 1.14),
+    legend = :top,
+    legend_columns = 2,
+)
+Plots.plot!(q2, x_sg, fi_adp; color = &quot;#009E73&quot;, linestyle = :dash, marker = :diamond, markersize = 4, linewidth = 2, label = &quot;Integrity (adapted)&quot;)
+Plots.plot!(q2, x_sg, fp_unm; color = &quot;#E69F00&quot;, marker = :utriangle, markersize = 4, linewidth = 2, label = &quot;Flood (unmanaged)&quot;)
+Plots.plot!(q2, x_sg, fi_unm; color = &quot;#D55E00&quot;, linestyle = :dash, linewidth = 2, label = &quot;Integrity (unmanaged)&quot;)
+Plots.vline!(q2, [0.40]; linestyle = :dashdot, color = &quot;#64748B&quot;, linewidth = 1, label = false)
+Plots.annotate!(q2, 0.42, 0.44, Plots.text(&quot;Baseline (0.40)&quot;, 8, :left, &quot;#475569&quot;))
+
+fig_mr2 = Plots.plot(
+    q1,
+    q2;
+    layout = (1, 2),
+    size = (980, 450),
+    left_margin = 8Plots.mm,
+    right_margin = 5Plots.mm,
+    bottom_margin = 8Plots.mm,
+    top_margin = 5Plots.mm,
+)
+png_figure(fig_mr2)</code></pre><p><img src="../10_marram_dune_and_biosafety_kg_files/figure-commonmark/fig-marram-problog-ta5-output-1.png" alt/></p><p>Figure 3: Left: exact ProbLog coastal flood protection vs. off-range invasion risk across Marram grass regimes under baseline illustrative priors (<code>p_surge = 0.40</code>), showing why <code>:adapted_uncontained</code> breaches the 5% TA5 cap whilst <code>:adapted_contained</code> retains identical protection safely. Right: sensitivity of <code>P(coastal_flood_protection)</code> and <code>P(foredune_integrity)</code> across rising winter storm-surge frequencies (<code>p_surge ∈ [0.10, 0.80]</code>).</p><h2 id="4.-Per-Entry-W3C-PROV-O-Export"><a class="docs-heading-anchor" href="#4.-Per-Entry-W3C-PROV-O-Export">4. Per-Entry W3C PROV-O Export</a><a id="4.-Per-Entry-W3C-PROV-O-Export-1"></a><a class="docs-heading-anchor-permalink" href="#4.-Per-Entry-W3C-PROV-O-Export" title="Permalink"></a></h2><p>Every dune plant, ENVO zone, IUCN GISD jurisdiction, synthetic TA5 governance proposal, and <code>EvidenceLedger</code> DOI exports directly to W3C PROV-O Turtle:</p><pre><code class="language-julia hljs">prov_mr = export_prov_o(g_mr)
+println(&quot;Marram Dune &amp; TA5 PROV-O: &quot;, length(split(prov_mr, &#39;\n&#39;)), &quot; lines (&quot;, length(prov_mr), &quot; bytes)\n&quot;)
+
+prov_lines = split(prov_mr, &#39;\n&#39;)
+for anchor in [&quot;ekg:ammophila_arenaria a prov:Entity&quot;, &quot;ekg:pacific_nw_clonal_release a prov:Entity&quot;]
+    idx = findfirst(l -&gt; startswith(l, anchor), prov_lines)
+    if idx !== nothing
+        println(&quot;Per-entry PROV-O excerpt (&quot;, anchor, &quot;):&quot;)
+        for line in prov_lines[idx:min(idx + 12, length(prov_lines))]
+            println(&quot;  &quot;, line)
+        end
+    end
+end</code></pre><pre><code class="nohighlight hljs">Marram Dune &amp; TA5 PROV-O: 1691 lines (81833 bytes)
+
+Per-entry PROV-O excerpt (ekg:ammophila_arenaria a prov:Entity):
+  ekg:ammophila_arenaria a prov:Entity ;
+      rdfs:label &quot;Marram Grass&quot; ;
+      prov:wasDerivedFrom ekg:prov_entity_ammophila_arenaria ;
+      eco:evidenceGrade &quot;empirical&quot; ;
+      eco:uncertaintyAxis &quot;epistemic&quot; ;
+      eco:citationKey &quot;KattgeEtAl2020&quot; ;
+      eco:doi &quot;10.1111/gcb.14904&quot; ;
+      eco:source &quot;TRY v5, LEDA Traitbase &amp; PLANTATT (Kattge et al. 2020; Kleyer et al. 2008)&quot; ;
+      eco:note &quot;Curated coastal dune plant burial tolerance, salinity, clonal spread, and SLA traits&quot; .
+  
+  ekg:prov_entity_ammophila_arenaria a prov:Entity, eco:EntryProvenance ;
+      eco:evidenceGrade &quot;empirical&quot; ;
+      eco:uncertaintyAxis &quot;epistemic&quot; ;
+Per-entry PROV-O excerpt (ekg:pacific_nw_clonal_release a prov:Entity):
+  ekg:pacific_nw_clonal_release a prov:Entity ;
+      rdfs:label &quot;US Pacific NW Clonal Marram Proposal&quot; ;
+      prov:wasDerivedFrom ekg:prov_entity_pacific_nw_clonal_release ;
+      eco:evidenceGrade &quot;knowledge_gap&quot; ;
+      eco:uncertaintyAxis &quot;epistemic&quot; ;
+      eco:gapClass &quot;governance_value_frame&quot; ;
+      eco:citationKey &quot;IllustrativeTA5Governance&quot; ;
+      eco:source &quot;Hypothetical TA5 deployment governance test proposals&quot; ;
+      eco:note &quot;Illustrative synthetic deployment proposal used to test TA5 geographic containment guardrails; not an authorised release&quot; .
+  
+  ekg:prov_entity_pacific_nw_clonal_release a prov:Entity, eco:EntryProvenance ;
+      eco:evidenceGrade &quot;knowledge_gap&quot; ;
+      eco:uncertaintyAxis &quot;epistemic&quot; ;</code></pre><h2 id="5.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation"><a class="docs-heading-anchor" href="#5.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation">5. Limitations of This Model Class &amp; Open-Set Multi-Model Triangulation</a><a id="5.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation-1"></a><a class="docs-heading-anchor-permalink" href="#5.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation" title="Permalink"></a></h2><p>While <code>marram_dune_kg()</code> unites TRY v5, LEDA Traitbase, sPlotOpen, ENVO, IUCN GISD containment logic, and exact TA5 <code>ChanceGuardrail</code> auditing, a static typed graph and propositional ProbLog program omit physical, genetic, and institutional processes essential for real coastal-dune engineering or biosecurity regulation:</p><ul><li><strong>Wave-runup and aeolian sediment-transport physics:</strong> foredune vertical accretion, scarping, and overwash depend on wave energy spectra, wind shear velocity, sand grain size, fetch geometry, and vegetation stem-drag hydrodynamics — not a binary <code>foredune_integrity</code> indicator.</li><li><strong>Storm-surge extreme-value distributions and recovery intervals:</strong> coastal resilience hinges on return-period surge tails, joint tide–surge extremes, and whether successive winter storms strike faster than rhizomatous foredunes can rebuild.</li><li><strong>Spatial rhizome expansion, rafting, and seed-dispersal kernels:</strong> marine rafting of viable rhizome fragments and long-distance seed transport along coastlines govern both local recolonisation and transboundary invasion pathways.</li><li><strong>Introgression and hybridisation genetics:</strong> <em>Ammophila arenaria</em> hybridises with <em>Calamagrostis epigejos</em> in Europe (<em>× Calammophila baltica</em>) and with introduced <em>A. breviligulata</em> in Pacific Northwest dunes; assessing gene flow from adapted genotypes requires quantitative-genetic and reproductive-barrier modelling.</li><li><strong>Contested multi-stakeholder coastal governance values:</strong> balancing hard vs. soft coastal flood defence, mobile-dune biodiversity (which can decline when dunes become over-stabilised), and strict international quarantine involves contested ecological and social priorities (Newman and Peres-Neto 2026).</li></ul><p>Accordingly, <code>marram_dune_kg()</code> should serve strictly as an <strong>auditable biogeographic screening and TA5 containment-gate layer</strong>, triangulated within an open-set multi-model workflow across complementary <code>ecorecipes</code> packages:</p><ul><li><code>LandscapeDisturbance.jl</code> for spatially explicit dune-ridge disturbance, overwash, and lateral vegetation expansion;</li><li><code>MatrixProjectionModels.jl</code> for stage-structured clonal plant demography and post-storm recovery trajectories;</li><li><code>QTLSim.jl</code> and <code>AssistedAdaptationDesign.jl</code> for polygenic burial-adaptation genetics, gene-flow containment, and staged field-trial design;</li><li><code>DecisionAnalysis.jl</code> and <code>AdaptiveManagement.jl</code> for multi-criteria coastal risk governance, sequential storm-monitoring updates, and pre-registered containment triggers; and</li><li><code>EcologicalSensitivity.jl</code> for global sensitivity analysis across uncalibrated surge, accretion, and quarantine-breach probabilities.</li></ul><h2 id="References"><a class="docs-heading-anchor" href="#References">References</a><a id="References-1"></a><a class="docs-heading-anchor-permalink" href="#References" title="Permalink"></a></h2><ul><li>Abiteboul, Serge, Richard Hull, and Victor Vianu. 1995. <em>Foundations of Databases</em>. Addison-Wesley.</li></ul><ul><li>Buttigieg, Pier Luigi, Norman Morrison, Barry Smith, Christopher J. Mungall, and Suzanna E. Lewis. 2013. “The Environment Ontology: Contextualising Biological and Biomedical Entities.” <em>Journal of Biomedical Semantics</em> 4: 43. <a href="https://doi.org/10.1186/2041-1480-4-43">https://doi.org/10.1186/2041-1480-4-43</a>.</li></ul><ul><li>De Raedt, Luc, Angelika Kimmig, and Hannu Toivonen. 2007. “ProbLog: A Probabilistic Prolog and Its Application in Link Discovery.” <em>Proceedings of the 20th International Joint Conference on Artificial Intelligence (IJCAI)</em>, 2468–73.</li></ul><ul><li>Kattge, Jens, Gerhard Bönisch, Sandra Díaz, et al. 2020. “TRY Plant Trait Database – Enhanced Coverage and Open Access.” <em>Global Change Biology</em> 26 (1): 119–88. <a href="https://doi.org/10.1111/gcb.14904">https://doi.org/10.1111/gcb.14904</a>.</li></ul><ul><li>Kleyer, M., R. M. Bekker, I. C. Knevel, et al. 2008. “The LEDA Traitbase: A Database of Life-History Traits of the Northwest European Flora.” <em>Journal of Ecology</em> 96 (6): 1266–74. <a href="https://doi.org/10.1111/j.1365-2745.2008.01430.x">https://doi.org/10.1111/j.1365-2745.2008.01430.x</a>.</li></ul><ul><li>Newman, Erica A., and Pedro R. Peres-Neto. 2026. “Essentially Contested Concepts in Ecology.” <em>Ecological Monographs</em>, ahead of print. <a href="https://doi.org/10.1002/ecm.70098">https://doi.org/10.1002/ecm.70098</a>.</li></ul><ul><li>Sabatini, Francesco Maria, Jonathan Lenoir, Tarek Hattab, et al. 2021. “sPlotOpen – an Environmentally Balanced, Open-Access, Global Dataset of Vegetation Plots.” <em>Global Ecology and Biogeography</em> 30 (9): 1740–64. <a href="https://doi.org/10.1111/geb.13346">https://doi.org/10.1111/geb.13346</a>.</li></ul></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../09_futuremoss_peatland_sphagnum_kg/">« FutureMoss Peatland Sphagnum Drought Resilience &amp; Carbon Knowledge Graph</a><a class="docs-footer-nextpage" href="../../api/">API Reference »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Thursday 10 December 2026 03:44">Thursday 10 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>

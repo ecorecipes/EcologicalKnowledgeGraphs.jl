@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>UK Pollinator Multi-Stressor, Viral Spillover &amp; Immunity Knowledge Graph · EcologicalKnowledgeGraphs.jl</title><meta name="title" content="UK Pollinator Multi-Stressor, Viral Spillover &amp; Immunity Knowledge Graph · EcologicalKnowledgeGraphs.jl"/><meta property="og:title" content="UK Pollinator Multi-Stressor, Viral Spillover &amp; Immunity Knowledge Graph · EcologicalKnowledgeGraphs.jl"/><meta property="twitter:title" content="UK Pollinator Multi-Stressor, Viral Spillover &amp; Immunity Knowledge Graph · EcologicalKnowledgeGraphs.jl"/><meta name="description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="og:description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="twitter:description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="og:url" content="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/08_pollinator_multistressor_and_spillover_kg/"/><meta property="twitter:url" content="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/08_pollinator_multistressor_and_spillover_kg/"/><link rel="canonical" href="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/08_pollinator_multistressor_and_spillover_kg/"/><script data-outdated-warner src="../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../assets/documenter.js"></script><script src="../../search_index.js"></script><script src="../../siteinfo.js"></script><script src="../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href="../../">EcologicalKnowledgeGraphs.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../">Home</a></li><li><a class="tocitem" href="../../guide/">User Guide</a></li><li><span class="tocitem">Vignettes</span><ul><li><a class="tocitem" href="../01_marine_food_web_knowledge_graph/">Northeastern Atlantic Marine Food Web Knowledge Graph</a></li><li><a class="tocitem" href="../02_uk_ash_dieback_knowledge_graph/">UK Ash Dieback Knowledge Graph: Disease Triage and Conditional Policy Analysis</a></li><li><a class="tocitem" href="../03_rocky_shore_intertidal_bbnet_kg/">Rocky Shore Intertidal Community Knowledge Graph: Five-Paradigm Triangulation</a></li><li><a class="tocitem" href="../04_mpa_socioecological_bbnet_kg/">Marine Protected Area Socio-Ecological Network Knowledge Graph</a></li><li><a class="tocitem" href="../05_oak_woodland_immunity_and_rnai_kg/">UK Oak Woodland Immunity &amp; RNAi Off-Target Screening Knowledge Graph</a></li><li><a class="tocitem" href="../06_flowering_time_and_seed_priming_kg/">Tree Flowering-Time Regulatory Network &amp; Seed-Priming Knowledge Graph</a></li><li><a class="tocitem" href="../07_shield_amphibian_holobiont_kg/">SHIELD Amphibian Skin-Holobiont &amp; Chytrid Biosafety Knowledge Graph</a></li><li class="is-active"><a class="tocitem" href>UK Pollinator Multi-Stressor, Viral Spillover &amp; Immunity Knowledge Graph</a><ul class="internal"><li><a class="tocitem" href="#1.-Loading-the-Pollinator-Multi-Stressor-KG-and-Per-Entry-Provenance-Audit"><span>1. Loading the Pollinator Multi-Stressor KG &amp; Per-Entry Provenance Audit</span></a></li><li><a class="tocitem" href="#2.-Lossless-GloBI-Provenance-Interchange-and-Automatic-Missing-DOI-Flagging"><span>2. Lossless GloBI Provenance Interchange &amp; Automatic Missing-DOI Flagging</span></a></li><li><a class="tocitem" href="#3.-SHACL-Contract-Validation-and-Stratified-Datalog-Spillover-Screening"><span>3. SHACL Contract Validation &amp; Stratified Datalog Spillover Screening</span></a></li><li><a class="tocitem" href="#4.-Exact-ProbLog-Multi-Stressor-Cascades,-Exposure-Sweep-and-Conditional-VOI"><span>4. Exact ProbLog Multi-Stressor Cascades, Exposure Sweep &amp; Conditional VOI</span></a></li><li><a class="tocitem" href="#5.-Per-Entry-W3C-PROV-O-Export"><span>5. Per-Entry W3C PROV-O Export</span></a></li><li><a class="tocitem" href="#6.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation"><span>6. Limitations of This Model Class &amp; Open-Set Multi-Model Triangulation</span></a></li><li><a class="tocitem" href="#References"><span>References</span></a></li></ul></li><li><a class="tocitem" href="../09_futuremoss_peatland_sphagnum_kg/">FutureMoss Peatland Sphagnum Drought Resilience &amp; Carbon Knowledge Graph</a></li><li><a class="tocitem" href="../10_marram_dune_and_biosafety_kg/">Marram Grass Coastal Dune Adaptation &amp; TA5 Biosafety Governance Knowledge Graph</a></li></ul></li><li><a class="tocitem" href="../../api/">API Reference</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Vignettes</a></li><li class="is-active"><a href>UK Pollinator Multi-Stressor, Viral Spillover &amp; Immunity Knowledge Graph</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>UK Pollinator Multi-Stressor, Viral Spillover &amp; Immunity Knowledge Graph</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/ecorecipes/EcologicalKnowledgeGraphs.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/ecorecipes/EcologicalKnowledgeGraphs.jl/blob/main/docs/src/vignettes/08_pollinator_multistressor_and_spillover_kg.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="UK-Pollinator-Multi-Stressor,-Viral-Spillover-and-Immunity-Knowledge-Graph"><a class="docs-heading-anchor" href="#UK-Pollinator-Multi-Stressor,-Viral-Spillover-and-Immunity-Knowledge-Graph">UK Pollinator Multi-Stressor, Viral Spillover &amp; Immunity Knowledge Graph</a><a id="UK-Pollinator-Multi-Stressor,-Viral-Spillover-and-Immunity-Knowledge-Graph-1"></a><a class="docs-heading-anchor-permalink" href="#UK-Pollinator-Multi-Stressor,-Viral-Spillover-and-Immunity-Knowledge-Graph" title="Permalink"></a></h1><p>Simon Frost</p><ul><li><a href="#1-loading-the-pollinator-multi-stressor-kg--per-entry-provenance-audit">1. Loading the Pollinator Multi-Stressor KG &amp; Per-Entry Provenance Audit</a></li><li><a href="#2-lossless-globi-provenance-interchange--automatic-missing-doi-flagging">2. Lossless GloBI Provenance Interchange &amp; Automatic Missing-DOI Flagging</a></li><li><a href="#3-shacl-contract-validation--stratified-datalog-spillover-screening">3. SHACL Contract Validation &amp; Stratified Datalog Spillover Screening</a></li><li><a href="#4-exact-problog-multi-stressor-cascades-exposure-sweep--conditional-voi">4. Exact ProbLog Multi-Stressor Cascades, Exposure Sweep &amp; Conditional VOI</a></li><li><a href="#5-per-entry-w3c-prov-o-export">5. Per-Entry W3C PROV-O Export</a></li><li><a href="#6-limitations-of-this-model-class--open-set-multi-model-triangulation">6. Limitations of This Model Class &amp; Open-Set Multi-Model Triangulation</a></li></ul><blockquote><p><strong>Scope and Epistemic Status.</strong> This vignette analyses a single static knowledge-graph, stratified Datalog, and propositional ProbLog screening model built around <code>pollinator_multistressor_kg()</code>. It is <strong>not</strong> a statutory ecotoxicological pesticide risk assessment, an epidemiological forecast of Deformed Wing Virus (DWV) epizootics, or a quantitative UK pollination-service projection. Per-entry <code>ModelProvenance</code> annotations separate published database records (<strong>88 of 144 entries, 61.1% <code>:empirical</code></strong> from <strong>DoPI</strong> (Balfour et al. 2022), <strong>Virus-Host DB</strong> (Mihara et al. 2016), <strong>PPDB / US EPA ECOTOX</strong> (Lewis et al. 2016), and <strong>DRAMP 4.0</strong> (Ma et al. 2025)) from representative UK arable crop agrochemical-exposure pathways (<strong>7 of 144 entries, 4.9% <code>:expert_elicitation</code></strong>) and exploratory candidate interventions — including a hypothetical DWV defective interfering particle (<code>:dwv_defective_interfering</code>) aligned with public ARIA TA1 <em>ResilientPollinators</em> / <em>Exeter HLA</em> and <em>BeeShield</em> / <em>Penn State Viral Resilience</em> concepts — plus illustrative UK landscape monitoring scenarios and uncalibrated ProbLog risk parameters (<strong>49 of 144 entries, 34.0% <code>:knowledge_gap</code></strong>).</p></blockquote><p>Wild UK pollinators — including buff-tailed bumblebees (<em>Bombus terrestris</em>), common carder bees (<em>B. pascuorum</em>), red-tailed bumblebees (<em>B. lapidarius</em>), and red mason bees (<em>Osmia bicornis</em>) — face interacting chemical and biological stressors: shared floral foraging hubs with managed honeybees (<em>Apis mellifera</em>) facilitate RNA-virus spillover (especially DWV-A and DWV-B), whilst sublethal neonicotinoid and sulfoximine exposures suppress insect innate immunity (Balfour et al. 2022; Lewis et al. 2016; Mihara et al. 2016). Formalising these multi-stressor pathways alongside <strong>DRAMP 4.0</strong> antimicrobial peptides (Ma et al. 2025) and <strong>GloBI</strong> open interaction interchange (Poelen et al. 2014) enables transparent hazard triage before landscape or colony trials.</p><p>This standalone vignette focuses exclusively on <code>pollinator_multistressor_kg()</code> and demonstrates:</p><ol><li><strong>Per-entry provenance auditing</strong> separating empirical  DoPI/Virus-Host DB/PPDB/DRAMP records from <code>:expert_elicitation</code>  crop exposures and <code>:knowledge_gap</code> candidate interventions and  illustrative landscape scenarios;</li><li><strong>Lossless GloBI provenance interchange</strong> (<code>export_globi</code> /  <code>import_globi</code>; (Poelen et al. 2014)), verifying full citation/grade  preservation and demonstrating that GloBI records lacking a DOI or  citation are automatically flagged <code>:knowledge_gap</code>;</li><li><strong>SHACL-style validation (<code>require_provenance = true</code>)</strong> and  stratified <code>Datalog.jl</code> floral-bridge spillover and pesticide–virus  co-exposure screening (<code>pollinator_spillover_rules</code>,  <code>explain_derivation</code>, <code>materialize_datalog!</code>; (Abiteboul et al.  1995));</li><li><strong>Exact <code>Rational{BigInt}</code> <code>ProbLog.jl</code> spillover cascades and  neonicotinoid exposure sensitivity sweeps</strong>  (<code>pollinator_resilience_problog</code>; (De Raedt et al. 2007)) coupled  with model-conditional <code>DecisionAnalysis.jl</code> <code>evpi</code>, <code>evsi</code>, and  <code>ChanceGuardrail</code> audits; and</li><li><strong>Per-entry W3C PROV-O export</strong> and an explicit audit of  colony-demographic, toxicological, and landscape mechanisms omitted  by static graphs.</li></ol><h2 id="1.-Loading-the-Pollinator-Multi-Stressor-KG-and-Per-Entry-Provenance-Audit"><a class="docs-heading-anchor" href="#1.-Loading-the-Pollinator-Multi-Stressor-KG-and-Per-Entry-Provenance-Audit">1. Loading the Pollinator Multi-Stressor KG &amp; Per-Entry Provenance Audit</a><a id="1.-Loading-the-Pollinator-Multi-Stressor-KG-and-Per-Entry-Provenance-Audit-1"></a><a class="docs-heading-anchor-permalink" href="#1.-Loading-the-Pollinator-Multi-Stressor-KG-and-Per-Entry-Provenance-Audit" title="Permalink"></a></h2><pre><code class="language-julia hljs">using Datalog: Datalog
+using DecisionAnalysis: ChanceGuardrail, Experiment, MaxExpectedUtility, decide, evpi,
+    evsi, first_choice, guardrail_audit
+using EcologicalKnowledgeGraphs
+using ProbLog: ProbLog
+
+g_pol, vs_pol = pollinator_multistressor_kg()
+sm = graph_summary(g_pol)
+prov_audit = assert_complete_provenance(g_pol)
+
+md_table(
+    [&quot;Entity Class&quot;, &quot;Count&quot;, &quot;Summary&quot;],
+    [
+        [&quot;:Pollinator&quot;, sm.entity_counts[:Pollinator], &quot;Managed *A. mellifera*, 3 *Bombus*, *O. bicornis*, hoverfly, butterfly&quot;],
+        [&quot;:ForagePlant&quot;, sm.entity_counts[:ForagePlant], &quot;6 shared UK DoPI floral resources (arable, meadow, hedgerow, margin)&quot;],
+        [&quot;:PollinatorVirus&quot;, sm.entity_counts[:PollinatorVirus], &quot;5 Virus-Host DB bee RNA viruses (`DWV-A`, `DWV-B`, `BQCV`, `SBV`, `ABPV`)&quot;],
+        [&quot;:Agrochemical&quot;, sm.entity_counts[:Agrochemical], &quot;5 insecticides/fungicides with PPDB/ECOTOX acute oral bee LD50&quot;],
+        [&quot;:ImmuneDefence&quot;, sm.entity_counts[:ImmuneDefence], &quot;4 DRAMP 4.0 natural AMPs + 1 hypothetical antiviral DIP candidate&quot;],
+        [&quot;:LandscapeSite&quot;, sm.entity_counts[:LandscapeSite], &quot;5 illustrative UK agricultural/semi-natural monitoring scenarios&quot;],
+    ],
+)</code></pre><table><tr><th style="text-align: left">Entity Class</th><th style="text-align: right">Count</th><th style="text-align: right">Summary</th></tr><tr><td style="text-align: left">:Pollinator</td><td style="text-align: right">7</td><td style="text-align: right">Managed <em>A. mellifera</em>, 3 <em>Bombus</em>, <em>O. bicornis</em>, hoverfly, butterfly</td></tr><tr><td style="text-align: left">:ForagePlant</td><td style="text-align: right">6</td><td style="text-align: right">6 shared UK DoPI floral resources (arable, meadow, hedgerow, margin)</td></tr><tr><td style="text-align: left">:PollinatorVirus</td><td style="text-align: right">5</td><td style="text-align: right">5 Virus-Host DB bee RNA viruses (<code>DWV-A</code>, <code>DWV-B</code>, <code>BQCV</code>, <code>SBV</code>, <code>ABPV</code>)</td></tr><tr><td style="text-align: left">:Agrochemical</td><td style="text-align: right">5</td><td style="text-align: right">5 insecticides/fungicides with PPDB/ECOTOX acute oral bee LD50</td></tr><tr><td style="text-align: left">:ImmuneDefence</td><td style="text-align: right">5</td><td style="text-align: right">4 DRAMP 4.0 natural AMPs + 1 hypothetical antiviral DIP candidate</td></tr><tr><td style="text-align: left">:LandscapeSite</td><td style="text-align: right">5</td><td style="text-align: right">5 illustrative UK agricultural/semi-natural monitoring scenarios</td></tr></table><p>Auditing every entity and directed edge confirms 100% attribution (<code>complete = true</code>) and clearly distinguishes database-grounded biology from illustrative landscape scenarios and exploratory interventions:</p><pre><code class="language-julia hljs">println(prov_audit)
+provenance_audit_table(g_pol)</code></pre><pre><code class="nohighlight hljs">ProvenanceAudit(:pollinator_multistressor_ta1, entities=33/33, edges=111/111, complete=true)</code></pre><table><tr><th style="text-align: left">Evidence Grade</th><th style="text-align: right">Entities</th><th style="text-align: right">Edges</th><th style="text-align: right">Total Entries</th><th style="text-align: right">Share (%)</th></tr><tr><td style="text-align: left"><code>:empirical</code></td><td style="text-align: right">27</td><td style="text-align: right">61</td><td style="text-align: right">88</td><td style="text-align: right">61.1%</td></tr><tr><td style="text-align: left"><code>:meta_analysis</code></td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">0.0%</td></tr><tr><td style="text-align: left"><code>:proxy_taxon</code></td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">0.0%</td></tr><tr><td style="text-align: left"><code>:expert_elicitation</code></td><td style="text-align: right">0</td><td style="text-align: right">7</td><td style="text-align: right">7</td><td style="text-align: right">4.9%</td></tr><tr><td style="text-align: left"><code>:knowledge_gap</code></td><td style="text-align: right">6</td><td style="text-align: right">43</td><td style="text-align: right">49</td><td style="text-align: right">34.0%</td></tr><tr><td style="text-align: left"><strong>Total (attributed)</strong></td><td style="text-align: right">33/33</td><td style="text-align: right">111/111</td><td style="text-align: right">144/144</td><td style="text-align: right">100.0% (<code>complete = true</code>)</td></tr></table><pre><code class="language-julia hljs">png_figure(provenance_breakdown_plot(g_pol; title = &quot;Pollinator Multi-Stressor KG: Per-Entry Provenance&quot;))</code></pre><p><img src="../08_pollinator_multistressor_and_spillover_kg_files/figure-commonmark/fig-pollinator-provenance-output-1.png" alt/></p><p>Figure 1: Per-entry <code>ModelProvenance</code> evidence-grade breakdown for <code>pollinator_multistressor_kg()</code> across all 33 entities and 111 directed edges (144 entries total). Published DoPI, Virus-Host DB, PPDB/ECOTOX, and DRAMP 4.0 records carry <code>:empirical</code> (88/144), representative arable crop-application pathways carry <code>:expert_elicitation</code> (7/144), and illustrative UK landscape site profiles plus the hypothetical DWV defective interfering particle carry <code>:knowledge_gap</code> (49/144).</p><p>Inspecting concrete entries via <code>entity_provenance</code> and <code>edge_provenance</code> shows all three active tiers directly:</p><pre><code class="language-julia hljs">spot_pol = [
+    (&quot;Entity `:bombus_terrestris`&quot;, entity_provenance(g_pol, :bombus_terrestris)),
+    (&quot;Entity `:imidacloprid`&quot;, entity_provenance(g_pol, :imidacloprid)),
+    (&quot;Edge `apis_mellifera --visits_flower--&gt; trifolium_pratense`&quot;, edge_provenance(g_pol, :apis_mellifera, :visits_flower, :trifolium_pratense)),
+    (&quot;Edge `imidacloprid --applied_to_crop--&gt; brassica_napus`&quot;, edge_provenance(g_pol, :imidacloprid, :applied_to_crop, :brassica_napus)),
+    (&quot;Entity `:dwv_defective_interfering`&quot;, entity_provenance(g_pol, :dwv_defective_interfering)),
+    (&quot;Entity `:cambridgeshire_osr`&quot;, entity_provenance(g_pol, :cambridgeshire_osr)),
+]
+
+md_table(
+    [&quot;Graph Entry&quot;, &quot;Grade&quot;, &quot;Gap Class&quot;, &quot;Citation Key&quot;, &quot;Source Summary&quot;],
+    [[lbl, p.grade, p.gap_class, p.citation_key, p.source] for (lbl, p) in spot_pol],
+)</code></pre><table><tr><th style="text-align: left">Graph Entry</th><th style="text-align: right">Grade</th><th style="text-align: right">Gap Class</th><th style="text-align: right">Citation Key</th><th style="text-align: right">Source Summary</th></tr><tr><td style="text-align: left">Entity <code>:bombus_terrestris</code></td><td style="text-align: right"><code>:empirical</code></td><td style="text-align: right">—</td><td style="text-align: right">BalfourEtAl2022</td><td style="text-align: right">DoPI (Balfour et al. 2022, Ecology / University of Sussex)</td></tr><tr><td style="text-align: left">Entity <code>:imidacloprid</code></td><td style="text-align: right"><code>:empirical</code></td><td style="text-align: right">—</td><td style="text-align: right">LewisEtAl2016</td><td style="text-align: right">PPDB / US EPA ECOTOX (Lewis et al. 2016; Olker et al. 2022)</td></tr><tr><td style="text-align: left">Edge <code>apis_mellifera --visits_flower--&gt; trifolium_pratense</code></td><td style="text-align: right"><code>:empirical</code></td><td style="text-align: right">—</td><td style="text-align: right">BalfourEtAl2022</td><td style="text-align: right">DoPI (Balfour et al. 2022, Ecology / University of Sussex)</td></tr><tr><td style="text-align: left">Edge <code>imidacloprid --applied_to_crop--&gt; brassica_napus</code></td><td style="text-align: right"><code>:expert_elicitation</code></td><td style="text-align: right">—</td><td style="text-align: right">LewisEtAl2016</td><td style="text-align: right">UK agricultural crop agrochemical exposure context</td></tr><tr><td style="text-align: left">Entity <code>:dwv_defective_interfering</code></td><td style="text-align: right"><code>:knowledge_gap</code></td><td style="text-align: right"><code>:structural</code></td><td style="text-align: right">ARIATA1PennStateDIP</td><td style="text-align: right">Candidate DWV defective interfering particle intervention (not yet field-trialled)</td></tr><tr><td style="text-align: left">Entity <code>:cambridgeshire_osr</code></td><td style="text-align: right"><code>:knowledge_gap</code></td><td style="text-align: right"><code>:observational_proxy</code></td><td style="text-align: right">IllustrativePollinatorLandscape</td><td style="text-align: right">Illustrative UK agricultural landscape monitoring scenarios</td></tr></table><h2 id="2.-Lossless-GloBI-Provenance-Interchange-and-Automatic-Missing-DOI-Flagging"><a class="docs-heading-anchor" href="#2.-Lossless-GloBI-Provenance-Interchange-and-Automatic-Missing-DOI-Flagging">2. Lossless GloBI Provenance Interchange &amp; Automatic Missing-DOI Flagging</a><a id="2.-Lossless-GloBI-Provenance-Interchange-and-Automatic-Missing-DOI-Flagging-1"></a><a class="docs-heading-anchor-permalink" href="#2.-Lossless-GloBI-Provenance-Interchange-and-Automatic-Missing-DOI-Flagging" title="Permalink"></a></h2><p>Global Biotic Interactions (<strong>GloBI</strong>; (Poelen et al. 2014)) standardises species-interaction records with OBO Relations Ontology (<code>RO_*</code>) URIs and publication DOIs. Pure-Julia <code>export_globi</code> and <code>import_globi</code> demonstrate two essential provenance guarantees:</p><ol><li><strong>Lossless biotic-subgraph round-trip:</strong> exporting the ecological  interaction relations of <code>pollinator_multistressor_kg()</code> emits OBO  <code>RO_*</code> URIs, DOIs, and <code>ecorecipesEvidenceGrade</code> metadata so  re-importing preserves 100% of edge grades (<code>:empirical</code>,  <code>:expert_elicitation</code>, <code>:knowledge_gap</code>).</li><li><strong>Automatic unattributed-record flagging:</strong> when ingesting a raw  external GloBI TSV without <code>ecorecipes*</code> columns, rows carrying a  <code>referenceDoi</code> or citation are graded <code>:empirical</code>, whereas any  interaction row missing a citation and DOI is automatically flagged  <code>:knowledge_gap</code> (<code>gap_class = :observational_proxy</code>) — and remains  flagged across subsequent export/re-import cycles.</li></ol><pre><code class="language-julia hljs"># 2A. Export and re-import biotic interactions from pollinator_multistressor_kg()
+biotic_rels = [:visits_flower, :carries_virus, :susceptible_to_virus, :applied_to_crop, :expresses_defence, :counteracts_virus]
+globi_pol_tsv = export_globi(g_pol; relations = biotic_rels)
+g_pol_rt = import_globi(IOBuffer(globi_pol_tsv); name = :pollinator_globi_rt)
+aud_pol_rt = assert_complete_provenance(g_pol_rt)
+
+# 2B. Raw GloBI TSV containing three DOI-cited interactions and one unattributed row
+raw_globi_tsv = &quot;&quot;&quot;
+sourceTaxonId\tsourceTaxonName\tsourceTaxonRank\tinteractionTypeName\tinteractionTypeId\ttargetTaxonId\ttargetTaxonName\ttargetTaxonRank\tlocalityName\tdecimalLatitude\tdecimalLongitude\teventDate\treferenceDoi
+NCBI:7460\tApis mellifera\tspecies\tvisitsFlowersOf\thttp://purl.obolibrary.org/obo/RO_0002622\tNCBI:57577\tTrifolium pratense\tspecies\tSussex Chalk Down\t50.86\t-0.14\t2024-06-12\t10.1002/ecy.3801
+NCBI:30195\tBombus terrestris\tspecies\tpollinates\thttp://purl.obolibrary.org/obo/RO_0002455\tNCBI:57577\tTrifolium pratense\tspecies\tSussex Chalk Down\t50.86\t-0.14\t2024-06-12\t10.1002/ecy.3801
+NCBI:198112\tDeformed wing virus\tspecies\tpathogenOf\thttp://purl.obolibrary.org/obo/RO_0002556\tNCBI:7460\tApis mellifera\tspecies\tDevon Arable Margin\t50.72\t-3.53\t2024-07-01\t10.3390/v8030066
+NCBI:30195\tBombus terrestris\tspecies\tvisitsFlowersOf\thttp://purl.obolibrary.org/obo/RO_0002622\tNCBI:3708\tBrassica napus\tspecies\tCambridgeshire OSR Fen\t52.28\t0.14\t2024-05-18\t
+&quot;&quot;&quot;
+
+g_raw = import_globi(IOBuffer(raw_globi_tsv); name = :uk_pollinator_raw_globi)
+raw_rt_tsv = export_globi(g_raw)
+g_raw_rt = import_globi(IOBuffer(raw_rt_tsv); name = :uk_pollinator_raw_globi_rt)
+
+md_table(
+    [&quot;GloBI Workflow&quot;, &quot;Taxa&quot;, &quot;Edges&quot;, &quot;Empirical Edges&quot;, &quot;Expert Edges&quot;, &quot;Gap Edges&quot;, &quot;Complete&quot;],
+    [
+        [
+            &quot;Pollinator KG biotic subgraph RT&quot;,
+            aud_pol_rt.total_entities,
+            aud_pol_rt.total_edges,
+            aud_pol_rt.edge_grade_counts[:empirical],
+            aud_pol_rt.edge_grade_counts[:expert_elicitation],
+            aud_pol_rt.edge_grade_counts[:knowledge_gap],
+            aud_pol_rt.complete,
+        ],
+        [
+            &quot;Raw GloBI TSV (1 missing DOI)&quot;,
+            provenance_audit(g_raw).total_entities,
+            provenance_audit(g_raw).total_edges,
+            provenance_audit(g_raw).edge_grade_counts[:empirical],
+            provenance_audit(g_raw).edge_grade_counts[:expert_elicitation],
+            provenance_audit(g_raw).edge_grade_counts[:knowledge_gap],
+            provenance_audit(g_raw).complete,
+        ],
+        [
+            &quot;Raw GloBI TSV after export/re-import&quot;,
+            provenance_audit(g_raw_rt).total_entities,
+            provenance_audit(g_raw_rt).total_edges,
+            provenance_audit(g_raw_rt).edge_grade_counts[:empirical],
+            provenance_audit(g_raw_rt).edge_grade_counts[:expert_elicitation],
+            provenance_audit(g_raw_rt).edge_grade_counts[:knowledge_gap],
+            provenance_audit(g_raw_rt).complete,
+        ],
+    ],
+)</code></pre><table><tr><th style="text-align: left">GloBI Workflow</th><th style="text-align: right">Taxa</th><th style="text-align: right">Edges</th><th style="text-align: right">Empirical Edges</th><th style="text-align: right">Expert Edges</th><th style="text-align: right">Gap Edges</th><th style="text-align: right">Complete</th></tr><tr><td style="text-align: left">Pollinator KG biotic subgraph RT</td><td style="text-align: right">28</td><td style="text-align: right">72</td><td style="text-align: right">61</td><td style="text-align: right">7</td><td style="text-align: right">4</td><td style="text-align: right">yes</td></tr><tr><td style="text-align: left">Raw GloBI TSV (1 missing DOI)</td><td style="text-align: right">5</td><td style="text-align: right">4</td><td style="text-align: right">3</td><td style="text-align: right">0</td><td style="text-align: right">1</td><td style="text-align: right">yes</td></tr><tr><td style="text-align: left">Raw GloBI TSV after export/re-import</td><td style="text-align: right">5</td><td style="text-align: right">4</td><td style="text-align: right">3</td><td style="text-align: right">0</td><td style="text-align: right">1</td><td style="text-align: right">yes</td></tr></table><p>Inspecting every edge of the re-imported raw GloBI graph confirms that the uncited <em>Bombus terrestris</em> -\&gt; <em>Brassica napus</em> interaction automatically carries <code>:knowledge_gap</code> (<code>gap_class = :observational_proxy</code>) alongside its OBO <code>RO_0002622</code> URI:</p><pre><code class="language-julia hljs">md_table(
+    [&quot;GloBI Edge&quot;, &quot;OBO RO URI&quot;, &quot;Reference DOI&quot;, &quot;Grade&quot;, &quot;Gap Class&quot;],
+    [
+        [
+            &quot;$(entity(g_raw_rt, e.subject).label) --$(e.relation)--&gt; $(entity(g_raw_rt, e.object).label)&quot;,
+            get(e.properties, :ro_uri, &quot;—&quot;),
+            isempty(e.provenance.doi) ? &quot;*(missing)*&quot; : e.provenance.doi,
+            e.provenance.grade,
+            e.provenance.gap_class,
+        ] for e in relations(g_raw_rt)
+    ],
+)</code></pre><table><tr><th style="text-align: left">GloBI Edge</th><th style="text-align: right">OBO RO URI</th><th style="text-align: right">Reference DOI</th><th style="text-align: right">Grade</th><th style="text-align: right">Gap Class</th></tr><tr><td style="text-align: left">Apis mellifera –visits<em>flowers</em>of–\&gt; Trifolium pratense</td><td style="text-align: right">http://purl.obolibrary.org/obo/RO_0002622</td><td style="text-align: right">10.1002/ecy.3801</td><td style="text-align: right"><code>:empirical</code></td><td style="text-align: right">—</td></tr><tr><td style="text-align: left">Bombus terrestris –pollinates–\&gt; Trifolium pratense</td><td style="text-align: right">http://purl.obolibrary.org/obo/RO_0002455</td><td style="text-align: right">10.1002/ecy.3801</td><td style="text-align: right"><code>:empirical</code></td><td style="text-align: right">—</td></tr><tr><td style="text-align: left">Deformed wing virus –pathogen_of–\&gt; Apis mellifera</td><td style="text-align: right">http://purl.obolibrary.org/obo/RO_0002556</td><td style="text-align: right">10.3390/v8030066</td><td style="text-align: right"><code>:empirical</code></td><td style="text-align: right">—</td></tr><tr><td style="text-align: left">Bombus terrestris –visits<em>flowers</em>of–\&gt; Brassica napus</td><td style="text-align: right">http://purl.obolibrary.org/obo/RO_0002622</td><td style="text-align: right"><em>(missing)</em></td><td style="text-align: right"><code>:knowledge_gap</code></td><td style="text-align: right"><code>:observational_proxy</code></td></tr></table><h2 id="3.-SHACL-Contract-Validation-and-Stratified-Datalog-Spillover-Screening"><a class="docs-heading-anchor" href="#3.-SHACL-Contract-Validation-and-Stratified-Datalog-Spillover-Screening">3. SHACL Contract Validation &amp; Stratified Datalog Spillover Screening</a><a id="3.-SHACL-Contract-Validation-and-Stratified-Datalog-Spillover-Screening-1"></a><a class="docs-heading-anchor-permalink" href="#3.-SHACL-Contract-Validation-and-Stratified-Datalog-Spillover-Screening" title="Permalink"></a></h2><p>The strict <code>ValidationSchema</code> for <code>pollinator_multistressor_kg()</code> enforces that every <code>:Pollinator</code> visits at least one DoPI <code>:ForagePlant</code>, every <code>:LandscapeSite</code> records at least one forage plant, LD50 values are non-negative, and every node and edge carries provenance (<code>require_provenance = true</code>):</p><pre><code class="language-julia hljs">println(&quot;Baseline Pollinator KG conforms (schema + provenance): &quot;, validate_graph(g_pol, vs_pol).conforms)
+
+g_bad = copy(g_pol)
+add_entity!(
+    g_bad,
+    :unattributed_bee,
+    :Pollinator;
+    label = &quot;Unattributed Solitary Bee&quot;,
+    properties = (
+        common_name = &quot;Unattributed Solitary Bee&quot;,
+        latin_name = &quot;Andrena sp.&quot;,
+        guild = :solitary_bee,
+        sociality = :solitary,
+    ),
+)
+rep_bad = validate_graph(g_bad, vs_pol)
+println(&quot;With unattributed pollinator lacking forage links — conforms: &quot;, rep_bad.conforms, &quot; (&quot;, length(rep_bad.violations), &quot; violations):&quot;)
+for v in rep_bad.violations
+    println(&quot;  - [&quot;, v.constraint_name, &quot;] &quot;, v.message)
+end</code></pre><pre><code class="nohighlight hljs">Baseline Pollinator KG conforms (schema + provenance): true
+With unattributed pollinator lacking forage links — conforms: false (2 violations):
+  - [visits_flower] Entity :unattributed_bee has 0 :visits_flower link(s), fewer than min_count = 1
+  - [provenance] Entity :unattributed_bee is missing required EntryProvenance</code></pre><p>Next we execute <code>pollinator_spillover_rules()</code> together with three binary materialisable predicates to discover shared-flower viral spillover bridges, immune-suppressing pesticide–virus co-exposures (<code>LD50 &lt; 1.0 ug/bee</code>), and antiviral matches — and verify conservative weakest-premise provenance propagation across <code>:empirical</code>, <code>:expert_elicitation</code>, and <code>:knowledge_gap</code> inference chains:</p><pre><code class="language-julia hljs">extra_pol_rules = &quot;&quot;&quot;
+managed_to_wild_bridge(Managed, Wild) :-
+    floral_spillover_hub(_, Managed, Wild, _).
+
+chemical_coexposes_wild(Chem, Wild) :-
+    pesticide_virus_coexposure(Wild, Chem, _).
+
+defence_protects_wild(Def, Wild) :-
+    antiviral_candidate_match(Wild, _, Def).
+&quot;&quot;&quot;
+
+dl_pol = reason_datalog(g_pol, pollinator_spillover_rules() * &quot;\n&quot; * extra_pol_rules; track_provenance = true)
+hubs = Datalog.facts(dl_pol, :floral_spillover_hub)
+coexp = Datalog.facts(dl_pol, :pesticide_virus_coexposure)
+antiv = Datalog.facts(dl_pol, :antiviral_candidate_match)
+
+hub_counts = Dict{Symbol, Int}()
+for t in hubs
+    hub_counts[t[1]] = get(hub_counts, t[1], 0) + 1
+end
+
+println(&quot;Derived floral spillover hub tuples (Plant, Managed, Wild, Virus): &quot;, length(hubs))
+println(&quot;Derived pesticide-virus co-exposure triples (Wild, Chem, Virus):   &quot;, length(coexp))
+println(&quot;Derived antiviral candidate matches (Wild, Virus, Defence):        &quot;, length(antiv))
+
+println(&quot;\nProof tree for Bombus terrestris × Imidacloprid × DWV-B co-exposure:&quot;)
+println(explain_derivation(dl_pol, :pesticide_virus_coexposure, :bombus_terrestris, :imidacloprid, :dwv_b))
+
+g_mat = copy(g_pol)
+n_br = materialize_datalog!(g_mat, dl_pol, :managed_to_wild_bridge)
+n_ch = materialize_datalog!(g_mat, dl_pol, :chemical_coexposes_wild)
+n_df = materialize_datalog!(g_mat, dl_pol, :defence_protects_wild)
+
+p_br = edge_provenance(g_mat, :apis_mellifera, :managed_to_wild_bridge, :bombus_terrestris)
+p_ch = edge_provenance(g_mat, :imidacloprid, :chemical_coexposes_wild, :bombus_terrestris)
+p_def_emp = edge_provenance(g_mat, :defensin_1, :defence_protects_wild, :osmia_bicornis)
+p_def_dip = edge_provenance(g_mat, :dwv_defective_interfering, :defence_protects_wild, :bombus_terrestris)
+
+println(&quot;\nMaterialised edges: &quot;, n_br, &quot; managed_to_wild_bridge, &quot;, n_ch, &quot; chemical_coexposes_wild, &quot;, n_df, &quot; defence_protects_wild (complete = &quot;, provenance_audit(g_mat).complete, &quot;).&quot;)
+println(&quot;  apis_mellifera --managed_to_wild_bridge--&gt; bombus_terrestris:          &quot;, p_br.grade)
+println(&quot;  imidacloprid --chemical_coexposes_wild--&gt; bombus_terrestris:           &quot;, p_ch.grade)
+println(&quot;  defensin_1 --defence_protects_wild--&gt; osmia_bicornis:                  &quot;, p_def_emp.grade)
+println(&quot;  dwv_defective_interfering --defence_protects_wild--&gt; bombus_terrestris: &quot;, p_def_dip.grade, &quot; (gap_class = &quot;, p_def_dip.gap_class, &quot;)&quot;)</code></pre><pre><code class="nohighlight hljs">Derived floral spillover hub tuples (Plant, Managed, Wild, Virus): 36
+Derived pesticide-virus co-exposure triples (Wild, Chem, Virus):   26
+Derived antiviral candidate matches (Wild, Virus, Defence):        11
+
+Proof tree for Bombus terrestris × Imidacloprid × DWV-B co-exposure:
+pesticide_virus_coexposure(bombus_terrestris, imidacloprid, dwv_b) [rule 3]
+  floral_spillover_hub(brassica_napus, apis_mellifera, bombus_terrestris, dwv_b) [rule 1]
+    guild(apis_mellifera, managed_bee) [EDB]
+    carries_virus(apis_mellifera, dwv_b) [EDB]
+    visits_flower(apis_mellifera, brassica_napus) [EDB]
+    visits_flower(bombus_terrestris, brassica_napus) [EDB]
+    susceptible_to_virus(bombus_terrestris, dwv_b) [EDB]
+  applied_to_crop(imidacloprid, brassica_napus) [EDB]
+  high_toxicity_immunosuppressor(imidacloprid) [rule 2]
+    agrochemical(imidacloprid) [EDB]
+    sublethal_immune_suppression(imidacloprid, true) [EDB]
+    acute_oral_ld50_ug_bee(imidacloprid, 0.0037) [EDB]
+
+Materialised edges: 4 managed_to_wild_bridge, 8 chemical_coexposes_wild, 7 defence_protects_wild (complete = true).
+  apis_mellifera --managed_to_wild_bridge--&gt; bombus_terrestris:          empirical
+  imidacloprid --chemical_coexposes_wild--&gt; bombus_terrestris:           expert_elicitation
+  defensin_1 --defence_protects_wild--&gt; osmia_bicornis:                  empirical
+  dwv_defective_interfering --defence_protects_wild--&gt; bombus_terrestris: knowledge_gap (gap_class = structural)</code></pre><p>Notice the clean three-tier separation under <code>materialize_datalog!</code>: DoPI + Virus-Host DB shared-flower bridges remain <code>:empirical</code>, pesticide co-exposure chains touching <code>:applied_to_crop</code> drop to <code>:expert_elicitation</code>, and antiviral candidate matches separate DRAMP 4.0 natural peptides (<code>:empirical</code>) from the hypothetical DWV defective interfering particle (<code>:knowledge_gap</code>, <code>gap_class = :structural</code>).</p><pre><code class="language-julia hljs">chem_ents = sort(
+    entities(g_pol; kind = :Agrochemical);
+    by = e -&gt; Float64(e.properties[:acute_oral_ld50_ug_bee]),
+    rev = true,
+)
+chem_lbls = [e.label for e in chem_ents]
+chem_tox = [-log10(Float64(e.properties[:acute_oral_ld50_ug_bee])) for e in chem_ents]
+yc = collect(1:length(chem_lbls))
+imm_idx = [i for (i, e) in enumerate(chem_ents) if e.properties[:sublethal_immune_suppression]]
+non_idx = [i for (i, e) in enumerate(chem_ents) if !e.properties[:sublethal_immune_suppression]]
+
+p_left = Plots.bar(
+    yc[imm_idx],
+    chem_tox[imm_idx];
+    orientation = :h,
+    bar_width = 0.56,
+    color = &quot;#D55E00&quot;,
+    label = &quot;Immune-suppressing&quot;,
+    yticks = (yc, chem_lbls),
+    ylims = (0.3, 6.85),
+    xlims = (-1.8, 3.2),
+    xlabel = &quot;Acute oral toxicity  -log10(LD50, µg/bee)&quot;,
+    title = &quot;PPDB Toxicity &amp; Immune Suppression&quot;,
+    legend = :top,
+    legend_columns = 1,
+)
+Plots.bar!(
+    p_left,
+    yc[non_idx],
+    chem_tox[non_idx];
+    orientation = :h,
+    bar_width = 0.56,
+    color = &quot;#0072B2&quot;,
+    label = &quot;Not suppressing&quot;,
+)
+Plots.vline!(p_left, [0.0]; linestyle = :dash, color = &quot;#1A202C&quot;, linewidth = 1, label = false)
+Plots.annotate!(p_left, 0.14, 1.55, Plots.text(&quot;LD50 &lt; 1 µg/bee\n(Datalog flag)&quot;, 8, :left, &quot;#D55E00&quot;))
+
+plant_ents = sort(
+    entities(g_pol; kind = :ForagePlant);
+    by = e -&gt; get(hub_counts, e.id, 0),
+)
+pl_lbls = [e.label for e in plant_ents]
+pl_vals = [Float64(get(hub_counts, e.id, 0)) for e in plant_ents]
+pl_cols = [e.properties[:habitat_type] === :arable_crop ? &quot;#D55E00&quot; : &quot;#009E73&quot; for e in plant_ents]
+yp = collect(1:length(pl_lbls))
+
+p_right = Plots.bar(
+    yp,
+    pl_vals;
+    orientation = :h,
+    bar_width = 0.58,
+    color = pl_cols,
+    alpha = 0.90,
+    legend = false,
+    yticks = (yp, pl_lbls),
+    ylims = (0.3, length(yp) + 0.7),
+    xlims = (0.0, maximum(pl_vals) * 1.28),
+    xlabel = &quot;Derived spillover tuples (Apis × Wild × Virus)&quot;,
+    title = &quot;DoPI Shared-Flower Spillover Hubs&quot;,
+)
+for (idx, v) in enumerate(pl_vals)
+    tag = v == 0 ? &quot;0 (no Apis link)&quot; : &quot;$(Int(round(v)))&quot;
+    x_pos = v == 0 ? 0.55 : v + 0.35
+    Plots.annotate!(p_right, x_pos, idx, Plots.text(tag, 8, :left, &quot;#1A202C&quot;))
+end
+
+fig_pol1 = Plots.plot(
+    p_left,
+    p_right;
+    layout = (1, 2),
+    size = (980, 440),
+    left_margin = 10Plots.mm,
+    right_margin = 5Plots.mm,
+    bottom_margin = 7Plots.mm,
+    top_margin = 5Plots.mm,
+)
+png_figure(fig_pol1)</code></pre><p><img src="../08_pollinator_multistressor_and_spillover_kg_files/figure-commonmark/fig-pollinator-toxicity-and-hubs-output-1.png" alt/></p><p>Figure 2: Left: PPDB/ECOTOX acute oral bee toxicity (<code>-log10(LD50)</code> in µg/bee) across five UK agrochemicals coloured by sublethal immune suppression, showing the <code>LD50 &lt; 1 µg/bee</code> threshold that flags imidacloprid, thiamethoxam, and sulfoxaflor in Datalog. Right: number of derived <em>Apis</em>-to-wild-bee viral spillover tuples per DoPI forage plant, showing why shared mass-flowering crops (<em>Brassica napus</em>) and hedgerow/meadow hubs (<em>Rubus fruticosus</em>, <em>Trifolium pratense</em>) concentrate multi-stressor spillover pathways.</p><h2 id="4.-Exact-ProbLog-Multi-Stressor-Cascades,-Exposure-Sweep-and-Conditional-VOI"><a class="docs-heading-anchor" href="#4.-Exact-ProbLog-Multi-Stressor-Cascades,-Exposure-Sweep-and-Conditional-VOI">4. Exact ProbLog Multi-Stressor Cascades, Exposure Sweep &amp; Conditional VOI</a><a id="4.-Exact-ProbLog-Multi-Stressor-Cascades,-Exposure-Sweep-and-Conditional-VOI-1"></a><a class="docs-heading-anchor-permalink" href="#4.-Exact-ProbLog-Multi-Stressor-Cascades,-Exposure-Sweep-and-Conditional-VOI" title="Permalink"></a></h2><p>We evaluate <code>pollinator_resilience_problog()</code> across four <code>do</code>-intervention portfolios — <code>:status_quo</code>, <code>:floral_strips</code>, <code>:antiviral_dip</code>, and <code>:combined</code> — and sweep landscape <code>neonic_exposure</code> probability across <code>p_neonic ∈ [0.0, 0.80]</code> to test how strongly pollinator protection rankings depend on local pesticide pressure.</p><p>All probabilities, action costs (<code>0</code>, <code>18</code>, <code>24</code>, <code>38</code> illustrative budget units), utility weights (<code>100</code> for <code>pollination_service_maintained</code>, <code>-30</code> for <code>dwv_epizootic</code>), EVPI, EVSI, and the 75% pollination-service <code>ChanceGuardrail</code> below are strictly <strong>conditional on this propositional model and illustrative parameterisation</strong>.</p><pre><code class="language-julia hljs">pol_prog = pollinator_resilience_problog()
+pol_actions = [
+    :status_quo =&gt; [&quot;antiviral_resilience&quot; =&gt; false, &quot;floral_strip_buffer&quot; =&gt; false],
+    :floral_strips =&gt; [&quot;antiviral_resilience&quot; =&gt; false, &quot;floral_strip_buffer&quot; =&gt; true],
+    :antiviral_dip =&gt; [&quot;antiviral_resilience&quot; =&gt; true, &quot;floral_strip_buffer&quot; =&gt; false],
+    :combined =&gt; [&quot;antiviral_resilience&quot; =&gt; true, &quot;floral_strip_buffer&quot; =&gt; true],
+]
+pol_cmp = compare_policy_scenarios(pol_prog, pol_actions; exact = true)
+
+md_table(
+    [&quot;Pollinator Policy Regime&quot;, &quot;P(DWV Epizootic)&quot;, &quot;P(Wild Colony Survival)&quot;, &quot;P(Pollination Service)&quot;],
+    [
+        [
+            act,
+            pol_cmp[act, &quot;dwv_epizootic&quot;],
+            pol_cmp[act, &quot;wild_bee_colony_survival&quot;],
+            pol_cmp[act, &quot;pollination_service_maintained&quot;],
+        ] for (act, _) in pol_actions
+    ];
+    digits = 4,
+)</code></pre><table><tr><th style="text-align: left">Pollinator Policy Regime</th><th style="text-align: right">P(DWV Epizootic)</th><th style="text-align: right">P(Wild Colony Survival)</th><th style="text-align: right">P(Pollination Service)</th></tr><tr><td style="text-align: left"><code>:status_quo</code></td><td style="text-align: right">53/125 (0.424)</td><td style="text-align: right">733/1250 (0.5864)</td><td style="text-align: right">733/1250 (0.5864)</td></tr><tr><td style="text-align: left"><code>:floral_strips</code></td><td style="text-align: right">32/125 (0.256)</td><td style="text-align: right">889/1250 (0.7112)</td><td style="text-align: right">3917/5000 (0.7834)</td></tr><tr><td style="text-align: left"><code>:antiviral_dip</code></td><td style="text-align: right">18/125 (0.144)</td><td style="text-align: right">993/1250 (0.7944)</td><td style="text-align: right">993/1250 (0.7944)</td></tr><tr><td style="text-align: left"><code>:combined</code></td><td style="text-align: right">9/125 (0.072)</td><td style="text-align: right">1059/1250 (0.8472)</td><td style="text-align: right">4427/5000 (0.8854)</td></tr></table><pre><code class="language-julia hljs">dp_pol = kg_decision_problem(
+    pol_prog,
+    pol_actions,
+    [&quot;pollination_service_maintained&quot; =&gt; 100, &quot;dwv_epizootic&quot; =&gt; -30];
+    exact = true,
+    states = [&quot;neonic_exposure&quot;],
+    action_costs = [:status_quo =&gt; 0, :floral_strips =&gt; 18, :antiviral_dip =&gt; 24, :combined =&gt; 38],
+    baseline = :status_quo,
+)
+res_pol_meu = decide(dp_pol, MaxExpectedUtility())
+v_pol_evpi = evpi(dp_pol)
+exp_pol = Experiment(
+    Rational{BigInt}[17 // 20 3 // 20; 3 // 20 17 // 20];
+    signals = [:residues_detected, :residues_clean],
+    states = dp_pol.payoff.states,
+)
+v_pol_evsi = evsi(dp_pol, exp_pol)
+
+dp_pol_surv = kg_decision_problem(
+    pol_prog,
+    pol_actions,
+    [&quot;pollination_service_maintained&quot; =&gt; 1];
+    exact = true,
+    states = [&quot;neonic_exposure&quot;],
+)
+gr_pol_70 = ChanceGuardrail(:pollination_floor_70, dp_pol_surv.payoff, 7 // 10, 1 // 1)
+gr_pol_75 = ChanceGuardrail(:pollination_floor_75, dp_pol_surv.payoff, 3 // 4, 1 // 1)
+aud_pol_70 = guardrail_audit(dp_pol, [gr_pol_70])
+aud_pol_75 = guardrail_audit(dp_pol, [gr_pol_75])
+
+md_table(
+    [&quot;Conditional Decision Quantity (Illustrative Priors)&quot;, &quot;Exact Value&quot;],
+    [
+        [&quot;Unconstrained MEU policy (model-conditional)&quot;, first_choice(res_pol_meu)],
+        [&quot;Exact EVPI (resolve landscape neonicotinoid exposure)&quot;, v_pol_evpi],
+        [&quot;Exact EVSI (85%-accurate pollen-residue assay)&quot;, v_pol_evsi],
+        [&quot;Guardrail-compliant policy (`P(pollination) &gt;= 0.70` in all states)&quot;, aud_pol_70.pure_action],
+        [&quot;70% guardrail shadow cost (illustrative units)&quot;, aud_pol_70.shadow_cost_pure],
+        [&quot;Strict 75% worst-state guardrail (`P(pollination) &gt;= 0.75`)&quot;, aud_pol_75.pure_action === nothing ? &quot;infeasible (max 0.7495 under exposure)&quot; : aud_pol_75.pure_action],
+    ],
+)</code></pre><table><tr><th style="text-align: left">Conditional Decision Quantity (Illustrative Priors)</th><th style="text-align: right">Exact Value</th></tr><tr><td style="text-align: left">Unconstrained MEU policy (model-conditional)</td><td style="text-align: right"><code>:floral_strips</code></td></tr><tr><td style="text-align: left">Exact EVPI (resolve landscape neonicotinoid exposure)</td><td style="text-align: right">11/5 (2.2)</td></tr><tr><td style="text-align: left">Exact EVSI (85%-accurate pollen-residue assay)</td><td style="text-align: right">113/500 (0.226)</td></tr><tr><td style="text-align: left">Guardrail-compliant policy (<code>P(pollination) &gt;= 0.70</code> in all states)</td><td style="text-align: right"><code>:combined</code></td></tr><tr><td style="text-align: left">70% guardrail shadow cost (illustrative units)</td><td style="text-align: right">107/25 (4.28)</td></tr><tr><td style="text-align: left">Strict 75% worst-state guardrail (<code>P(pollination) &gt;= 0.75</code>)</td><td style="text-align: right">infeasible (max 0.7495 under exposure)</td></tr></table><p>Notice the sharp sensitivity revealed by exact rational arithmetic: whilst <code>:combined</code> achieves an unconditional pollination probability of <code>0.8854</code>, under confirmed neonicotinoid exposure its worst-state probability drops to <code>1499/2000 = 0.7495</code> — clearing a <code>70%</code> worst-state guardrail (at an illustrative shadow cost relative to <code>:floral_strips</code>) whilst falling <code>0.0005</code> short of a strict <code>75%</code> worst-state floor.</p><p>Now sweep background landscape neonicotinoid/sulfoximine exposure <code>p_neonic ∈ [0.0, 0.80]</code>:</p><pre><code class="language-julia hljs">function pollinator_neonic_sweep_problog(r_neo::Rational{BigInt})
+    neo_fact = r_neo == 0 ? &quot;&quot; : &quot;$(numerator(r_neo))/$(denominator(r_neo))::neonic_exposure.&quot;
+    return ProbLog.parse_problog(
+        &quot;&quot;&quot;
+        $neo_fact
+        4/5::shared_flower_contact.
+        1/5::antiviral_resilience.
+        1/5::floral_strip_buffer.
+
+        4/5::dwv_epizootic :- shared_flower_contact, neonic_exposure, \\+antiviral_resilience, \\+floral_strip_buffer.
+        3/10::dwv_epizootic :- shared_flower_contact, neonic_exposure, antiviral_resilience, \\+floral_strip_buffer.
+        1/2::dwv_epizootic :- shared_flower_contact, neonic_exposure, \\+antiviral_resilience, floral_strip_buffer.
+        3/20::dwv_epizootic :- shared_flower_contact, neonic_exposure, antiviral_resilience, floral_strip_buffer.
+
+        7/20::dwv_epizootic :- shared_flower_contact, \\+neonic_exposure, \\+antiviral_resilience, \\+floral_strip_buffer.
+        1/10::dwv_epizootic :- shared_flower_contact, \\+neonic_exposure, antiviral_resilience, \\+floral_strip_buffer.
+        1/5::dwv_epizootic :- shared_flower_contact, \\+neonic_exposure, \\+antiviral_resilience, floral_strip_buffer.
+        1/20::dwv_epizootic :- shared_flower_contact, \\+neonic_exposure, antiviral_resilience, floral_strip_buffer.
+
+        wild_bee_colony_survival :- \\+dwv_epizootic, \\+neonic_exposure.
+        3/4::wild_bee_colony_survival :- \\+dwv_epizootic, neonic_exposure.
+        1/5::wild_bee_colony_survival :- dwv_epizootic, \\+neonic_exposure.
+        1/20::wild_bee_colony_survival :- dwv_epizootic, neonic_exposure.
+
+        pollination_service_maintained :- wild_bee_colony_survival.
+        1/4::pollination_service_maintained :- \\+wild_bee_colony_survival, floral_strip_buffer.
+
+        query(pollination_service_maintained).
+        &quot;&quot;&quot;,
+    )
+end
+
+neo_grid = Rational{BigInt}[0 // 1, 1 // 10, 1 // 5, 3 // 10, 2 // 5, 1 // 2, 3 // 5, 7 // 10, 4 // 5]
+p_sq = Float64[]
+p_fl = Float64[]
+p_av = Float64[]
+p_cb = Float64[]
+
+for r in neo_grid
+    sw = compare_policy_scenarios(pollinator_neonic_sweep_problog(r), pol_actions; exact = true)
+    push!(p_sq, Float64(sw[:status_quo, &quot;pollination_service_maintained&quot;]))
+    push!(p_fl, Float64(sw[:floral_strips, &quot;pollination_service_maintained&quot;]))
+    push!(p_av, Float64(sw[:antiviral_dip, &quot;pollination_service_maintained&quot;]))
+    push!(p_cb, Float64(sw[:combined, &quot;pollination_service_maintained&quot;]))
+end</code></pre><pre><code class="language-julia hljs">pol_lbls = [&quot;Status\nQuo&quot;, &quot;Floral\nStrips&quot;, &quot;Antiviral\nDIP/HLA&quot;, &quot;Combined&quot;]
+pol_syms = [:status_quo, :floral_strips, :antiviral_dip, :combined]
+v_poll = [Float64(pol_cmp[a, &quot;pollination_service_maintained&quot;]) for a in pol_syms]
+v_dwv = [Float64(pol_cmp[a, &quot;dwv_epizootic&quot;]) for a in pol_syms]
+xp = collect(1:4)
+
+q1 = Plots.bar(
+    xp .- 0.18,
+    v_poll;
+    bar_width = 0.34,
+    color = &quot;#009E73&quot;,
+    label = &quot;Pollination OK&quot;,
+    xticks = (xp, pol_lbls),
+    xlims = (0.4, 4.6),
+    yticks = 0.0:0.25:1.0,
+    ylims = (0.0, 1.20),
+    ylabel = &quot;Exact ProbLog probability&quot;,
+    title = &quot;Baseline Pollinator Regimes (Illustrative Priors)&quot;,
+    legend = :top,
+    legend_columns = 2,
+)
+Plots.bar!(q1, xp .+ 0.18, v_dwv; bar_width = 0.34, color = &quot;#E69F00&quot;, alpha = 0.90, label = &quot;DWV Epizootic&quot;)
+Plots.hline!(q1, [0.75]; linestyle = :dash, color = &quot;#1A202C&quot;, linewidth = 1, label = false)
+Plots.annotate!(q1, 0.48, 0.79, Plots.text(&quot;75% floor&quot;, 8, :left, &quot;#1A202C&quot;))
+
+x_neo = Float64.(neo_grid)
+q2 = Plots.plot(
+    x_neo,
+    p_cb;
+    color = &quot;#0072B2&quot;,
+    marker = :circle,
+    markersize = 4,
+    linewidth = 2,
+    label = &quot;Combined&quot;,
+    xlabel = &quot;Landscape neonicotinoid exposure probability&quot;,
+    ylabel = &quot;P(pollination service maintained)&quot;,
+    title = &quot;Sensitivity to Landscape Pesticide Exposure&quot;,
+    xlims = (-0.02, 0.82),
+    yticks = 0.3:0.1:1.0,
+    ylims = (0.28, 1.12),
+    legend = :top,
+    legend_columns = 2,
+)
+Plots.plot!(q2, x_neo, p_av; color = &quot;#009E73&quot;, marker = :diamond, markersize = 4, linewidth = 2, label = &quot;Antiviral DIP/HLA&quot;)
+Plots.plot!(q2, x_neo, p_fl; color = &quot;#E69F00&quot;, marker = :utriangle, markersize = 4, linewidth = 2, label = &quot;Floral strips&quot;)
+Plots.plot!(q2, x_neo, p_sq; color = &quot;#D55E00&quot;, linestyle = :dash, linewidth = 2, label = &quot;Status quo&quot;)
+Plots.vline!(q2, [0.40]; linestyle = :dashdot, color = &quot;#64748B&quot;, linewidth = 1, label = false)
+Plots.annotate!(q2, 0.42, 0.35, Plots.text(&quot;Baseline (0.40)&quot;, 8, :left, &quot;#475569&quot;))
+
+fig_pol2 = Plots.plot(
+    q1,
+    q2;
+    layout = (1, 2),
+    size = (980, 450),
+    left_margin = 8Plots.mm,
+    right_margin = 5Plots.mm,
+    bottom_margin = 8Plots.mm,
+    top_margin = 5Plots.mm,
+)
+png_figure(fig_pol2)</code></pre><p><img src="../08_pollinator_multistressor_and_spillover_kg_files/figure-commonmark/fig-pollinator-problog-sensitivity-output-1.png" alt/></p><p>Figure 3: Left: exact ProbLog pollination-service maintenance vs. DWV epizootic probabilities across four policy regimes under baseline illustrative priors (<code>p_neonic = 0.40</code>). Right: sensitivity of <code>P(pollination_service_maintained)</code> across landscape neonicotinoid/sulfoximine exposure (<code>p_neonic ∈ [0.0, 0.80]</code>), illustrating how high chemical exposure widens the separation between status quo, single-lever interventions, and combined floral-buffer + antiviral regimes.</p><h2 id="5.-Per-Entry-W3C-PROV-O-Export"><a class="docs-heading-anchor" href="#5.-Per-Entry-W3C-PROV-O-Export">5. Per-Entry W3C PROV-O Export</a><a id="5.-Per-Entry-W3C-PROV-O-Export-1"></a><a class="docs-heading-anchor-permalink" href="#5.-Per-Entry-W3C-PROV-O-Export" title="Permalink"></a></h2><p>Every pollinator, forage plant, agrochemical, viral pathogen, immune defence, and <code>EvidenceLedger</code> DOI exports directly to W3C PROV-O Turtle:</p><pre><code class="language-julia hljs">prov_pol = export_prov_o(g_pol)
+println(&quot;Pollinator Multi-Stressor PROV-O: &quot;, length(split(prov_pol, &#39;\n&#39;)), &quot; lines (&quot;, length(prov_pol), &quot; bytes)\n&quot;)
+
+prov_lines = split(prov_pol, &#39;\n&#39;)
+for anchor in [&quot;ekg:imidacloprid a prov:Entity&quot;, &quot;ekg:dwv_defective_interfering a prov:Entity&quot;]
+    idx = findfirst(l -&gt; startswith(l, anchor), prov_lines)
+    if idx !== nothing
+        println(&quot;Per-entry PROV-O excerpt (&quot;, anchor, &quot;):&quot;)
+        for line in prov_lines[idx:min(idx + 12, length(prov_lines))]
+            println(&quot;  &quot;, line)
+        end
+    end
+end</code></pre><pre><code class="nohighlight hljs">Pollinator Multi-Stressor PROV-O: 2889 lines (139333 bytes)
+
+Per-entry PROV-O excerpt (ekg:imidacloprid a prov:Entity):
+  ekg:imidacloprid a prov:Entity ;
+      rdfs:label &quot;Imidacloprid&quot; ;
+      prov:wasDerivedFrom ekg:prov_entity_imidacloprid ;
+      eco:evidenceGrade &quot;empirical&quot; ;
+      eco:uncertaintyAxis &quot;epistemic&quot; ;
+      eco:citationKey &quot;LewisEtAl2016&quot; ;
+      eco:doi &quot;10.1080/10807039.2016.1169661&quot; ;
+      eco:source &quot;PPDB / US EPA ECOTOX (Lewis et al. 2016; Olker et al. 2022)&quot; ;
+      eco:note &quot;Curated Apis mellifera acute oral LD50 and sublethal immune toxicity profile&quot; .
+  
+  ekg:prov_entity_imidacloprid a prov:Entity, eco:EntryProvenance ;
+      eco:evidenceGrade &quot;empirical&quot; ;
+      eco:uncertaintyAxis &quot;epistemic&quot; ;
+Per-entry PROV-O excerpt (ekg:dwv_defective_interfering a prov:Entity):
+  ekg:dwv_defective_interfering a prov:Entity ;
+      rdfs:label &quot;DWV Defective Interfering Particle&quot; ;
+      prov:wasDerivedFrom ekg:prov_entity_dwv_defective_interfering ;
+      eco:evidenceGrade &quot;knowledge_gap&quot; ;
+      eco:uncertaintyAxis &quot;epistemic&quot; ;
+      eco:gapClass &quot;structural&quot; ;
+      eco:citationKey &quot;ARIATA1PennStateDIP&quot; ;
+      eco:source &quot;Candidate DWV defective interfering particle intervention (not yet field-trialled)&quot; ;
+      eco:note &quot;Illustrative synthetic antiviral DIP candidate pending wild-bee colony efficacy and biosafety validation&quot; .
+  
+  ekg:prov_entity_dwv_defective_interfering a prov:Entity, eco:EntryProvenance ;
+      eco:evidenceGrade &quot;knowledge_gap&quot; ;
+      eco:uncertaintyAxis &quot;epistemic&quot; ;</code></pre><h2 id="6.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation"><a class="docs-heading-anchor" href="#6.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation">6. Limitations of This Model Class &amp; Open-Set Multi-Model Triangulation</a><a id="6.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation-1"></a><a class="docs-heading-anchor-permalink" href="#6.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation" title="Permalink"></a></h2><p>While <code>pollinator_multistressor_kg()</code> unites DoPI, Virus-Host DB, PPDB/ECOTOX, DRAMP 4.0, and GloBI interchange with auditable per-entry provenance, a static typed graph and propositional ProbLog program necessarily omit dynamic ecological, toxicological, and behavioural mechanisms essential for real pollinator risk management:</p><ul><li><strong>Colony age/caste demography and <em>Varroa</em>–virus coupling:</strong> honeybee and bumblebee colonies are age- and caste-structured (queen, nurses, foragers, brood) and in <em>Apis mellifera</em> DWV-A/B transmission is tightly amplified by ectoparasitic <em>Varroa destructor</em> mites, not captured by static carrier edges.</li><li><strong>Seasonal foraging phenology:</strong> floral overlap between managed hives and wild solitary or social bees shifts rapidly across spring oilseed-rape blooms, summer bramble/clover peaks, and late-season resource dearths.</li><li><strong>Continuous sublethal neurotoxicity dose–response curves:</strong> neonicotinoids and sulfoximines impair homing navigation, olfactory learning, queen fecundity, and innate NF-κB/Toll signalling continuously with pollen/nectar concentration rather than as a binary <code>neonic_exposure</code> flag.</li><li><strong>Spatial floral-resource landscapes and pesticide drift:</strong> real foraging ranges (300 m for <em>Osmia</em> vs. \&gt;2 km for <em>Apis</em> and <em>Bombus</em>), field-margin geometry, and multi-year soil residue carryover determine realised exposure and dilution effects of floral strips.</li><li><strong>Bipartite plant–pollinator interaction rewiring:</strong> introducing wildflower strips or losing dominant pollinators alters visitation network nestedness, modularity, and indirect spillover contact rates dynamically.</li><li><strong>Agricultural policy and stakeholder trade-offs:</strong> crop protection derogations, beekeeping density limits, and novel antiviral deployment involve contested economic, regulatory, and conservation priorities (Newman and Peres-Neto 2026).</li></ul><p>Accordingly, <code>pollinator_multistressor_kg()</code> should serve strictly as an <strong>auditable multi-stressor screening and GloBI interchange layer</strong>, triangulated within an open-set multi-model workflow across complementary <code>ecorecipes</code> packages:</p><ul><li><code>BipartiteEcologicalNetworks.jl</code> for weighted plant–pollinator network nestedness, modularity, co-extinction cascades, and dynamic interaction rewiring;</li><li><code>WildlifeEpidemiology.jl</code> for multi-host <em>Varroa</em>–DWV–<em>Bombus</em> spillover transmission models across floral contact networks;</li><li><code>MatrixProjectionModels.jl</code> and <code>PopulationViability.jl</code> for caste-structured colony demography, overwintering survival, and wild-bee population viability;</li><li><code>LandscapeDisturbance.jl</code> for spatially explicit crop-margin mosaics, floral-strip connectivity, and agrochemical drift/degradation; and</li><li><code>EcologicalSensitivity.jl</code> for global sensitivity analysis across uncalibrated floral virus persistence and sublethal pesticide–virus interaction parameters.</li></ul><h2 id="References"><a class="docs-heading-anchor" href="#References">References</a><a id="References-1"></a><a class="docs-heading-anchor-permalink" href="#References" title="Permalink"></a></h2><ul><li>Abiteboul, Serge, Richard Hull, and Victor Vianu. 1995. <em>Foundations of Databases</em>. Addison-Wesley.</li></ul><ul><li>Balfour, Nicholas J., Maria Clara Castellanos, Dave Goulson, Andy Philippides, and Christopher Johnson. 2022. “DoPI: The Database of Pollinator Interactions.” <em>Ecology</em> 103 (11): e3801. <a href="https://doi.org/10.1002/ecy.3801">https://doi.org/10.1002/ecy.3801</a>.</li></ul><ul><li>De Raedt, Luc, Angelika Kimmig, and Hannu Toivonen. 2007. “ProbLog: A Probabilistic Prolog and Its Application in Link Discovery.” <em>Proceedings of the 20th International Joint Conference on Artificial Intelligence (IJCAI)</em>, 2468–73.</li></ul><ul><li>Lewis, Kathleen A., John Tzilivakis, Douglas J. Warner, and Andrew Green. 2016. “An International Database for Pesticide Risk Assessments and Management.” <em>Human and Ecological Risk Assessment</em> 22 (4): 1050–64. <a href="https://doi.org/10.1080/10807039.2016.1169661">https://doi.org/10.1080/10807039.2016.1169661</a>.</li></ul><ul><li>Ma, Tian, Yue Liu, Bing Yu, et al. 2025. “DRAMP 4.0: An Open-Access Data Repository Dedicated to the Clinical Translation of Antimicrobial Peptides.” <em>Nucleic Acids Research</em> 53 (D1). <a href="https://doi.org/10.1093/nar/gkae1046">https://doi.org/10.1093/nar/gkae1046</a>.</li></ul><ul><li>Mihara, Tomoko, Yosuke Nishimura, Yugo Shimizu, et al. 2016. “Linking Virus Genomes with Host Taxonomy.” <em>Viruses</em> 8 (3): 66. <a href="https://doi.org/10.3390/v8030066">https://doi.org/10.3390/v8030066</a>.</li></ul><ul><li>Newman, Erica A., and Pedro R. Peres-Neto. 2026. “Essentially Contested Concepts in Ecology.” <em>Ecological Monographs</em>, ahead of print. <a href="https://doi.org/10.1002/ecm.70098">https://doi.org/10.1002/ecm.70098</a>.</li></ul><ul><li>Poelen, Jorrit H., James D. Simons, and Christopher J. Mungall. 2014. “Global Biotic Interactions: An Open Infrastructure to Share and Analyze Species-Interaction Datasets.” <em>Ecological Informatics</em> 24: 148–59. <a href="https://doi.org/10.1016/j.ecoinf.2014.08.005">https://doi.org/10.1016/j.ecoinf.2014.08.005</a>.</li></ul></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../07_shield_amphibian_holobiont_kg/">« SHIELD Amphibian Skin-Holobiont &amp; Chytrid Biosafety Knowledge Graph</a><a class="docs-footer-nextpage" href="../09_futuremoss_peatland_sphagnum_kg/">FutureMoss Peatland Sphagnum Drought Resilience &amp; Carbon Knowledge Graph »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Thursday 10 December 2026 03:44">Thursday 10 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
