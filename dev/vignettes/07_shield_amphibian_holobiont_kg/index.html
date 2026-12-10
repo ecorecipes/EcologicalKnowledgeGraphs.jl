@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>SHIELD Amphibian Skin-Holobiont &amp; Chytrid Biosafety Knowledge Graph · EcologicalKnowledgeGraphs.jl</title><meta name="title" content="SHIELD Amphibian Skin-Holobiont &amp; Chytrid Biosafety Knowledge Graph · EcologicalKnowledgeGraphs.jl"/><meta property="og:title" content="SHIELD Amphibian Skin-Holobiont &amp; Chytrid Biosafety Knowledge Graph · EcologicalKnowledgeGraphs.jl"/><meta property="twitter:title" content="SHIELD Amphibian Skin-Holobiont &amp; Chytrid Biosafety Knowledge Graph · EcologicalKnowledgeGraphs.jl"/><meta name="description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="og:description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="twitter:description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="og:url" content="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/07_shield_amphibian_holobiont_kg/"/><meta property="twitter:url" content="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/07_shield_amphibian_holobiont_kg/"/><link rel="canonical" href="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/07_shield_amphibian_holobiont_kg/"/><script data-outdated-warner src="../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../assets/documenter.js"></script><script src="../../search_index.js"></script><script src="../../siteinfo.js"></script><script src="../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href="../../">EcologicalKnowledgeGraphs.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../">Home</a></li><li><a class="tocitem" href="../../guide/">User Guide</a></li><li><span class="tocitem">Vignettes</span><ul><li><a class="tocitem" href="../01_marine_food_web_knowledge_graph/">Northeastern Atlantic Marine Food Web Knowledge Graph</a></li><li><a class="tocitem" href="../02_uk_ash_dieback_knowledge_graph/">UK Ash Dieback Knowledge Graph: Disease Triage and Conditional Policy Analysis</a></li><li><a class="tocitem" href="../03_rocky_shore_intertidal_bbnet_kg/">Rocky Shore Intertidal Community Knowledge Graph: Five-Paradigm Triangulation</a></li><li><a class="tocitem" href="../04_mpa_socioecological_bbnet_kg/">Marine Protected Area Socio-Ecological Network Knowledge Graph</a></li><li><a class="tocitem" href="../05_oak_woodland_immunity_and_rnai_kg/">UK Oak Woodland Immunity &amp; RNAi Off-Target Screening Knowledge Graph</a></li><li><a class="tocitem" href="../06_flowering_time_and_seed_priming_kg/">Tree Flowering-Time Regulatory Network &amp; Seed-Priming Knowledge Graph</a></li><li class="is-active"><a class="tocitem" href>SHIELD Amphibian Skin-Holobiont &amp; Chytrid Biosafety Knowledge Graph</a><ul class="internal"><li><a class="tocitem" href="#1.-Loading-the-SHIELD-Holobiont-KG-and-Per-Entry-Provenance-Audit"><span>1. Loading the SHIELD Holobiont KG &amp; Per-Entry Provenance Audit</span></a></li><li><a class="tocitem" href="#2.-Lossless-Biolink-KGX-/-KG-Microbe-Provenance-Round-Trip"><span>2. Lossless Biolink KGX / KG-Microbe Provenance Round-Trip</span></a></li><li><a class="tocitem" href="#3.-SHACL-Contract-Validation-and-Biosafety-First-Datalog-Triage"><span>3. SHACL Contract Validation &amp; Biosafety-First Datalog Triage</span></a></li><li><a class="tocitem" href="#4.-Exact-ProbLog-Bioaugmentation-Cascades,-Durability-Sweep-and-Conditional-VOI"><span>4. Exact ProbLog Bioaugmentation Cascades, Durability Sweep &amp; Conditional VOI</span></a></li><li><a class="tocitem" href="#5.-Per-Entry-W3C-PROV-O-Export"><span>5. Per-Entry W3C PROV-O Export</span></a></li><li><a class="tocitem" href="#6.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation"><span>6. Limitations of This Model Class &amp; Open-Set Multi-Model Triangulation</span></a></li><li><a class="tocitem" href="#References"><span>References</span></a></li></ul></li><li><a class="tocitem" href="../08_pollinator_multistressor_and_spillover_kg/">UK Pollinator Multi-Stressor, Viral Spillover &amp; Immunity Knowledge Graph</a></li><li><a class="tocitem" href="../09_futuremoss_peatland_sphagnum_kg/">FutureMoss Peatland Sphagnum Drought Resilience &amp; Carbon Knowledge Graph</a></li><li><a class="tocitem" href="../10_marram_dune_and_biosafety_kg/">Marram Grass Coastal Dune Adaptation &amp; TA5 Biosafety Governance Knowledge Graph</a></li></ul></li><li><a class="tocitem" href="../../api/">API Reference</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Vignettes</a></li><li class="is-active"><a href>SHIELD Amphibian Skin-Holobiont &amp; Chytrid Biosafety Knowledge Graph</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>SHIELD Amphibian Skin-Holobiont &amp; Chytrid Biosafety Knowledge Graph</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/ecorecipes/EcologicalKnowledgeGraphs.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/ecorecipes/EcologicalKnowledgeGraphs.jl/blob/main/docs/src/vignettes/07_shield_amphibian_holobiont_kg.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="SHIELD-Amphibian-Skin-Holobiont-and-Chytrid-Biosafety-Knowledge-Graph"><a class="docs-heading-anchor" href="#SHIELD-Amphibian-Skin-Holobiont-and-Chytrid-Biosafety-Knowledge-Graph">SHIELD Amphibian Skin-Holobiont &amp; Chytrid Biosafety Knowledge Graph</a><a id="SHIELD-Amphibian-Skin-Holobiont-and-Chytrid-Biosafety-Knowledge-Graph-1"></a><a class="docs-heading-anchor-permalink" href="#SHIELD-Amphibian-Skin-Holobiont-and-Chytrid-Biosafety-Knowledge-Graph" title="Permalink"></a></h1><p>Simon Frost</p><ul><li><a href="#1-loading-the-shield-holobiont-kg--per-entry-provenance-audit">1. Loading the SHIELD Holobiont KG &amp; Per-Entry Provenance Audit</a></li><li><a href="#2-lossless-biolink-kgx--kg-microbe-provenance-round-trip">2. Lossless Biolink KGX / KG-Microbe Provenance Round-Trip</a></li><li><a href="#3-shacl-contract-validation--biosafety-first-datalog-triage">3. SHACL Contract Validation &amp; Biosafety-First Datalog Triage</a></li><li><a href="#4-exact-problog-bioaugmentation-cascades-durability-sweep--conditional-voi">4. Exact ProbLog Bioaugmentation Cascades, Durability Sweep &amp; Conditional VOI</a></li><li><a href="#5-per-entry-w3c-prov-o-export">5. Per-Entry W3C PROV-O Export</a></li><li><a href="#6-limitations-of-this-model-class--open-set-multi-model-triangulation">6. Limitations of This Model Class &amp; Open-Set Multi-Model Triangulation</a></li></ul><blockquote><p><strong>Scope and Epistemic Status.</strong> This vignette analyses a single static knowledge-graph, stratified Datalog, and propositional ProbLog screening model built around <code>shield_amphibian_holobiont_kg()</code>. It is <strong>not</strong> an epidemiological proof of probiotic efficacy, a wild-pond chytridiomycosis forecast, or a regulatory biosafety clearance for releasing wild or engineered commensal bacteria into amphibian habitats. Per-entry <code>ModelProvenance</code> annotations explicitly separate curated database records (<strong>50 of 94 entries, 53.2% <code>:empirical</code></strong> from <strong>AmphiBIO</strong> (Oliveira et al. 2017), the <strong>Woodhams Antifungal Isolates DB / AmphiBac</strong> foundation (Woodhams et al. 2015), <strong>MIBiG 4.0</strong> (Zdouc et al. 2025), and <strong>AmphibianDisease.org</strong> (Koo et al. 2021)) from laboratory <em>in vitro</em> antifungal inhibition extrapolated to wild amphibian skin protection (<strong>16 of 94 entries, 17.0% <code>:proxy_taxon</code></strong>) and hypothetical engineered ARIA TA1 <em>SHIELD</em> commensal lineages, synthetic anti-chytrid antimicrobial peptides, illustrative surveillance site metrics, and uncalibrated ProbLog colonisation/outbreak priors (<strong>28 of 94 entries, 29.8% <code>:knowledge_gap</code></strong>).</p></blockquote><p>Amphibian chytridiomycosis — driven by the global panzootic lineage of <em>Batrachochytrium dendrobatidis</em> (<em>Bd</em>-GPL) and the cold-adapted salamander pathogen <em>B. salamandrivorans</em> (<em>Bsal</em>) — threatens European and UK amphibians, including fire salamanders (<em>Salamandra salamandra</em>) and great crested newts (<em>Triturus cristatus</em>) (Koo et al. 2021). Public ARIA TA1 <em>SHIELD</em> concepts explore augmenting protective amphibian skin microbiomes (such as violacein-producing <em>Janthinobacterium lividum</em> and 2,4-DAPG-producing <em>Pseudomonas fluorescens</em>) alongside thermal refugia, making biosafety-first isolate filtering and interoperable provenance tracking indispensable before mesocosm or field evaluation.</p><p>This standalone vignette focuses exclusively on <code>shield_amphibian_holobiont_kg()</code> and demonstrates:</p><ol><li><strong>Per-entry provenance auditing</strong> distinguishing <code>:empirical</code>  wildlife and BGC records from <code>:proxy_taxon</code> <em>in vitro</em>  extrapolations and <code>:knowledge_gap</code> engineered strains and  surveillance placeholders;</li><li><strong>Lossless Biolink KGX / KG-Microbe provenance interchange</strong>  (<code>export_kgx</code> / <code>import_kgx</code>; (Caufield et al. 2023)), demonstrating  both full-graph round-trip fidelity via <code>ecorecipes_*</code> columns and  automatic Biolink <code>knowledge_level</code> grade mapping;</li><li><strong>SHACL-style validation (<code>require_provenance = true</code>)</strong> and  stratified <code>Datalog.jl</code> biosafety-first probiotic triage  (<code>shield_probiotic_triage_rules</code>, <code>explain_derivation</code>,  <code>materialize_datalog!</code>; (Abiteboul et al. 1995)), automatically  excluding opportunistic hazard <em>Serratia marcescens</em> despite high  <em>in vitro</em> potency;</li><li><strong>Exact <code>Rational{BigInt}</code> <code>ProbLog.jl</code> bioaugmentation scenarios  and durability sensitivity sweeps</strong> (<code>shield_holobiont_problog</code>; (De  Raedt et al. 2007)) wired into model-conditional  <code>DecisionAnalysis.jl</code> <code>evpi</code>, <code>evsi</code>, and <code>ChanceGuardrail</code> audits;  and</li><li><strong>Per-entry W3C PROV-O export</strong> and an explicit review of  epidemiological, microbiome, and governance mechanisms omitted by  static screening graphs.</li></ol><h2 id="1.-Loading-the-SHIELD-Holobiont-KG-and-Per-Entry-Provenance-Audit"><a class="docs-heading-anchor" href="#1.-Loading-the-SHIELD-Holobiont-KG-and-Per-Entry-Provenance-Audit">1. Loading the SHIELD Holobiont KG &amp; Per-Entry Provenance Audit</a><a id="1.-Loading-the-SHIELD-Holobiont-KG-and-Per-Entry-Provenance-Audit-1"></a><a class="docs-heading-anchor-permalink" href="#1.-Loading-the-SHIELD-Holobiont-KG-and-Per-Entry-Provenance-Audit" title="Permalink"></a></h2><pre><code class="language-julia hljs">using Datalog: Datalog
+using DecisionAnalysis: ChanceGuardrail, Experiment, MaxExpectedUtility, decide, evpi,
+    evsi, first_choice, guardrail_audit
+using EcologicalKnowledgeGraphs
+using ProbLog: ProbLog
+
+g_sh, vs_sh = shield_amphibian_holobiont_kg()
+sm = graph_summary(g_sh)
+prov_audit = assert_complete_provenance(g_sh)
+
+md_table(
+    [&quot;Entity Class&quot;, &quot;Count&quot;, &quot;Summary&quot;],
+    [
+        [&quot;:AmphibianHost&quot;, sm.entity_counts[:AmphibianHost], &quot;6 UK/European hosts with AmphiBIO traits&quot;],
+        [&quot;:ChytridPathogen&quot;, sm.entity_counts[:ChytridPathogen], &quot;*Bd*-GPL (19.0 °C opt.) and *Bsal* (12.5 °C opt.)&quot;],
+        [&quot;:BacterialIsolate&quot;, sm.entity_counts[:BacterialIsolate], &quot;5 wild Woodhams DB isolates + 2 hypothetical SHIELD strains&quot;],
+        [&quot;:AntifungalMetabolite&quot;, sm.entity_counts[:AntifungalMetabolite], &quot;4 MIBiG 4.0 natural BGCs + 1 synthetic AMP placeholder&quot;],
+        [&quot;:SurveillanceSite&quot;, sm.entity_counts[:SurveillanceSite], &quot;6 illustrative UK/European sites patterned on AmphibianDisease.org&quot;],
+    ],
+)</code></pre><table><tr><th style="text-align: left">Entity Class</th><th style="text-align: right">Count</th><th style="text-align: right">Summary</th></tr><tr><td style="text-align: left">:AmphibianHost</td><td style="text-align: right">6</td><td style="text-align: right">6 UK/European hosts with AmphiBIO traits</td></tr><tr><td style="text-align: left">:ChytridPathogen</td><td style="text-align: right">2</td><td style="text-align: right"><em>Bd</em>-GPL (19.0 °C opt.) and <em>Bsal</em> (12.5 °C opt.)</td></tr><tr><td style="text-align: left">:BacterialIsolate</td><td style="text-align: right">7</td><td style="text-align: right">5 wild Woodhams DB isolates + 2 hypothetical SHIELD strains</td></tr><tr><td style="text-align: left">:AntifungalMetabolite</td><td style="text-align: right">5</td><td style="text-align: right">4 MIBiG 4.0 natural BGCs + 1 synthetic AMP placeholder</td></tr><tr><td style="text-align: left">:SurveillanceSite</td><td style="text-align: right">6</td><td style="text-align: right">6 illustrative UK/European sites patterned on AmphibianDisease.org</td></tr></table><p>Auditing every entity and directed edge confirms 100% attribution (<code>complete = true</code>) and transparently quantifies how much of the graph rests on published databases versus <em>in vitro</em> transfers or synthetic SHIELD placeholders:</p><pre><code class="language-julia hljs">println(prov_audit)
+provenance_audit_table(g_sh)</code></pre><pre><code class="nohighlight hljs">ProvenanceAudit(:shield_holobiont_ta1, entities=26/26, edges=68/68, complete=true)</code></pre><table><tr><th style="text-align: left">Evidence Grade</th><th style="text-align: right">Entities</th><th style="text-align: right">Edges</th><th style="text-align: right">Total Entries</th><th style="text-align: right">Share (%)</th></tr><tr><td style="text-align: left"><code>:empirical</code></td><td style="text-align: right">17</td><td style="text-align: right">33</td><td style="text-align: right">50</td><td style="text-align: right">53.2%</td></tr><tr><td style="text-align: left"><code>:meta_analysis</code></td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">0.0%</td></tr><tr><td style="text-align: left"><code>:proxy_taxon</code></td><td style="text-align: right">0</td><td style="text-align: right">16</td><td style="text-align: right">16</td><td style="text-align: right">17.0%</td></tr><tr><td style="text-align: left"><code>:expert_elicitation</code></td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">0.0%</td></tr><tr><td style="text-align: left"><code>:knowledge_gap</code></td><td style="text-align: right">9</td><td style="text-align: right">19</td><td style="text-align: right">28</td><td style="text-align: right">29.8%</td></tr><tr><td style="text-align: left"><strong>Total (attributed)</strong></td><td style="text-align: right">26/26</td><td style="text-align: right">68/68</td><td style="text-align: right">94/94</td><td style="text-align: right">100.0% (<code>complete = true</code>)</td></tr></table><pre><code class="language-julia hljs">png_figure(provenance_breakdown_plot(g_sh; title = &quot;SHIELD Amphibian Holobiont KG: Per-Entry Provenance&quot;))</code></pre><p><img src="../07_shield_amphibian_holobiont_kg_files/figure-commonmark/fig-shield-provenance-output-1.png" alt/></p><p>Figure 1: Per-entry <code>ModelProvenance</code> evidence-grade breakdown for <code>shield_amphibian_holobiont_kg()</code> across all 26 entities and 68 directed edges (94 entries total). Curated AmphiBIO, Woodhams DB, MIBiG 4.0, and AmphibianDisease.org biology entries are <code>:empirical</code> (50/94), <em>in vitro</em> inhibition extrapolations are <code>:proxy_taxon</code> (16/94), and hypothetical engineered SHIELD strains plus illustrative site metrics carry <code>:knowledge_gap</code> (28/94).</p><p>Inspecting concrete entries via <code>entity_provenance</code> and <code>edge_provenance</code> illustrates the three active tiers side by side:</p><pre><code class="language-julia hljs">spot_sh = [
+    (&quot;Entity `:salamandra_salamandra`&quot;, entity_provenance(g_sh, :salamandra_salamandra)),
+    (&quot;Entity `:violacein`&quot;, entity_provenance(g_sh, :violacein)),
+    (&quot;Edge `janthinobacterium_lividum --inhibits_pathogen--&gt; bd_gpl`&quot;, edge_provenance(g_sh, :janthinobacterium_lividum, :inhibits_pathogen, :bd_gpl)),
+    (&quot;Entity `:shield_jliv_amp1`&quot;, entity_provenance(g_sh, :shield_jliv_amp1)),
+    (&quot;Entity `:engineered_antichyt_amp`&quot;, entity_provenance(g_sh, :engineered_antichyt_amp)),
+    (&quot;Entity `:eifel_streams`&quot;, entity_provenance(g_sh, :eifel_streams)),
+]
+
+md_table(
+    [&quot;Graph Entry&quot;, &quot;Grade&quot;, &quot;Gap Class&quot;, &quot;Citation Key&quot;, &quot;Source Summary&quot;],
+    [[lbl, p.grade, p.gap_class, p.citation_key, p.source] for (lbl, p) in spot_sh],
+)</code></pre><table><tr><th style="text-align: left">Graph Entry</th><th style="text-align: right">Grade</th><th style="text-align: right">Gap Class</th><th style="text-align: right">Citation Key</th><th style="text-align: right">Source Summary</th></tr><tr><td style="text-align: left">Entity <code>:salamandra_salamandra</code></td><td style="text-align: right"><code>:empirical</code></td><td style="text-align: right">—</td><td style="text-align: right">OliveiraEtAl2017</td><td style="text-align: right">AmphiBIO (Oliveira et al. 2017, Scientific Data)</td></tr><tr><td style="text-align: left">Entity <code>:violacein</code></td><td style="text-align: right"><code>:empirical</code></td><td style="text-align: right">—</td><td style="text-align: right">ZdoucEtAl2025</td><td style="text-align: right">MIBiG 4.0 (Zdouc et al. 2025, Nucleic Acids Research)</td></tr><tr><td style="text-align: left">Edge <code>janthinobacterium_lividum --inhibits_pathogen--&gt; bd_gpl</code></td><td style="text-align: right"><code>:proxy_taxon</code></td><td style="text-align: right">—</td><td style="text-align: right">WoodhamsEtAl2015</td><td style="text-align: right">Woodhams et al. (2015) Ecology in-vitro antifungal challenge assays</td></tr><tr><td style="text-align: left">Entity <code>:shield_jliv_amp1</code></td><td style="text-align: right"><code>:knowledge_gap</code></td><td style="text-align: right"><code>:structural</code></td><td style="text-align: right">IllustrativeSHIELDEngineered</td><td style="text-align: right">Hypothetical engineered SHIELD probiotic lineage / synthetic AMP (not yet field-trialled)</td></tr><tr><td style="text-align: left">Entity <code>:engineered_antichyt_amp</code></td><td style="text-align: right"><code>:knowledge_gap</code></td><td style="text-align: right"><code>:structural</code></td><td style="text-align: right">IllustrativeSHIELDEngineered</td><td style="text-align: right">Hypothetical engineered SHIELD probiotic lineage / synthetic AMP (not yet field-trialled)</td></tr><tr><td style="text-align: left">Entity <code>:eifel_streams</code></td><td style="text-align: right"><code>:knowledge_gap</code></td><td style="text-align: right"><code>:observational_proxy</code></td><td style="text-align: right">IllustrativeChytridSurveillance</td><td style="text-align: right">Illustrative surveillance site metrics patterned on AmphibianDisease.org</td></tr></table><h2 id="2.-Lossless-Biolink-KGX-/-KG-Microbe-Provenance-Round-Trip"><a class="docs-heading-anchor" href="#2.-Lossless-Biolink-KGX-/-KG-Microbe-Provenance-Round-Trip">2. Lossless Biolink KGX / KG-Microbe Provenance Round-Trip</a><a id="2.-Lossless-Biolink-KGX-/-KG-Microbe-Provenance-Round-Trip-1"></a><a class="docs-heading-anchor-permalink" href="#2.-Lossless-Biolink-KGX-/-KG-Microbe-Provenance-Round-Trip" title="Permalink"></a></h2><p>Biolink <strong>KGX</strong> is the open interchange format powering <strong>KG-Hub</strong> and <strong>KG-Microbe</strong> (Caufield et al. 2023). Pure-Julia <code>export_kgx</code> and <code>import_kgx</code> support two complementary provenance workflows with zero <code>CSV.jl</code> or <code>DataFrames.jl</code> dependencies:</p><ol><li><strong>Lossless full-graph round-trip:</strong> exporting  <code>shield_amphibian_holobiont_kg()</code> emits <code>ecorecipes_evidence_grade</code>,  <code>ecorecipes_uncertainty_axis</code>, <code>ecorecipes_gap_class</code>,  <code>ecorecipes_citation_key</code>, <code>ecorecipes_doi</code>, <code>ecorecipes_source</code>,  and <code>ecorecipes_note</code> columns alongside standard Biolink fields so  re-importing recovers 100% identical per-entry <code>provenance_audit</code>  counts.</li><li><strong>External Biolink <code>knowledge_level</code> ingestion:</strong> importing external  KG-Microbe TSVs without <code>ecorecipes_*</code> columns automatically maps  Biolink <code>knowledge_level</code> values (<code>knowledge_assertion</code> -\&gt;  <code>:empirical</code>, <code>prediction</code> -\&gt; <code>:proxy_taxon</code>, <code>not_provided</code> -\&gt;  <code>:knowledge_gap</code>) and preserves them across subsequent exports.</li></ol><pre><code class="language-julia hljs"># 2A. Full SHIELD KG lossless KGX round-trip
+kgx_sh = export_kgx(g_sh; source_name = &quot;SHIELD_KG&quot;)
+g_sh_rt = import_kgx(IOBuffer(kgx_sh.nodes), IOBuffer(kgx_sh.edges); name = :shield_kgx_rt)
+aud_orig = assert_complete_provenance(g_sh)
+aud_rt = assert_complete_provenance(g_sh_rt)
+
+println(&quot;SHIELD KGX round-trip entity grades match exactly: &quot;, aud_orig.entity_grade_counts == aud_rt.entity_grade_counts)
+println(&quot;SHIELD KGX round-trip edge grades match exactly:   &quot;, aud_orig.edge_grade_counts == aud_rt.edge_grade_counts)
+
+# 2B. External KG-Microbe TSV with Biolink knowledge_level mapping
+kgm_nodes = &quot;&quot;&quot;
+id\tcategory\tname\tdescription\tprovided_by\txref\topt_temp_c
+NCBITaxon:29523\tbiolink:OrganismTaxon|biolink:NamedThing\tJanthinobacterium lividum\tAntifungal amphibian skin commensal\tKG-Microbe\tWoodhamsDB:JL01\t15.0
+NCBITaxon:109871\tbiolink:OrganismTaxon\tBatrachochytrium dendrobatidis\tGlobal panzootic chytrid fungus\tKG-Microbe\tAmphibianDisease:BdGPL\t19.0
+CHEBI:16716\tbiolink:ChemicalEntity|biolink:SmallMolecule\tViolacein\tBisindole antifungal secondary metabolite\tMIBiG:4.0\tMIBiG:BGC0000830\t
+SHIELD:AMP01\tbiolink:Polypeptide\tCandidate Synthetic AMP\tUnverified peptide sequence\t\t\t
+&quot;&quot;&quot;
+
+kgm_edges = &quot;&quot;&quot;
+subject\tpredicate\tobject\trelation\tprimary_knowledge_source\tpublications\tknowledge_level\tassay_inhibition
+NCBITaxon:29523\tbiolink:produces\tCHEBI:16716\tRO:0003000\tinfores:mibig\tDOI:10.1093/nar/gkae1115\tknowledge_assertion\t1.0
+NCBITaxon:29523\tbiolink:inhibits\tNCBITaxon:109871\tRO:0002449\tinfores:woodhams_db\tDOI:10.1890/14-1837.1\tprediction\t0.92
+SHIELD:AMP01\tbiolink:inhibits\tNCBITaxon:109871\tRO:0002449\t\t\tnot_provided\t0.96
+&quot;&quot;&quot;
+
+g_kgm = import_kgx(IOBuffer(kgm_nodes), IOBuffer(kgm_edges); name = :kg_microbe_external)
+kgm_rt_tsv = export_kgx(g_kgm; source_name = &quot;KG_Microbe_RT&quot;)
+g_kgm_rt = import_kgx(IOBuffer(kgm_rt_tsv.nodes), IOBuffer(kgm_rt_tsv.edges); name = :kg_microbe_rt)
+
+md_table(
+    [&quot;KGX Workflow&quot;, &quot;Nodes (orig / RT)&quot;, &quot;Edges (orig / RT)&quot;, &quot;Edge Grades Preserved&quot;, &quot;100% Complete&quot;],
+    [
+        [
+            &quot;Full `shield_amphibian_holobiont_kg()`&quot;,
+            &quot;$(aud_orig.total_entities) / $(aud_rt.total_entities)&quot;,
+            &quot;$(aud_orig.total_edges) / $(aud_rt.total_edges)&quot;,
+            aud_orig.edge_grade_counts == aud_rt.edge_grade_counts,
+            aud_rt.complete,
+        ],
+        [
+            &quot;External KG-Microbe (`knowledge_level`)&quot;,
+            &quot;$(length(entities(g_kgm))) / $(length(entities(g_kgm_rt)))&quot;,
+            &quot;$(length(relations(g_kgm))) / $(length(relations(g_kgm_rt)))&quot;,
+            provenance_audit(g_kgm).edge_grade_counts == provenance_audit(g_kgm_rt).edge_grade_counts,
+            provenance_audit(g_kgm_rt).complete,
+        ],
+    ],
+)</code></pre><pre><code class="nohighlight hljs">SHIELD KGX round-trip entity grades match exactly: true
+SHIELD KGX round-trip edge grades match exactly:   true</code></pre><table><tr><th style="text-align: left">KGX Workflow</th><th style="text-align: right">Nodes (orig / RT)</th><th style="text-align: right">Edges (orig / RT)</th><th style="text-align: right">Edge Grades Preserved</th><th style="text-align: right">100% Complete</th></tr><tr><td style="text-align: left">Full <code>shield_amphibian_holobiont_kg()</code></td><td style="text-align: right">26 / 26</td><td style="text-align: right">68 / 68</td><td style="text-align: right">yes</td><td style="text-align: right">yes</td></tr><tr><td style="text-align: left">External KG-Microbe (<code>knowledge_level</code>)</td><td style="text-align: right">4 / 4</td><td style="text-align: right">3 / 3</td><td style="text-align: right">yes</td><td style="text-align: right">yes</td></tr></table><p>Inspecting the three imported external KG-Microbe edges confirms that Biolink <code>knowledge_level</code> values (<code>knowledge_assertion</code>, <code>prediction</code>, <code>not_provided</code>) map automatically onto <code>:empirical</code>, <code>:proxy_taxon</code>, and <code>:knowledge_gap</code> — and that the unattributed <code>SHIELD:AMP01</code> node without <code>provided_by</code> is flagged <code>:knowledge_gap</code>:</p><pre><code class="language-julia hljs">md_table(
+    [&quot;Imported KG-Microbe Edge&quot;, &quot;Biolink `knowledge_level`&quot;, &quot;Mapped Grade&quot;, &quot;Gap Class&quot;],
+    [
+        [
+            &quot;$(e.subject) --$(e.relation)--&gt; $(e.object)&quot;,
+            get(e.properties, :knowledge_level, &quot;—&quot;),
+            e.provenance.grade,
+            e.provenance.gap_class,
+        ] for e in relations(g_kgm_rt)
+    ],
+)</code></pre><table><tr><th style="text-align: left">Imported KG-Microbe Edge</th><th style="text-align: right">Biolink <code>knowledge_level</code></th><th style="text-align: right">Mapped Grade</th><th style="text-align: right">Gap Class</th></tr><tr><td style="text-align: left">ncbitaxon<em>29523 –produces–\&gt; chebi</em>16716</td><td style="text-align: right">knowledge_assertion</td><td style="text-align: right"><code>:empirical</code></td><td style="text-align: right">—</td></tr><tr><td style="text-align: left">ncbitaxon<em>29523 –inhibits–\&gt; ncbitaxon</em>109871</td><td style="text-align: right">prediction</td><td style="text-align: right"><code>:proxy_taxon</code></td><td style="text-align: right">—</td></tr><tr><td style="text-align: left">shield<em>amp01 –inhibits–\&gt; ncbitaxon</em>109871</td><td style="text-align: right">not_provided</td><td style="text-align: right"><code>:knowledge_gap</code></td><td style="text-align: right"><code>:observational_proxy</code></td></tr></table><h2 id="3.-SHACL-Contract-Validation-and-Biosafety-First-Datalog-Triage"><a class="docs-heading-anchor" href="#3.-SHACL-Contract-Validation-and-Biosafety-First-Datalog-Triage">3. SHACL Contract Validation &amp; Biosafety-First Datalog Triage</a><a id="3.-SHACL-Contract-Validation-and-Biosafety-First-Datalog-Triage-1"></a><a class="docs-heading-anchor-permalink" href="#3.-SHACL-Contract-Validation-and-Biosafety-First-Datalog-Triage" title="Permalink"></a></h2><p>The strict <code>ValidationSchema</code> for <code>shield_amphibian_holobiont_kg()</code> requires every <code>:BacterialIsolate</code> to link to at least one <code>:AntifungalMetabolite</code> and one inhibited <code>:ChytridPathogen</code>, enforces temperature/score bounds, and mandates per-entry provenance (<code>require_provenance = true</code>):</p><pre><code class="language-julia hljs">println(&quot;Baseline SHIELD KG conforms (schema + provenance): &quot;, validate_graph(g_sh, vs_sh).conforms)
+
+g_bad = copy(g_sh)
+add_entity!(
+    g_bad,
+    :unverified_pond_strain,
+    :BacterialIsolate;
+    label = &quot;Unverified Pond Strain&quot;,
+    properties = (
+        latin_name = &quot;Pseudomonas sp.&quot;,
+        strain_origin = :wild_isolate,
+        bd_inhibition_score = 0.80,
+        bsal_inhibition_score = 0.50,
+        min_temp_c = 5.0,
+        max_temp_c = 25.0,
+        biosafety_status = :cleared,
+    ),
+)
+rep_bad = validate_graph(g_bad, vs_sh)
+println(&quot;With unattributed, unlinked isolate — conforms: &quot;, rep_bad.conforms, &quot; (&quot;, length(rep_bad.violations), &quot; violations):&quot;)
+for v in rep_bad.violations
+    println(&quot;  - [&quot;, v.constraint_name, &quot;] &quot;, v.message)
+end</code></pre><pre><code class="nohighlight hljs">Baseline SHIELD KG conforms (schema + provenance): true
+With unattributed, unlinked isolate — conforms: false (3 violations):
+  - [produces_metabolite] Entity :unverified_pond_strain has 0 :produces_metabolite link(s), fewer than min_count = 1
+  - [inhibits_pathogen] Entity :unverified_pond_strain has 0 :inhibits_pathogen link(s), fewer than min_count = 1
+  - [provenance] Entity :unverified_pond_strain is missing required EntryProvenance</code></pre><p>Next we run <code>shield_probiotic_triage_rules()</code> alongside a binary materialisable relation <code>site_compatible_probiotic(Iso, Site)</code> so we can inspect both derivation proof trees (<code>explain_derivation</code>) and weakest-premise provenance propagation (<code>materialize_datalog!</code>):</p><pre><code class="language-julia hljs">extra_sh_rules = &quot;&quot;&quot;
+site_compatible_probiotic(Iso, Site) :-
+    recommended_probiotic(Iso, _, _, Site).
+
+hazard_inhibits_pathogen(Iso, Path) :-
+    biosafety_rejected(Iso, Path).
+&quot;&quot;&quot;
+
+dl_sh = reason_datalog(g_sh, shield_probiotic_triage_rules() * &quot;\n&quot; * extra_sh_rules; track_provenance = true)
+rej = sort(collect(Datalog.facts(dl_sh, :biosafety_rejected)); by = string)
+bsal_em = sort(collect(Datalog.facts(dl_sh, :bsal_emergency_site)); by = string)
+recs_eifel = sort(
+    [t[1] for t in Datalog.facts(dl_sh, :recommended_probiotic) if t[2] === :salamandra_salamandra &amp;&amp; t[3] === :bsal &amp;&amp; t[4] === :eifel_streams],
+)
+recs_cairn = sort(
+    [t[1] for t in Datalog.facts(dl_sh, :recommended_probiotic) if t[2] === :rana_temporaria &amp;&amp; t[3] === :bd_gpl &amp;&amp; t[4] === :cairngorms_lochs],
+)
+
+println(&quot;Biosafety-rejected isolates (opportunistic hazard): &quot;, unique([t[1] for t in rej]))
+println(&quot;Bsal emergency host-site alerts: &quot;, bsal_em)
+println(&quot;Cleared, thermally compatible Bsal candidates for Fire Salamander at Eifel: &quot;, recs_eifel)
+println(&quot;Cleared, thermally compatible Bd candidates for Common Frog at Cairngorms (9.2 C): &quot;, recs_cairn)
+
+println(&quot;\nProof tree for biosafety rejection of Serratia marcescens against Bsal:&quot;)
+println(explain_derivation(dl_sh, :biosafety_rejected, :serratia_marcescens, :bsal))
+
+println(&quot;Proof tree for J. lividum candidate recommendation for Fire Salamander at Eifel:&quot;)
+println(explain_derivation(dl_sh, :recommended_probiotic, :janthinobacterium_lividum, :salamandra_salamandra, :bsal, :eifel_streams))
+
+g_mat = copy(g_sh)
+n_sc = materialize_datalog!(g_mat, dl_sh, :site_compatible_probiotic)
+n_hz = materialize_datalog!(g_mat, dl_sh, :hazard_inhibits_pathogen)
+p_jliv = edge_provenance(g_mat, :janthinobacterium_lividum, :site_compatible_probiotic, :eifel_streams)
+p_shld = edge_provenance(g_mat, :shield_jliv_amp1, :site_compatible_probiotic, :eifel_streams)
+p_serr = edge_provenance(g_mat, :serratia_marcescens, :hazard_inhibits_pathogen, :bsal)
+
+println(&quot;\nMaterialised edges: &quot;, n_sc, &quot; site_compatible_probiotic, &quot;, n_hz, &quot; hazard_inhibits_pathogen (complete = &quot;, provenance_audit(g_mat).complete, &quot;).&quot;)
+println(&quot;  janthinobacterium_lividum --site_compatible_probiotic--&gt; eifel_streams: &quot;, p_jliv.grade, &quot; (gap_class = &quot;, p_jliv.gap_class, &quot;)&quot;)
+println(&quot;  shield_jliv_amp1 --site_compatible_probiotic--&gt; eifel_streams:          &quot;, p_shld.grade, &quot; (gap_class = &quot;, p_shld.gap_class, &quot;)&quot;)
+println(&quot;  serratia_marcescens --hazard_inhibits_pathogen--&gt; bsal:                 &quot;, p_serr.grade)</code></pre><pre><code class="nohighlight hljs">Biosafety-rejected isolates (opportunistic hazard): [:serratia_marcescens]
+Bsal emergency host-site alerts: Tuple{Vararg{Union{Bool, Float64, Int64, String, Symbol}}}[(:eifel_streams, :salamandra_salamandra), (:eifel_streams, :triturus_cristatus), (:limburg_forest, :lissotriton_vulgaris), (:limburg_forest, :salamandra_salamandra)]
+Cleared, thermally compatible Bsal candidates for Fire Salamander at Eifel: [:janthinobacterium_lividum, :pseudomonas_fluorescens, :shield_jliv_amp1]
+Cleared, thermally compatible Bd candidates for Common Frog at Cairngorms (9.2 C): [:chryseobacterium_indoltheticum, :janthinobacterium_lividum, :pedobacter_cryoconitis, :pseudomonas_fluorescens, :shield_jliv_amp1]
+
+Proof tree for biosafety rejection of Serratia marcescens against Bsal:
+biosafety_rejected(serratia_marcescens, bsal) [rule 2]
+  inhibits_pathogen(serratia_marcescens, bsal) [EDB]
+  biosafety_status(serratia_marcescens, opportunistic_hazard) [EDB]
+Proof tree for J. lividum candidate recommendation for Fire Salamander at Eifel:
+recommended_probiotic(janthinobacterium_lividum, salamandra_salamandra, bsal, eifel_streams) [rule 4]
+  host_at_risk(salamandra_salamandra, bsal, eifel_streams) [rule 1]
+    susceptible_to(salamandra_salamandra, bsal) [EDB]
+    occurs_at_site(salamandra_salamandra, eifel_streams) [EDB]
+    pathogen_detected_at(bsal, eifel_streams) [EDB]
+  inhibits_pathogen(janthinobacterium_lividum, bsal) [EDB]
+  produces_metabolite(janthinobacterium_lividum, violacein) [EDB]
+  metabolite_inhibits(violacein, bsal) [EDB]
+  biosafety_status(janthinobacterium_lividum, cleared) [EDB]
+  thermally_compatible(janthinobacterium_lividum, eifel_streams) [rule 3]
+    bacterial_isolate(janthinobacterium_lividum) [EDB]
+    surveillance_site(eifel_streams) [EDB]
+    min_temp_c(janthinobacterium_lividum, 4.0) [EDB]
+    max_temp_c(janthinobacterium_lividum, 24.0) [EDB]
+    mean_water_temp_c(eifel_streams, 11.4) [EDB]
+
+Materialised edges: 28 site_compatible_probiotic, 2 hazard_inhibits_pathogen (complete = true).
+  janthinobacterium_lividum --site_compatible_probiotic--&gt; eifel_streams: knowledge_gap (gap_class = observational_proxy)
+  shield_jliv_amp1 --site_compatible_probiotic--&gt; eifel_streams:          knowledge_gap (gap_class = structural)
+  serratia_marcescens --hazard_inhibits_pathogen--&gt; bsal:                 proxy_taxon</code></pre><p>Notice how weakest-premise provenance prevents false certainty: even for the wild isolate <em>Janthinobacterium lividum</em>, the derived site-level match at <code>:eifel_streams</code> conservatively inherits <code>:knowledge_gap</code> because <code>:eifel_streams</code> carries illustrative site-surveillance metrics (<code>:observational_proxy</code>), whereas the isolate-level biosafety rejection of <em>Serratia marcescens</em> depends only on Woodhams DB records (<code>:proxy_taxon</code> inhibition + <code>:empirical</code> isolate hazard status).</p><pre><code class="language-julia hljs">iso_ents = entities(g_sh; kind = :BacterialIsolate)
+status_styles = [
+    (:cleared, &quot;Cleared&quot;, &quot;#009E73&quot;, :circle),
+    (:contained_trial, &quot;Contained trial&quot;, &quot;#E69F00&quot;, :diamond),
+    (:opportunistic_hazard, &quot;Rejected hazard&quot;, &quot;#D55E00&quot;, :xcross),
+]
+
+p1 = Plots.plot(;
+    xlims = (0.70, 1.05),
+    ylims = (0.36, 1.18),
+    yticks = 0.4:0.2:1.0,
+    xlabel = &quot;In-vitro Bd-GPL inhibition score&quot;,
+    ylabel = &quot;In-vitro Bsal inhibition score&quot;,
+    title = &quot;Isolate Inhibition vs. Biosafety Status&quot;,
+    legend = :top,
+    legend_columns = 2,
+)
+for (st, lbl, col, mk) in status_styles
+    sub = [e for e in iso_ents if e.properties[:biosafety_status] === st]
+    xs = [Float64(e.properties[:bd_inhibition_score]) for e in sub]
+    ys = [Float64(e.properties[:bsal_inhibition_score]) for e in sub]
+    Plots.scatter!(
+        p1,
+        xs,
+        ys;
+        color = col,
+        marker = mk,
+        markersize = 7,
+        markerstrokewidth = 2,
+        label = lbl,
+    )
+end
+label_offsets = Dict(
+    :shield_jliv_amp1 =&gt; (&quot;Shield_Jliv_AMP1*&quot;, 0.065, 0.055, :right),
+    :shield_pflu_bsal2 =&gt; (&quot;Shield_Pflu_Bsal2*&quot;, -0.012, 0.012, :right),
+    :serratia_marcescens =&gt; (&quot;S. marcescens\n(REJECTED)&quot;, -0.014, -0.018, :right),
+    :janthinobacterium_lividum =&gt; (&quot;J. lividum&quot;, -0.012, -0.025, :right),
+    :pseudomonas_fluorescens =&gt; (&quot;P. fluorescens&quot;, -0.010, 0.032, :right),
+    :pedobacter_cryoconitis =&gt; (&quot;P. cryoconitis&quot;, 0.000, -0.048, :center),
+    :chryseobacterium_indoltheticum =&gt; (&quot;C. indoltheticum&quot;, 0.012, 0.008, :left),
+)
+for e in iso_ents
+    txt, dx, dy, al = label_offsets[e.id]
+    col = e.properties[:biosafety_status] === :opportunistic_hazard ? &quot;#D55E00&quot; : &quot;#1A202C&quot;
+    Plots.annotate!(
+        p1,
+        Float64(e.properties[:bd_inhibition_score]) + dx,
+        Float64(e.properties[:bsal_inhibition_score]) + dy,
+        Plots.text(txt, 8, al, col),
+    )
+end
+
+iso_sorted = sort(iso_ents; by = e -&gt; (Float64(e.properties[:min_temp_c]), Float64(e.properties[:max_temp_c])), rev = true)
+yi = collect(1:length(iso_sorted))
+iso_short = Dict(
+    :janthinobacterium_lividum =&gt; &quot;J. lividum&quot;,
+    :pseudomonas_fluorescens =&gt; &quot;P. fluorescens&quot;,
+    :serratia_marcescens =&gt; &quot;S. marcescens&quot;,
+    :chryseobacterium_indoltheticum =&gt; &quot;C. indoltheticum&quot;,
+    :pedobacter_cryoconitis =&gt; &quot;P. cryoconitis&quot;,
+    :shield_jliv_amp1 =&gt; &quot;Shield_Jliv_AMP1*&quot;,
+    :shield_pflu_bsal2 =&gt; &quot;Shield_Pflu_Bsal2*&quot;,
+)
+st_col = Dict(:cleared =&gt; &quot;#009E73&quot;, :contained_trial =&gt; &quot;#E69F00&quot;, :opportunistic_hazard =&gt; &quot;#D55E00&quot;)
+
+p2 = Plots.plot(;
+    yticks = (yi, [iso_short[e.id] for e in iso_sorted]),
+    ylims = (0.3, length(yi) + 1.55),
+    xlims = (0.0, 38.0),
+    xlabel = &quot;Water temperature (°C)&quot;,
+    title = &quot;Isolate Thermal Windows&quot;,
+    legend = :top,
+    legend_columns = 2,
+)
+Plots.vline!(p2, [12.5]; linestyle = :dash, color = &quot;#0072B2&quot;, linewidth = 2, label = &quot;Bsal (12.5 °C)&quot;)
+Plots.vline!(p2, [19.0]; linestyle = :dot, color = &quot;#CC79A7&quot;, linewidth = 2, label = &quot;Bd (19.0 °C)&quot;)
+for (idx, e) in enumerate(iso_sorted)
+    t1 = Float64(e.properties[:min_temp_c])
+    t2 = Float64(e.properties[:max_temp_c])
+    col = st_col[e.properties[:biosafety_status]]
+    Plots.plot!(p2, [t1, t2], [idx, idx]; color = col, linewidth = 6, label = false)
+    Plots.scatter!(p2, [t1, t2], [idx, idx]; color = col, markersize = 4, markerstrokewidth = 0, label = false)
+end
+
+fig_sh1 = Plots.plot(
+    p1,
+    p2;
+    layout = (1, 2),
+    size = (1000, 450),
+    left_margin = 10Plots.mm,
+    right_margin = 7Plots.mm,
+    bottom_margin = 7Plots.mm,
+    top_margin = 5Plots.mm,
+)
+png_figure(fig_sh1)</code></pre><p><img src="../07_shield_amphibian_holobiont_kg_files/figure-commonmark/fig-shield-efficacy-biosafety-output-1.png" alt/></p><p>Figure 2: Left: Woodhams DB wild isolates and hypothetical engineered SHIELD strains plotted by <em>in vitro</em> <em>Bd</em>-GPL vs. <em>Bsal</em> inhibition score and biosafety status; <em>Serratia marcescens</em> is excluded by Datalog despite high raw inhibition, while <em>Shield<em>Pflu</em>Bsal2</em> remains restricted to <code>:contained_trial</code>. Right: thermal operating windows (<code>[min_temp_c, max_temp_c]</code>) of all seven bacterial isolates relative to illustrative cool <em>Bsal</em> sites (Eifel 11.4 °C, Cairngorms 9.2 °C) and pathogen optima (<em>Bsal</em> 12.5 °C, <em>Bd</em>-GPL 19.0 °C).</p><h2 id="4.-Exact-ProbLog-Bioaugmentation-Cascades,-Durability-Sweep-and-Conditional-VOI"><a class="docs-heading-anchor" href="#4.-Exact-ProbLog-Bioaugmentation-Cascades,-Durability-Sweep-and-Conditional-VOI">4. Exact ProbLog Bioaugmentation Cascades, Durability Sweep &amp; Conditional VOI</a><a id="4.-Exact-ProbLog-Bioaugmentation-Cascades,-Durability-Sweep-and-Conditional-VOI-1"></a><a class="docs-heading-anchor-permalink" href="#4.-Exact-ProbLog-Bioaugmentation-Cascades,-Durability-Sweep-and-Conditional-VOI" title="Permalink"></a></h2><p>We evaluate <code>shield_holobiont_problog()</code> across all four <code>do</code>-intervention portfolios — <code>:no_action</code>, <code>:probiotic</code>, <code>:thermal_refugia</code>, and <code>:combined</code> — and sweep the uncalibrated cool-wet season microbiome colonisation probability <code>p_col_cool ∈ [0.10, 0.90]</code> (addressing <code>gap_bsal_field_probiotic_durability</code> in the <code>EvidenceLedger</code>).</p><p>All probabilities, action costs (<code>0</code>, <code>24</code>, <code>26</code>, <code>38</code> illustrative budget units), utility weights (<code>100</code> for <code>population_persistence</code>), EVPI, EVSI, and the 70% persistence <code>ChanceGuardrail</code> below are strictly <strong>conditional on this propositional model and illustrative parameterisation</strong> — not a conservation efficacy proof.</p><pre><code class="language-julia hljs">sh_prog = shield_holobiont_problog()
+sh_actions = [
+    :no_action =&gt; [&quot;probiotic_bioaugmentation&quot; =&gt; false, &quot;thermal_refugia&quot; =&gt; false],
+    :probiotic =&gt; [&quot;probiotic_bioaugmentation&quot; =&gt; true, &quot;thermal_refugia&quot; =&gt; false],
+    :thermal_refugia =&gt; [&quot;probiotic_bioaugmentation&quot; =&gt; false, &quot;thermal_refugia&quot; =&gt; true],
+    :combined =&gt; [&quot;probiotic_bioaugmentation&quot; =&gt; true, &quot;thermal_refugia&quot; =&gt; true],
+]
+sh_cmp = compare_policy_scenarios(sh_prog, sh_actions; exact = true)
+
+md_table(
+    [&quot;SHIELD Policy Regime&quot;, &quot;P(Colonisation)&quot;, &quot;P(Bd/Bsal Outbreak)&quot;, &quot;P(Population Persistence)&quot;],
+    [
+        [
+            act,
+            sh_cmp[act, &quot;microbiome_colonisation&quot;],
+            sh_cmp[act, &quot;bd_bsal_outbreak&quot;],
+            sh_cmp[act, &quot;population_persistence&quot;],
+        ] for (act, _) in sh_actions
+    ];
+    digits = 4,
+)</code></pre><table><tr><th style="text-align: left">SHIELD Policy Regime</th><th style="text-align: right">P(Colonisation)</th><th style="text-align: right">P(Bd/Bsal Outbreak)</th><th style="text-align: right">P(Population Persistence)</th></tr><tr><td style="text-align: left"><code>:no_action</code></td><td style="text-align: right">0/1 (0.0)</td><td style="text-align: right">1/2 (0.5)</td><td style="text-align: right">1/2 (0.5)</td></tr><tr><td style="text-align: left"><code>:probiotic</code></td><td style="text-align: right">7/10 (0.7)</td><td style="text-align: right">37/125 (0.296)</td><td style="text-align: right">88/125 (0.704)</td></tr><tr><td style="text-align: left"><code>:thermal_refugia</code></td><td style="text-align: right">0/1 (0.0)</td><td style="text-align: right">13/50 (0.26)</td><td style="text-align: right">37/50 (0.74)</td></tr><tr><td style="text-align: left"><code>:combined</code></td><td style="text-align: right">7/10 (0.7)</td><td style="text-align: right">7/50 (0.14)</td><td style="text-align: right">43/50 (0.86)</td></tr></table><pre><code class="language-julia hljs">dp_sh = kg_decision_problem(
+    sh_prog,
+    sh_actions,
+    [&quot;population_persistence&quot; =&gt; 100];
+    exact = true,
+    states = [&quot;cool_wet_season&quot;],
+    action_costs = [:no_action =&gt; 0, :probiotic =&gt; 24, :thermal_refugia =&gt; 26, :combined =&gt; 38],
+    baseline = :no_action,
+)
+res_sh_meu = decide(dp_sh, MaxExpectedUtility())
+v_sh_evpi = evpi(dp_sh)
+exp_sh = Experiment(
+    Rational{BigInt}[4 // 5 1 // 5; 1 // 5 4 // 5];
+    signals = [:forecast_cool_wet, :forecast_warm_dry],
+    states = dp_sh.payoff.states,
+)
+v_sh_evsi = evsi(dp_sh, exp_sh)
+
+dp_sh_prob = kg_decision_problem(
+    sh_prog,
+    sh_actions,
+    [&quot;population_persistence&quot; =&gt; 1];
+    exact = true,
+    states = [&quot;cool_wet_season&quot;],
+)
+gr_sh = ChanceGuardrail(:persistence_floor, dp_sh_prob.payoff, 7 // 10, 1 // 1)
+aud_sh = guardrail_audit(dp_sh, [gr_sh])
+
+md_table(
+    [&quot;Conditional Decision Quantity (Illustrative Priors)&quot;, &quot;Exact Value&quot;],
+    [
+        [&quot;Unconstrained MEU policy (model-conditional)&quot;, first_choice(res_sh_meu)],
+        [&quot;Exact EVPI (resolve cool/wet vs. warm/dry season)&quot;, v_sh_evpi],
+        [&quot;Exact EVSI (80%-accurate seasonal forecast)&quot;, v_sh_evsi],
+        [&quot;Guardrail-compliant policy (`P(persist) &gt;= 0.70`)&quot;, aud_sh.pure_action],
+        [&quot;Guardrail shadow cost (illustrative units)&quot;, aud_sh.shadow_cost_pure],
+    ],
+)</code></pre><table><tr><th style="text-align: left">Conditional Decision Quantity (Illustrative Priors)</th><th style="text-align: right">Exact Value</th></tr><tr><td style="text-align: left">Unconstrained MEU policy (model-conditional)</td><td style="text-align: right"><code>:no_action</code></td></tr><tr><td style="text-align: left">Exact EVPI (resolve cool/wet vs. warm/dry season)</td><td style="text-align: right">11/5 (2.2)</td></tr><tr><td style="text-align: left">Exact EVSI (80%-accurate seasonal forecast)</td><td style="text-align: right">23/25 (0.92)</td></tr><tr><td style="text-align: left">Guardrail-compliant policy (<code>P(persist) &gt;= 0.70</code>)</td><td style="text-align: right"><code>:combined</code></td></tr><tr><td style="text-align: left">Guardrail shadow cost (illustrative units)</td><td style="text-align: right">2/1 (2.0)</td></tr></table><p>Now run the exact rational sensitivity sweep over cool-wet probiotic colonisation probability <code>p_col_cool ∈ [0.10, 0.90]</code> (keeping warm-dry colonisation capped at <code>min(9/10, p_col_cool + 1/5)</code>):</p><pre><code class="language-julia hljs">function shield_durability_sweep_problog(r_cool::Rational{BigInt})
+    r_warm = min(Rational{BigInt}(9 // 10), r_cool + Rational{BigInt}(1 // 5))
+    return ProbLog.parse_problog(
+        &quot;&quot;&quot;
+        1/2::cool_wet_season.
+        4/5::chytrid_present.
+        1/5::probiotic_bioaugmentation.
+        1/5::thermal_refugia.
+
+        $(numerator(r_warm))/$(denominator(r_warm))::microbiome_colonisation :- probiotic_bioaugmentation, \\+cool_wet_season.
+        $(numerator(r_cool))/$(denominator(r_cool))::microbiome_colonisation :- probiotic_bioaugmentation, cool_wet_season.
+
+        4/5::bd_bsal_outbreak :- chytrid_present, cool_wet_season, \\+microbiome_colonisation, \\+thermal_refugia.
+        7/20::bd_bsal_outbreak :- chytrid_present, cool_wet_season, microbiome_colonisation, \\+thermal_refugia.
+        9/20::bd_bsal_outbreak :- chytrid_present, cool_wet_season, \\+microbiome_colonisation, thermal_refugia.
+        3/20::bd_bsal_outbreak :- chytrid_present, cool_wet_season, microbiome_colonisation, thermal_refugia.
+
+        9/20::bd_bsal_outbreak :- chytrid_present, \\+cool_wet_season, \\+microbiome_colonisation, \\+thermal_refugia.
+        3/20::bd_bsal_outbreak :- chytrid_present, \\+cool_wet_season, microbiome_colonisation, \\+thermal_refugia.
+        1/5::bd_bsal_outbreak :- chytrid_present, \\+cool_wet_season, \\+microbiome_colonisation, thermal_refugia.
+        1/20::bd_bsal_outbreak :- chytrid_present, \\+cool_wet_season, microbiome_colonisation, thermal_refugia.
+
+        population_persistence :- \\+bd_bsal_outbreak.
+
+        query(population_persistence).
+        &quot;&quot;&quot;,
+    )
+end
+
+col_grid = Rational{BigInt}[1 // 10, 1 // 5, 3 // 10, 2 // 5, 1 // 2, 3 // 5, 7 // 10, 4 // 5, 9 // 10]
+pers_prob = Float64[]
+pers_comb = Float64[]
+pers_ref = Float64[]
+
+for r in col_grid
+    sw = compare_policy_scenarios(shield_durability_sweep_problog(r), sh_actions; exact = true)
+    push!(pers_prob, Float64(sw[:probiotic, &quot;population_persistence&quot;]))
+    push!(pers_comb, Float64(sw[:combined, &quot;population_persistence&quot;]))
+    push!(pers_ref, Float64(sw[:thermal_refugia, &quot;population_persistence&quot;]))
+end</code></pre><pre><code class="language-julia hljs">act_names = [&quot;No\nAction&quot;, &quot;Probiotic\nOnly&quot;, &quot;Thermal\nRefugia&quot;, &quot;Combined\nSHIELD&quot;]
+act_syms = [:no_action, :probiotic, :thermal_refugia, :combined]
+p_pers = [Float64(sh_cmp[a, &quot;population_persistence&quot;]) for a in act_syms]
+p_out = [Float64(sh_cmp[a, &quot;bd_bsal_outbreak&quot;]) for a in act_syms]
+xa = collect(1:4)
+
+q1 = Plots.bar(
+    xa .- 0.18,
+    p_pers;
+    bar_width = 0.34,
+    color = &quot;#009E73&quot;,
+    label = &quot;Persistence&quot;,
+    xticks = (xa, act_names),
+    xlims = (0.4, 4.6),
+    yticks = 0.0:0.25:1.0,
+    ylims = (0.0, 1.20),
+    ylabel = &quot;Exact ProbLog probability&quot;,
+    title = &quot;Baseline SHIELD Regimes (Illustrative Priors)&quot;,
+    legend = :top,
+    legend_columns = 2,
+)
+Plots.bar!(q1, xa .+ 0.18, p_out; bar_width = 0.34, color = &quot;#D55E00&quot;, alpha = 0.88, label = &quot;Bd/Bsal Outbreak&quot;)
+Plots.hline!(q1, [0.70]; linestyle = :dash, color = &quot;#1A202C&quot;, linewidth = 1, label = false)
+Plots.annotate!(q1, 0.50, 0.74, Plots.text(&quot;70% floor&quot;, 8, :left, &quot;#1A202C&quot;))
+
+x_col = Float64.(col_grid)
+q2 = Plots.plot(
+    x_col,
+    pers_comb;
+    color = &quot;#0072B2&quot;,
+    marker = :circle,
+    markersize = 4,
+    linewidth = 2,
+    label = &quot;Combined&quot;,
+    xlabel = &quot;Cool-wet probiotic colonisation probability&quot;,
+    ylabel = &quot;P(population persistence)&quot;,
+    title = &quot;Sensitivity to Colonisation Durability&quot;,
+    xlims = (0.08, 0.92),
+    yticks = 0.5:0.1:1.0,
+    ylims = (0.48, 1.14),
+    legend = :top,
+    legend_columns = 2,
+)
+Plots.plot!(q2, x_col, pers_prob; color = &quot;#E69F00&quot;, marker = :diamond, markersize = 4, linewidth = 2, label = &quot;Probiotic only&quot;)
+Plots.plot!(q2, x_col, pers_ref; color = &quot;#009E73&quot;, linestyle = :dash, linewidth = 2, label = &quot;Refugia only&quot;)
+Plots.vline!(q2, [0.60]; linestyle = :dashdot, color = &quot;#64748B&quot;, linewidth = 1, label = false)
+Plots.annotate!(q2, 0.62, 0.54, Plots.text(&quot;Baseline (0.60)&quot;, 8, :left, &quot;#475569&quot;))
+
+fig_sh2 = Plots.plot(
+    q1,
+    q2;
+    layout = (1, 2),
+    size = (980, 450),
+    left_margin = 8Plots.mm,
+    right_margin = 5Plots.mm,
+    bottom_margin = 8Plots.mm,
+    top_margin = 5Plots.mm,
+)
+png_figure(fig_sh2)</code></pre><p><img src="../07_shield_amphibian_holobiont_kg_files/figure-commonmark/fig-shield-problog-sensitivity-output-1.png" alt/></p><p>Figure 3: Left: exact ProbLog population persistence and <em>Bd</em>/<em>Bsal</em> outbreak probabilities across four SHIELD policy regimes under baseline illustrative priors, showing why only <code>:combined</code> exceeds the 70% worst-season persistence guardrail. Right: sensitivity of <code>P(population_persistence)</code> to cool-wet probiotic colonisation probability (<code>p_col_cool ∈ [0.10, 0.90]</code>), showing that combining thermal refugia buffers persistence even if cold-pond probiotic durability falls well below the 0.60 baseline.</p><h2 id="5.-Per-Entry-W3C-PROV-O-Export"><a class="docs-heading-anchor" href="#5.-Per-Entry-W3C-PROV-O-Export">5. Per-Entry W3C PROV-O Export</a><a id="5.-Per-Entry-W3C-PROV-O-Export-1"></a><a class="docs-heading-anchor-permalink" href="#5.-Per-Entry-W3C-PROV-O-Export" title="Permalink"></a></h2><p>Every host, isolate, metabolite, surveillance placeholder, and <code>EvidenceLedger</code> citation exports directly to W3C PROV-O Turtle:</p><pre><code class="language-julia hljs">prov_sh = export_prov_o(g_sh)
+println(&quot;SHIELD Holobiont PROV-O: &quot;, length(split(prov_sh, &#39;\n&#39;)), &quot; lines (&quot;, length(prov_sh), &quot; bytes)\n&quot;)
+
+prov_lines = split(prov_sh, &#39;\n&#39;)
+for anchor in [&quot;ekg:janthinobacterium_lividum a prov:Entity&quot;, &quot;ekg:shield_jliv_amp1 a prov:Entity&quot;]
+    idx = findfirst(l -&gt; startswith(l, anchor), prov_lines)
+    if idx !== nothing
+        println(&quot;Per-entry PROV-O excerpt (&quot;, anchor, &quot;):&quot;)
+        for line in prov_lines[idx:min(idx + 12, length(prov_lines))]
+            println(&quot;  &quot;, line)
+        end
+    end
+end</code></pre><pre><code class="nohighlight hljs">SHIELD Holobiont PROV-O: 1942 lines (95439 bytes)
+
+Per-entry PROV-O excerpt (ekg:janthinobacterium_lividum a prov:Entity):
+  ekg:janthinobacterium_lividum a prov:Entity ;
+      rdfs:label &quot;Janthinobacterium lividum&quot; ;
+      prov:wasDerivedFrom ekg:prov_entity_janthinobacterium_lividum ;
+      eco:evidenceGrade &quot;empirical&quot; ;
+      eco:uncertaintyAxis &quot;epistemic&quot; ;
+      eco:citationKey &quot;WoodhamsEtAl2015&quot; ;
+      eco:doi &quot;10.1890/14-1837.1&quot; ;
+      eco:source &quot;Woodhams et al. (2015) Ecology Antifungal Isolates DB&quot; ;
+      eco:note &quot;Assayed wild amphibian skin bacterial isolate, source host, and curated metabolite production&quot; .
+  
+  ekg:prov_entity_janthinobacterium_lividum a prov:Entity, eco:EntryProvenance ;
+      eco:evidenceGrade &quot;empirical&quot; ;
+      eco:uncertaintyAxis &quot;epistemic&quot; ;
+Per-entry PROV-O excerpt (ekg:shield_jliv_amp1 a prov:Entity):
+  ekg:shield_jliv_amp1 a prov:Entity ;
+      rdfs:label &quot;Shield_Jliv_AMP1&quot; ;
+      prov:wasDerivedFrom ekg:prov_entity_shield_jliv_amp1 ;
+      eco:evidenceGrade &quot;knowledge_gap&quot; ;
+      eco:uncertaintyAxis &quot;epistemic&quot; ;
+      eco:gapClass &quot;structural&quot; ;
+      eco:citationKey &quot;IllustrativeSHIELDEngineered&quot; ;
+      eco:source &quot;Hypothetical engineered SHIELD probiotic lineage / synthetic AMP (not yet field-trialled)&quot; ;
+      eco:note &quot;Illustrative synthetic placeholder pending mesocosm persistence, biosafety, and wild-pond efficacy validation&quot; .
+  
+  ekg:prov_entity_shield_jliv_amp1 a prov:Entity, eco:EntryProvenance ;
+      eco:evidenceGrade &quot;knowledge_gap&quot; ;
+      eco:uncertaintyAxis &quot;epistemic&quot; ;</code></pre><h2 id="6.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation"><a class="docs-heading-anchor" href="#6.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation">6. Limitations of This Model Class &amp; Open-Set Multi-Model Triangulation</a><a id="6.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation-1"></a><a class="docs-heading-anchor-permalink" href="#6.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation" title="Permalink"></a></h2><p>While <code>shield_amphibian_holobiont_kg()</code> integrates AmphiBIO, Woodhams DB, MIBiG 4.0, AmphibianDisease.org, Biolink KGX interchange, and biosafety-first Datalog screening, a static typed graph and propositional ProbLog model omit core epidemiological, microbial, and governance processes required before any real-world amphibian intervention:</p><ul><li><strong>Within-host zoospore load dynamics:</strong> chytridiomycosis mortality is governed by exponential <em>Bd</em>/<em>Bsal</em> sporangial replication, epidermal sloughing, electrolyte disruption, and lethal load thresholds — not a binary <code>bd_bsal_outbreak</code> event.</li><li><strong>Temperature-dependent pathogen growth vs. host immunity:</strong> both fungal virulence and amphibian innate immune defences (mucosal antimicrobial peptides and adaptive recovery) follow nonlinear thermal performance curves across daily and seasonal microclimates.</li><li><strong>Microbiome colonisation competition and turnover:</strong> resident amphibian skin communities resist invasion via priority effects, quorum sensing, and frequent skin shedding, driving rapid loss of bioaugmented strains if environmental reservoirs are absent.</li><li><strong>Pond-level transmission and metapopulation persistence:</strong> tolerant reservoir hosts (e.g., <em>Rana temporaria</em> or adult newts), free-swimming zoospores, encysted <em>Bsal</em> spores, and multi-pond dispersal govern outbreak persistence across landscapes.</li><li><strong>Horizontal gene transfer kinetics and biosafety governance:</strong> environmental release of engineered commensals raises mobile genetic element transfer, non-target microbial community disruption, and statutory wildlife GMO regulation — all involving contested conservation value judgements (Newman and Peres-Neto 2026).</li></ul><p>Accordingly, <code>shield_amphibian_holobiont_kg()</code> should function strictly as a <strong>transparent early-stage biosafety screening and open-interchange layer</strong>, triangulated within an open-set multi-model workflow across complementary <code>ecorecipes</code> packages:</p><ul><li><code>Chytridiomycosis.jl</code> for within-host zoospore-load and temperature-dependent <em>Bd</em>/<em>Bsal</em> disease dynamics;</li><li><code>WildlifeEpidemiology.jl</code> for multi-host pond and landscape transmission models;</li><li><code>PopulationViability.jl</code> for stage-structured amphibian population persistence under recurring outbreaks and stochastic hydroperiod variability;</li><li><code>DynamicalResilience.jl</code> for critical slowing down and collapse thresholds in amphibian–pathogen systems;</li><li><code>EcologicalSensitivity.jl</code> for global sensitivity analysis across uncalibrated colonisation durability and transmission parameters; and</li><li><code>AdaptiveManagement.jl</code> for staged mesocosm-to-field learning with pre-registered biosafety stopping criteria.</li></ul><h2 id="References"><a class="docs-heading-anchor" href="#References">References</a><a id="References-1"></a><a class="docs-heading-anchor-permalink" href="#References" title="Permalink"></a></h2><ul><li>Abiteboul, Serge, Richard Hull, and Victor Vianu. 1995. <em>Foundations of Databases</em>. Addison-Wesley.</li></ul><ul><li>Caufield, J. Harry, Tim Putman, Kevin Schaper, et al. 2023. “KG-Hub—Building and Exchanging Biological Knowledge Graphs.” <em>Bioinformatics</em> 39 (7): btad418. <a href="https://doi.org/10.1093/bioinformatics/btad418">https://doi.org/10.1093/bioinformatics/btad418</a>.</li></ul><ul><li>De Raedt, Luc, Angelika Kimmig, and Hannu Toivonen. 2007. “ProbLog: A Probabilistic Prolog and Its Application in Link Discovery.” <em>Proceedings of the 20th International Joint Conference on Artificial Intelligence (IJCAI)</em>, 2468–73.</li></ul><ul><li>Koo, Michelle S., Vance T. Vredenburg, John B. Deck, Deanna H. Olson, Kathryn L. Ronnenberg, and David B. Wake. 2021. “Tracking, Synthesizing, and Sharing Global <em>Batrachochytrium</em> Data at AmphibianDisease.org.” <em>Frontiers in Veterinary Science</em> 8: 728232. <a href="https://doi.org/10.3389/fvets.2021.728232">https://doi.org/10.3389/fvets.2021.728232</a>.</li></ul><ul><li>Newman, Erica A., and Pedro R. Peres-Neto. 2026. “Essentially Contested Concepts in Ecology.” <em>Ecological Monographs</em>, ahead of print. <a href="https://doi.org/10.1002/ecm.70098">https://doi.org/10.1002/ecm.70098</a>.</li></ul><ul><li>Oliveira, Brunno Freire, Vinícius Avelar São-Pedro, Georgina Santos-Barrera, Caterina Penone, and Gabriel C. Costa. 2017. “AmphiBIO, a Global Database for Amphibian Ecological Traits.” <em>Scientific Data</em> 4: 170123. <a href="https://doi.org/10.1038/sdata.2017.123">https://doi.org/10.1038/sdata.2017.123</a>.</li></ul><ul><li>Woodhams, Douglas C., Ross A. Alford, Rachael E. Antwis, et al. 2015. “Antifungal Isolates Database of Amphibian Skin-Associated Bacteria and Function Against Emerging Fungal Pathogens.” <em>Ecology</em> 96 (2): 595. <a href="https://doi.org/10.1890/14-1837.1">https://doi.org/10.1890/14-1837.1</a>.</li></ul><ul><li>Zdouc, Mitja M., Kai Blin, Niek L. L. Louwen, et al. 2025. “MIBiG 4.0: Advancing Biosynthetic Gene Cluster Curation Through Global Community Contributions.” <em>Nucleic Acids Research</em> 53 (D1). <a href="https://doi.org/10.1093/nar/gkae1115">https://doi.org/10.1093/nar/gkae1115</a>.</li></ul></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../06_flowering_time_and_seed_priming_kg/">« Tree Flowering-Time Regulatory Network &amp; Seed-Priming Knowledge Graph</a><a class="docs-footer-nextpage" href="../08_pollinator_multistressor_and_spillover_kg/">UK Pollinator Multi-Stressor, Viral Spillover &amp; Immunity Knowledge Graph »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Thursday 10 December 2026 03:43">Thursday 10 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>

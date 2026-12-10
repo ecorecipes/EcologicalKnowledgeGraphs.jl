@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Rocky Shore Intertidal Community Knowledge Graph: Five-Paradigm Triangulation · EcologicalKnowledgeGraphs.jl</title><meta name="title" content="Rocky Shore Intertidal Community Knowledge Graph: Five-Paradigm Triangulation · EcologicalKnowledgeGraphs.jl"/><meta property="og:title" content="Rocky Shore Intertidal Community Knowledge Graph: Five-Paradigm Triangulation · EcologicalKnowledgeGraphs.jl"/><meta property="twitter:title" content="Rocky Shore Intertidal Community Knowledge Graph: Five-Paradigm Triangulation · EcologicalKnowledgeGraphs.jl"/><meta name="description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="og:description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="twitter:description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="og:url" content="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/03_rocky_shore_intertidal_bbnet_kg/"/><meta property="twitter:url" content="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/03_rocky_shore_intertidal_bbnet_kg/"/><link rel="canonical" href="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/03_rocky_shore_intertidal_bbnet_kg/"/><script data-outdated-warner src="../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../assets/documenter.js"></script><script src="../../search_index.js"></script><script src="../../siteinfo.js"></script><script src="../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href="../../">EcologicalKnowledgeGraphs.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../">Home</a></li><li><a class="tocitem" href="../../guide/">User Guide</a></li><li><span class="tocitem">Vignettes</span><ul><li><a class="tocitem" href="../01_marine_food_web_knowledge_graph/">Northeastern Atlantic Marine Food Web Knowledge Graph</a></li><li><a class="tocitem" href="../02_uk_ash_dieback_knowledge_graph/">UK Ash Dieback Knowledge Graph: Disease Triage and Conditional Policy Analysis</a></li><li class="is-active"><a class="tocitem" href>Rocky Shore Intertidal Community Knowledge Graph: Five-Paradigm Triangulation</a><ul class="internal"><li><a class="tocitem" href="#1.-Loading-the-Rocky-Shore-Network-and-Per-Entry-Provenance-Audit"><span>1. Loading the Rocky Shore Network &amp; Per-Entry Provenance Audit</span></a></li><li><a class="tocitem" href="#2.-SHACL-4..4-and-Provenance-Contract-Validation-Datalog-Cascades"><span>2. SHACL <code>-4..+4</code> &amp; Provenance Contract Validation + Datalog Cascades</span></a></li><li><a class="tocitem" href="#3.-Diagnosing-the-ProbLog-Sign-Inversion-Bug-and-Stafford-Scenarios"><span>3. Diagnosing the ProbLog Sign-Inversion Bug &amp; Stafford Scenarios</span></a></li><li><a class="tocitem" href="#4.-Five-Paradigm-Triangulation:-Where-Formalisms-Agree-and-Diverge"><span>4. Five-Paradigm Triangulation: Where Formalisms Agree and Diverge</span></a></li><li><a class="tocitem" href="#5.-Per-Entry-W3C-PROV-O-Export"><span>5. Per-Entry W3C PROV-O Export</span></a></li><li><a class="tocitem" href="#6.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation"><span>6. Limitations of This Model Class &amp; Open-Set Multi-Model Triangulation</span></a></li><li><a class="tocitem" href="#References"><span>References</span></a></li></ul></li><li><a class="tocitem" href="../04_mpa_socioecological_bbnet_kg/">Marine Protected Area Socio-Ecological Network Knowledge Graph</a></li><li><a class="tocitem" href="../05_oak_woodland_immunity_and_rnai_kg/">UK Oak Woodland Immunity &amp; RNAi Off-Target Screening Knowledge Graph</a></li><li><a class="tocitem" href="../06_flowering_time_and_seed_priming_kg/">Tree Flowering-Time Regulatory Network &amp; Seed-Priming Knowledge Graph</a></li><li><a class="tocitem" href="../07_shield_amphibian_holobiont_kg/">SHIELD Amphibian Skin-Holobiont &amp; Chytrid Biosafety Knowledge Graph</a></li><li><a class="tocitem" href="../08_pollinator_multistressor_and_spillover_kg/">UK Pollinator Multi-Stressor, Viral Spillover &amp; Immunity Knowledge Graph</a></li><li><a class="tocitem" href="../09_futuremoss_peatland_sphagnum_kg/">FutureMoss Peatland Sphagnum Drought Resilience &amp; Carbon Knowledge Graph</a></li><li><a class="tocitem" href="../10_marram_dune_and_biosafety_kg/">Marram Grass Coastal Dune Adaptation &amp; TA5 Biosafety Governance Knowledge Graph</a></li></ul></li><li><a class="tocitem" href="../../api/">API Reference</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Vignettes</a></li><li class="is-active"><a href>Rocky Shore Intertidal Community Knowledge Graph: Five-Paradigm Triangulation</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Rocky Shore Intertidal Community Knowledge Graph: Five-Paradigm Triangulation</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/ecorecipes/EcologicalKnowledgeGraphs.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/ecorecipes/EcologicalKnowledgeGraphs.jl/blob/main/docs/src/vignettes/03_rocky_shore_intertidal_bbnet_kg.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="Rocky-Shore-Intertidal-Community-Knowledge-Graph:-Five-Paradigm-Triangulation"><a class="docs-heading-anchor" href="#Rocky-Shore-Intertidal-Community-Knowledge-Graph:-Five-Paradigm-Triangulation">Rocky Shore Intertidal Community Knowledge Graph: Five-Paradigm Triangulation</a><a id="Rocky-Shore-Intertidal-Community-Knowledge-Graph:-Five-Paradigm-Triangulation-1"></a><a class="docs-heading-anchor-permalink" href="#Rocky-Shore-Intertidal-Community-Knowledge-Graph:-Five-Paradigm-Triangulation" title="Permalink"></a></h1><p>Simon Frost</p><ul><li><a href="#1-loading-the-rocky-shore-network--per-entry-provenance-audit">1. Loading the Rocky Shore Network &amp; Per-Entry Provenance Audit</a></li><li><a href="#2-shacl--44--provenance-contract-validation--datalog-cascades">2. SHACL <code>-4..+4</code> &amp; Provenance Contract Validation + Datalog Cascades</a></li><li><a href="#3-diagnosing-the-problog-sign-inversion-bug--stafford-scenarios">3. Diagnosing the ProbLog Sign-Inversion Bug &amp; Stafford Scenarios</a></li><li><a href="#4-five-paradigm-triangulation-where-formalisms-agree-and-diverge">4. Five-Paradigm Triangulation: Where Formalisms Agree and Diverge</a></li><li><a href="#5-per-entry-w3c-prov-o-export">5. Per-Entry W3C PROV-O Export</a></li><li><a href="#6-limitations-of-this-model-class--open-set-multi-model-triangulation">6. Limitations of This Model Class &amp; Open-Set Multi-Model Triangulation</a></li></ul><blockquote><p><strong>Scope and Epistemic Status.</strong> Every single node and interaction in <code>rocky_shore_bbnet()</code> — and therefore all 28 entities and 76 directed edges in <code>bbnet_to_kg(rocky_shore_bbnet())</code> — carries <code>ModelProvenance</code> evidence grade <code>:expert_elicitation</code> (Stafford et al. 2015 qualitative <code>-4..+4</code> ordinal interaction scores, DOI <code>10.1111/2041-210X.12411</code>, (Stafford et al. 2015)). There are <strong>zero</strong> direct empirical demographic or grazing-rate estimates in this graph. Rather than yielding one authoritative ecological forecast, translating this <em>single</em> expert-elicited interaction matrix into five distinct mathematical formalisms (<code>Datalog</code>, Stafford <code>bbnet_propagate</code>, sign-corrected exact <code>ProbLog</code>, <code>CausalLoopDiagrams</code> / <code>LogicalEcologicalNetworks</code> ODEs, and exact <code>BayesianNetworks</code>) directly exposes <strong>structural model sensitivity</strong> — making clear where directional inferences are robust across formalisms and where they reverse under different mathematical encodings.</p></blockquote><p>In participatory marine conservation, Stafford et al. (Stafford et al. 2015) popularised an accessible <code>-4..+4</code> qualitative interaction-matrix representation (<code>bbnet</code>) for exploring how perturbations propagate across intertidal species networks. Because <code>bbnet</code>’s iterative update rule is a heuristic rather than exact probabilistic inference or mechanistic population dynamics, disciplined interpretation requires both <strong>complete provenance transparency</strong> and <strong>multi-paradigm triangulation</strong>.</p><p>This vignette focuses exclusively on the <strong>9-species, 19-interaction Rocky Shore intertidal community</strong> (<code>rocky_shore_bbnet()</code>) and evaluates it across five independent formalisms:</p><ol><li><strong>Typed KG, per-entry provenance auditing, SHACL <code>-4..+4</code> contract  validation, and <code>Datalog.jl</code></strong> cascades with minimal-depth proof  trees (Abiteboul et al. 1995);</li><li><strong>Faithful Stafford et al. (2015) <code>bbnet_propagate</code></strong> heuristic  perturbation updates across all three published intertidal  scenarios;</li><li><strong>Sign-corrected exact <code>Rational{BigInt}</code> <code>ProbLog.jl</code></strong>  (<code>bbnet_to_problog</code>; (De Raedt et al. 2007)), explicitly diagnosing  and fixing the sign-inversion bug of naive <code>scale_to_prob</code>  encodings;</li><li><strong><code>CausalLoopDiagrams.jl</code> &amp; <code>LogicalEcologicalNetworks.jl</code></strong>  feedback-loop enumeration, order-polytope sampling, Boolean  attractors, and continuous <code>HillCube</code> ODE dynamics; and</li><li><strong>Exact Bayesian inference</strong> (<code>BayesianNetworks.jl</code> +  <code>BayesianNetworkInference.jl</code>) via calibrated logistic-odds CPTs on  an explicitly cycle-broken DAG (<code>acyclic_bbnet</code>,  <code>to_bayesian_network</code>).</li></ol><h2 id="1.-Loading-the-Rocky-Shore-Network-and-Per-Entry-Provenance-Audit"><a class="docs-heading-anchor" href="#1.-Loading-the-Rocky-Shore-Network-and-Per-Entry-Provenance-Audit">1. Loading the Rocky Shore Network &amp; Per-Entry Provenance Audit</a><a id="1.-Loading-the-Rocky-Shore-Network-and-Per-Entry-Provenance-Audit-1"></a><a class="docs-heading-anchor-permalink" href="#1.-Loading-the-Rocky-Shore-Network-and-Per-Entry-Provenance-Audit" title="Permalink"></a></h2><pre><code class="language-julia hljs">using BayesianNetworkInference: posterior
+using BayesianNetworks: do_intervention, is_acyclic
+using CausalLoopDiagrams: loops, nfactors, nlinks, order_polytope_constraints,
+    sample_rank_magnitudes, verify_rank_order
+using Datalog: Datalog
+using EcologicalKnowledgeGraphs
+using LogicalEcologicalNetworks: final_abundance, fixed_points, hill_cube,
+    realize_signed_ensemble, simulate_realization, species_trajectory
+using Random: Xoshiro
+
+rs = rocky_shore_bbnet()
+rs_kg = bbnet_to_kg(rs)
+sm = graph_summary(rs_kg)
+prov_audit = assert_complete_provenance(rs_kg)
+
+println(&quot;Rocky Shore KG: &quot;, sm.n_entities, &quot; entities (&quot;, sm.entity_counts[:Node], &quot; nodes + &quot;, sm.entity_counts[:Interaction], &quot; reified interactions), &quot;, sm.n_relations, &quot; directed edges.&quot;)
+println(prov_audit)
+provenance_audit_table(rs_kg)</code></pre><pre><code class="nohighlight hljs">Rocky Shore KG: 28 entities (9 nodes + 19 reified interactions), 76 directed edges.
+ProvenanceAudit(:rocky_shore, entities=28/28, edges=76/76, complete=true)</code></pre><table><tr><th style="text-align: left">Evidence Grade</th><th style="text-align: right">Entities</th><th style="text-align: right">Edges</th><th style="text-align: right">Total Entries</th><th style="text-align: right">Share (%)</th></tr><tr><td style="text-align: left"><code>:empirical</code></td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">0.0%</td></tr><tr><td style="text-align: left"><code>:meta_analysis</code></td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">0.0%</td></tr><tr><td style="text-align: left"><code>:proxy_taxon</code></td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">0.0%</td></tr><tr><td style="text-align: left"><code>:expert_elicitation</code></td><td style="text-align: right">28</td><td style="text-align: right">76</td><td style="text-align: right">104</td><td style="text-align: right">100.0%</td></tr><tr><td style="text-align: left"><code>:knowledge_gap</code></td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">0.0%</td></tr><tr><td style="text-align: left"><strong>Total (attributed)</strong></td><td style="text-align: right">28/28</td><td style="text-align: right">76/76</td><td style="text-align: right">104/104</td><td style="text-align: right">100.0% (<code>complete = true</code>)</td></tr></table><pre><code class="language-julia hljs">png_figure(provenance_breakdown_plot(rs_kg; title = &quot;Rocky Shore bbnet KG: Per-Entry Provenance Breakdown&quot;))</code></pre><p><img src="../03_rocky_shore_intertidal_bbnet_kg_files/figure-commonmark/fig-rocky-shore-provenance-output-1.png" alt/></p><p>Figure 1: Per-entry <code>ModelProvenance</code> evidence-grade breakdown for <code>bbnet_to_kg(rocky_shore_bbnet())</code>. All 28 entities and all 76 directed edges carry grade <code>:expert_elicitation</code> (100% attributed, zero <code>:empirical</code> parameter estimates), making explicit that every downstream calculation reflects an expert-elicited qualitative mental model.</p><p>Spot-checking individual entries confirms that every node, reified interaction, and direct signed edge carries the same Stafford et al. (2015) <code>:expert_elicitation</code> citation and DOI:</p><pre><code class="language-julia hljs">spot_rs = [
+    (&quot;Node `:dogwhelk`&quot;, entity_provenance(rs_kg, :dogwhelk)),
+    (&quot;Reified `:interaction_1`&quot;, entity_provenance(rs_kg, :interaction_1)),
+    (&quot;Edge `limpet --suppresses--&gt; green_algae`&quot;, edge_provenance(rs_kg, :limpet, :suppresses, :green_algae)),
+]
+md_table(
+    [&quot;Graph Entry&quot;, &quot;Grade&quot;, &quot;Uncertainty Axis&quot;, &quot;Citation Key&quot;, &quot;DOI&quot;],
+    [[lbl, p.grade, p.uncertainty_axis, p.citation_key, p.doi] for (lbl, p) in spot_rs],
+)</code></pre><table><tr><th style="text-align: left">Graph Entry</th><th style="text-align: right">Grade</th><th style="text-align: right">Uncertainty Axis</th><th style="text-align: right">Citation Key</th><th style="text-align: right">DOI</th></tr><tr><td style="text-align: left">Node <code>:dogwhelk</code></td><td style="text-align: right"><code>:expert_elicitation</code></td><td style="text-align: right"><code>:epistemic</code></td><td style="text-align: right">StaffordEtAl2015</td><td style="text-align: right">10.1111/2041-210X.12411</td></tr><tr><td style="text-align: left">Reified <code>:interaction_1</code></td><td style="text-align: right"><code>:expert_elicitation</code></td><td style="text-align: right"><code>:epistemic</code></td><td style="text-align: right">StaffordEtAl2015</td><td style="text-align: right">10.1111/2041-210X.12411</td></tr><tr><td style="text-align: left">Edge <code>limpet --suppresses--&gt; green_algae</code></td><td style="text-align: right"><code>:expert_elicitation</code></td><td style="text-align: right"><code>:epistemic</code></td><td style="text-align: right">StaffordEtAl2015</td><td style="text-align: right">10.1111/2041-210X.12411</td></tr></table><h2 id="2.-SHACL-4..4-and-Provenance-Contract-Validation-Datalog-Cascades"><a class="docs-heading-anchor" href="#2.-SHACL-4..4-and-Provenance-Contract-Validation-Datalog-Cascades">2. SHACL <code>-4..+4</code> &amp; Provenance Contract Validation + Datalog Cascades</a><a id="2.-SHACL-4..4-and-Provenance-Contract-Validation-Datalog-Cascades-1"></a><a class="docs-heading-anchor-permalink" href="#2.-SHACL-4..4-and-Provenance-Contract-Validation-Datalog-Cascades" title="Permalink"></a></h2><p>The <code>EcoSchema</code> generated by <code>bbnet_to_kg</code> sets <code>require_provenance = true</code> and enforces integer interaction weights strictly in <code>-4:4</code>. Both an out-of-range weight (<code>-7</code>) and an unattributed node are caught immediately by <code>validate_graph</code>:</p><pre><code class="language-julia hljs">println(&quot;Baseline Rocky Shore KG conforms (schema + provenance): &quot;, validate_graph(rs_kg).conforms)
+
+rs_bad = copy(rs_kg)
+set_property!(rs_bad, :interaction_1, :weight, -7)
+add_entity!(rs_bad, :unattributed_crab, :Node; label = &quot;Unattributed Crab&quot;, properties = (role = :Predator,))
+rep_bad = validate_graph(rs_bad)
+println(&quot;Perturbed graph conforms: &quot;, rep_bad.conforms, &quot; (&quot;, length(rep_bad.violations), &quot; violations):&quot;)
+for v in rep_bad.violations
+    println(&quot;  - [&quot;, v.constraint_name, &quot;] &quot;, v.message)
+end</code></pre><pre><code class="nohighlight hljs">Baseline Rocky Shore KG conforms (schema + provenance): true
+Perturbed graph conforms: false (2 violations):
+  - [weight] Property :weight on :interaction_1 = -7 is below min_value -4.0
+  - [provenance] Entity :unattributed_crab is missing required EntryProvenance</code></pre><p>Stratified <code>Datalog.jl</code> recovers all indirect trophic cascades with minimal-depth proof trees, and <code>materialize_datalog!</code> conservatively propagates <code>:expert_elicitation</code> onto every derived <code>indirect_benefit</code> edge:</p><pre><code class="language-julia hljs">dl_rs = reason_datalog(
+    rs_kg,
+    &quot;&quot;&quot;
+    indirect_benefit(X, Z) :- suppresses(X, Y), suppresses(Y, Z), X != Z.
+    three_step_suppression(X, W) :- indirect_benefit(X, Z), suppresses(Z, W), X != W.
+    &quot;&quot;&quot;;
+    track_provenance = true,
+)
+dw_benefits = sort([t[2] for t in Datalog.facts(dl_rs, :indirect_benefit) if t[1] === :dogwhelk])
+println(&quot;Dogwhelk indirect benefits (2-step): &quot;, join(dw_benefits, &quot;, &quot;))
+println(&quot;\nMinimal-depth proof tree for indirect_benefit(dogwhelk, green_algae):&quot;)
+println(explain_derivation(dl_rs, :indirect_benefit, :dogwhelk, :green_algae))
+
+rs_mat = copy(rs_kg)
+n_ib = materialize_datalog!(rs_mat, dl_rs, :indirect_benefit)
+p_ib = edge_provenance(rs_mat, :dogwhelk, :indirect_benefit, :green_algae)
+println(&quot;Materialised &quot;, n_ib, &quot; :indirect_benefit edges; dogwhelk -&gt; green_algae grade = &quot;, p_ib.grade, &quot; (complete = &quot;, provenance_audit(rs_mat).complete, &quot;).&quot;)</code></pre><pre><code class="nohighlight hljs">Dogwhelk indirect benefits (2-step): biofilm, green_algae, limpet, periwinkle, topshell
+
+Minimal-depth proof tree for indirect_benefit(dogwhelk, green_algae):
+indirect_benefit(dogwhelk, green_algae) [rule 1]
+  suppresses(dogwhelk, topshell) [EDB]
+  suppresses(topshell, green_algae) [EDB]
+Materialised 23 :indirect_benefit edges; dogwhelk -&gt; green_algae grade = expert_elicitation (complete = true).</code></pre><h2 id="3.-Diagnosing-the-ProbLog-Sign-Inversion-Bug-and-Stafford-Scenarios"><a class="docs-heading-anchor" href="#3.-Diagnosing-the-ProbLog-Sign-Inversion-Bug-and-Stafford-Scenarios">3. Diagnosing the ProbLog Sign-Inversion Bug &amp; Stafford Scenarios</a><a id="3.-Diagnosing-the-ProbLog-Sign-Inversion-Bug-and-Stafford-Scenarios-1"></a><a class="docs-heading-anchor-permalink" href="#3.-Diagnosing-the-ProbLog-Sign-Inversion-Bug-and-Stafford-Scenarios" title="Permalink"></a></h2><p>A subtle pitfall when translating a <code>-4..+4</code> matrix into <code>ProbLog</code> is plugging raw negative weights directly into <code>bbnet_scale_to_prob(w)</code> (<code>-4 -&gt; 0.1</code>, <code>-1 -&gt; 0.4</code>) and emitting <code>p::suppresses(u, v)</code>. That <strong>inverts</strong> interaction strength: the strongest grazing link (<code>limpet -&gt; green_algae</code>, <code>w = -4</code>) receives suppression probability <strong>0.1</strong>, whilst the weakest predation link (<code>dogwhelk -&gt; topshell</code>, <code>w = -1</code>) receives <strong>0.4</strong>.</p><p><code>bbnet_to_problog</code> prevents this structurally by separating positive facilitation (<code>w &gt; 0 =&gt; facilitates(u, v)</code>) from negative suppression (<code>w &lt; 0 =&gt; suppresses(u, v)</code>) using monotone exact rational magnitude probabilities <code>abs(w) // 5</code> (<code>±1 =&gt; 0.2</code>, <code>±2 =&gt; 0.4</code>, <code>±3 =&gt; 0.6</code>, <code>±4 =&gt; 0.8</code>), paired with exact signed cascade rules (<code>(-)(-) = +</code>, <code>(+)(-) = -</code>):</p><pre><code class="language-julia hljs">queries_rs = [
+    &quot;suppresses(limpet, green_algae)&quot;,
+    &quot;suppresses(dogwhelk, barnacle)&quot;,
+    &quot;suppresses(dogwhelk, topshell)&quot;,
+    &quot;indirect_facilitation(dogwhelk, green_algae)&quot;,
+    &quot;three_step_suppression(dogwhelk, coralline_algae)&quot;,
+]
+prog_fixed = bbnet_to_problog(rs; queries = queries_rs)
+res_fixed = evaluate_cascade(prog_fixed; exact = true)
+
+# Reproduce the naive buggy encoding for direct comparison
+prog_buggy = bbnet_to_problog(
+    rs;
+    magnitude_to_prob = w -&gt; Rational{BigInt}(round(Int, 10 * bbnet_scale_to_prob(w)), 10),
+    queries = queries_rs,
+)
+res_buggy = evaluate_cascade(prog_buggy; exact = true)
+
+md_table(
+    [&quot;Interaction / Signed Cascade&quot;, &quot;Naive Buggy (`scale_to_prob`)&quot;, &quot;Sign-Corrected (`bbnet_to_problog`)&quot;],
+    [[q, res_buggy[q], res_fixed[q]] for q in queries_rs];
+    digits = 4,
+)</code></pre><table><tr><th style="text-align: left">Interaction / Signed Cascade</th><th style="text-align: right">Naive Buggy (<code>scale_to_prob</code>)</th><th style="text-align: right">Sign-Corrected (<code>bbnet_to_problog</code>)</th></tr><tr><td style="text-align: left">suppresses(limpet, green_algae)</td><td style="text-align: right">1/10 (0.1)</td><td style="text-align: right">4/5 (0.8)</td></tr><tr><td style="text-align: left">suppresses(dogwhelk, barnacle)</td><td style="text-align: right">1/5 (0.2)</td><td style="text-align: right">3/5 (0.6)</td></tr><tr><td style="text-align: left">suppresses(dogwhelk, topshell)</td><td style="text-align: right">2/5 (0.4)</td><td style="text-align: right">1/5 (0.2)</td></tr><tr><td style="text-align: left">indirect<em>facilitation(dogwhelk, green</em>algae)</td><td style="text-align: right">20143/125000 (0.1611)</td><td style="text-align: right">8519/15625 (0.5452)</td></tr><tr><td style="text-align: left">three<em>step</em>suppression(dogwhelk, coralline_algae)</td><td style="text-align: right">20143/625000 (0.0322)</td><td style="text-align: right">25557/78125 (0.3271)</td></tr></table><p>Alongside the ProbLog sign diagnostic, we evaluate all three Stafford et al. (2015) perturbation scenarios via <code>bbnet_propagate</code>: <code>:dogwhelk_removal</code> (<code>dogwhelk = -4</code>), <code>:periwinkle_increase</code> (<code>periwinkle = +3</code>), and <code>:combined</code> (<code>dogwhelk = -4, periwinkle = +3</code>):</p><pre><code class="language-julia hljs">scens_rs = Dict(rocky_shore_scenarios())
+prop_dw = bbnet_propagate(rs, scens_rs[:dogwhelk_removal]; iterations = 4)
+prop_pw = bbnet_propagate(rs, scens_rs[:periwinkle_increase]; iterations = 4)
+prop_cb = bbnet_propagate(rs, scens_rs[:combined]; iterations = 4)
+
+md_table(
+    [&quot;Species&quot;, &quot;Dogwhelk Removal (Δ)&quot;, &quot;Periwinkle Increase (Δ)&quot;, &quot;Combined (Δ)&quot;],
+    [
+        [
+            rs.node_labels[i],
+            prop_dw.delta_scale[i],
+            prop_pw.delta_scale[i],
+            prop_cb.delta_scale[i],
+        ] for i in 1:length(rs.node_ids)
+    ];
+    digits = 2,
+)</code></pre><table><tr><th style="text-align: left">Species</th><th style="text-align: right">Dogwhelk Removal (Δ)</th><th style="text-align: right">Periwinkle Increase (Δ)</th><th style="text-align: right">Combined (Δ)</th></tr><tr><td style="text-align: left">Dogwhelk</td><td style="text-align: right">-8</td><td style="text-align: right">0</td><td style="text-align: right">-8</td></tr><tr><td style="text-align: left">Topshell</td><td style="text-align: right">1.6</td><td style="text-align: right">-1.2</td><td style="text-align: right">1.1</td></tr><tr><td style="text-align: left">Limpet</td><td style="text-align: right">3.2</td><td style="text-align: right">-1.2</td><td style="text-align: right">2.79</td></tr><tr><td style="text-align: left">Periwinkle</td><td style="text-align: right">3.2</td><td style="text-align: right">6</td><td style="text-align: right">6</td></tr><tr><td style="text-align: left">Barnacle</td><td style="text-align: right">4.8</td><td style="text-align: right">0</td><td style="text-align: right">4.8</td></tr><tr><td style="text-align: left">Green Algae</td><td style="text-align: right">-3.6</td><td style="text-align: right">-3.6</td><td style="text-align: right">-4.5</td></tr><tr><td style="text-align: left">Biofilm</td><td style="text-align: right">-3.6</td><td style="text-align: right">-3.6</td><td style="text-align: right">-4.11</td></tr><tr><td style="text-align: left">Coralline Algae</td><td style="text-align: right">2.16</td><td style="text-align: right">2.16</td><td style="text-align: right">2.7</td></tr><tr><td style="text-align: left">Fucoid Algae</td><td style="text-align: right">0.72</td><td style="text-align: right">0.72</td><td style="text-align: right">0.9</td></tr></table><pre><code class="language-julia hljs">short_q = [
+    &quot;Limp→GA\n(w=-4)&quot;,
+    &quot;Dw→Barn\n(w=-3)&quot;,
+    &quot;Dw→Top\n(w=-1)&quot;,
+    &quot;Indir. +\n(Dw→GA)&quot;,
+    &quot;3-Step -\n(Dw→CA)&quot;,
+]
+v_bug = [Float64(res_buggy[q]) for q in queries_rs]
+v_fix = [Float64(res_fixed[q]) for q in queries_rs]
+xq = collect(1:length(short_q))
+
+p1 = Plots.bar(
+    xq .- 0.18,
+    v_bug;
+    bar_width = 0.34,
+    color = &quot;#C0392B&quot;,
+    alpha = 0.85,
+    label = &quot;Naive buggy scale_to_prob&quot;,
+    xticks = (xq, short_q),
+    tickfontsize = 8,
+    xlims = (0.4, 5.6),
+    ylims = (0.0, 1.18),
+    ylabel = &quot;Exact ProbLog probability&quot;,
+    title = &quot;Fixing the ProbLog Sign-Inversion Bug&quot;,
+    legend = :top,
+    legend_columns = 1,
+)
+Plots.bar!(
+    p1,
+    xq .+ 0.18,
+    v_fix;
+    bar_width = 0.34,
+    color = &quot;#2E8B57&quot;,
+    label = &quot;Sign-corrected bbnet_to_problog&quot;,
+)
+
+rev_idx = collect(length(rs.node_ids):-1:1)
+sp_lbls = rs.node_labels[rev_idx]
+ys = collect(1:length(sp_lbls))
+p2 = Plots.bar(
+    ys .- 0.25,
+    prop_dw.delta_scale[rev_idx];
+    orientation = :h,
+    bar_width = 0.23,
+    color = &quot;#0072B2&quot;,
+    label = &quot;Dogwhelk -4&quot;,
+    yticks = (ys, sp_lbls),
+    ylims = (0.2, length(sp_lbls) + 2.8),
+    xlims = (-9.0, 7.5),
+    xlabel = &quot;Stafford Δ Scale&quot;,
+    title = &quot;Stafford bbnet Scenario Responses&quot;,
+    legend = :top,
+    legend_columns = 2,
+)
+Plots.bar!(p2, ys, prop_pw.delta_scale[rev_idx]; orientation = :h, bar_width = 0.23, color = &quot;#E69F00&quot;, label = &quot;Periwinkle +3&quot;)
+Plots.bar!(p2, ys .+ 0.25, prop_cb.delta_scale[rev_idx]; orientation = :h, bar_width = 0.23, color = &quot;#009E73&quot;, label = &quot;Combined&quot;)
+Plots.plot!(p2, [0.0, 0.0], [0.2, length(sp_lbls) + 0.6]; color = &quot;#1A202C&quot;, linewidth = 1, label = false)
+
+fig1 = Plots.plot(
+    p1,
+    p2;
+    layout = (1, 2),
+    size = (980, 460),
+    left_margin = 9Plots.mm,
+    right_margin = 5Plots.mm,
+    bottom_margin = 8Plots.mm,
+    top_margin = 5Plots.mm,
+)
+png_figure(fig1)</code></pre><p><img src="../03_rocky_shore_intertidal_bbnet_kg_files/figure-commonmark/fig-rocky-shore-problog-and-scenarios-output-1.png" alt/></p><p>Figure 2: Left: direct comparison of the inverted naive <code>scale_to_prob</code> ProbLog encoding against sign-corrected <code>bbnet_to_problog</code> exact rational probabilities on the rocky shore network. Right: Stafford et al. (2015) <code>bbnet_propagate</code> Δ-scale community responses across all three benchmark perturbation scenarios.</p><h2 id="4.-Five-Paradigm-Triangulation:-Where-Formalisms-Agree-and-Diverge"><a class="docs-heading-anchor" href="#4.-Five-Paradigm-Triangulation:-Where-Formalisms-Agree-and-Diverge">4. Five-Paradigm Triangulation: Where Formalisms Agree and Diverge</a><a id="4.-Five-Paradigm-Triangulation:-Where-Formalisms-Agree-and-Diverge-1"></a><a class="docs-heading-anchor-permalink" href="#4.-Five-Paradigm-Triangulation:-Where-Formalisms-Agree-and-Diverge" title="Permalink"></a></h2><p>We now compare all remaining mathematical formalisms under <strong>Dogwhelk Removal</strong> (<code>dogwhelk = -4</code> / <code>:low</code> / <code>x0 = 0.05</code>):</p><ol><li><strong>Stafford <code>bbnet_propagate</code></strong> on the full 19-edge cyclic network;</li><li><strong>Exact Bayesian Network</strong> (<code>acyclic_bbnet</code> +  <code>to_bayesian_network</code>): static Bayesian networks must be acyclic, so  <code>EcologicalKnowledgeGraphs.jl</code> fails closed on cyclic inputs and  explicitly reports the three weakest grazer-competition feedback  edges (<code>topshell -&gt; periwinkle</code>, <code>topshell -&gt; limpet</code>,  <code>periwinkle -&gt; limpet</code>, all <code>w = -1</code>) removed to form a DAG;</li><li><strong><code>CausalLoopDiagrams.jl</code></strong>: preserves all feedback loops intact and  samples uniform order-polytope interaction matrices respecting the  ordinal strength ranking;</li><li><strong><code>LogicalEcologicalNetworks.jl</code></strong>: compiles all 19 interactions  into a <code>BooleanNetwork</code>, computes discrete attractors, simulates  continuous <code>HillCube</code> ODE trajectories (<code>n = 4, k = 0.5</code>), and draws  a signed ODE ensemble.</li></ol><pre><code class="language-julia hljs"># 1. Fail-closed acyclicity check + explicit cycle-broken BayesModel
+rs_dag, dropped_edges = acyclic_bbnet(rs)
+println(&quot;Feedback edges dropped to form Rocky Shore DAG (&quot;, length(dropped_edges), &quot;): &quot;, dropped_edges)
+
+bm_rs = to_bayesian_network(rs_dag)
+println(&quot;Cycle-broken BayesModel is acyclic: &quot;, is_acyclic(bm_rs))
+bm_dw_low = do_intervention(bm_rs, :dogwhelk =&gt; :low)
+bn_probs = [posterior(bm_dw_low, id)[:high] for id in rs.node_ids]
+
+# 2. CausalLoopDiagrams ordinal ranking &amp; order-polytope sampling
+cld_rs = to_causal_loop_diagram(rs)
+rcld_rs = to_ranked_causal_loop_diagram(rs; scale_to_3 = true)
+op_samples = sample_rank_magnitudes(rcld_rs; n_samples = 20, rng = Xoshiro(42))
+println(
+    &quot;CLD factors = &quot;, nfactors(cld_rs), &quot;, links = &quot;, nlinks(cld_rs),
+    &quot;, feedback loops = &quot;, length(loops(cld_rs)),
+    &quot;, order-polytope constraints = &quot;, length(order_polytope_constraints(rcld_rs)),
+    &quot;, all 20 samples rank-valid = &quot;, all(W -&gt; verify_rank_order(rcld_rs, W), op_samples),
+)
+
+# 3. LogicalEcologicalNetworks Boolean + continuous HillCube ODE + signed ensemble
+bn_rs = to_boolean_network(rs)
+hc_rs = hill_cube(bn_rs; n = 4.0, k = 0.5)
+u0_dw_removed = Float64[id === :dogwhelk ? 0.05 : 0.50 for id in rs.node_ids]
+traj_hc = simulate_realization(hc_rs, u0_dw_removed, (0.0, 12.0))
+srn_rs = to_signed_ranked_network(rs)
+ode_ens = realize_signed_ensemble(srn_rs; family = :sigmoid_additive, n_samples = 20, rng = Xoshiro(42))
+println(&quot;Boolean fixed points = &quot;, length(fixed_points(bn_rs)), &quot;; signed ODE ensemble draws = &quot;, length(ode_ens.realizations))
+
+function dir_label(val, neutral)
+    val &gt; neutral + 0.005 &amp;&amp; return &quot;Increase&quot;
+    val &lt; neutral - 0.005 &amp;&amp; return &quot;Decrease&quot;
+    return &quot;Neutral&quot;
+end
+
+md_table(
+    [&quot;Species&quot;, &quot;bbnet P(↑)&quot;, &quot;Exact BN P(:high)&quot;, &quot;HillCube x(12)&quot;, &quot;Cross-Paradigm Agreement&quot;],
+    [
+        begin
+            d1 = dir_label(prop_dw.final_probs[i], 0.5)
+            d2 = dir_label(bn_probs[i], 0.5)
+            d3 = dir_label(final_abundance(traj_hc, rs.node_ids[i]), 0.5)
+            agree = (d1 == d2 == d3) ? &quot;All 3 agree ($d1)&quot; : &quot;Diverges ($d1 / $d2 / $d3)&quot;
+            [
+                rs.node_labels[i],
+                prop_dw.final_probs[i],
+                bn_probs[i],
+                final_abundance(traj_hc, rs.node_ids[i]),
+                agree,
+            ]
+        end for i in 1:length(rs.node_ids)
+    ];
+    digits = 3,
+)</code></pre><pre><code class="nohighlight hljs">Feedback edges dropped to form Rocky Shore DAG (3): [(:topshell, :periwinkle, -1), (:topshell, :limpet, -1), (:periwinkle, :limpet, -1)]
+Cycle-broken BayesModel is acyclic: true
+CLD factors = 9, links = 19, feedback loops = 5, order-polytope constraints = 9, all 20 samples rank-valid = true
+Boolean fixed points = 4; signed ODE ensemble draws = 20</code></pre><table><tr><th style="text-align: left">Species</th><th style="text-align: right">bbnet P(↑)</th><th style="text-align: right">Exact BN P(:high)</th><th style="text-align: right">HillCube x(12)</th><th style="text-align: right">Cross-Paradigm Agreement</th></tr><tr><td style="text-align: left">Dogwhelk</td><td style="text-align: right">0.1</td><td style="text-align: right">0.0</td><td style="text-align: right">0.0</td><td style="text-align: right">All 3 agree (Decrease)</td></tr><tr><td style="text-align: left">Topshell</td><td style="text-align: right">0.58</td><td style="text-align: right">0.493</td><td style="text-align: right">0.904</td><td style="text-align: right">Diverges (Increase / Decrease / Increase)</td></tr><tr><td style="text-align: left">Limpet</td><td style="text-align: right">0.66</td><td style="text-align: right">0.7</td><td style="text-align: right">1.0</td><td style="text-align: right">All 3 agree (Increase)</td></tr><tr><td style="text-align: left">Periwinkle</td><td style="text-align: right">0.66</td><td style="text-align: right">0.603</td><td style="text-align: right">0.122</td><td style="text-align: right">Diverges (Increase / Increase / Decrease)</td></tr><tr><td style="text-align: left">Barnacle</td><td style="text-align: right">0.74</td><td style="text-align: right">0.8</td><td style="text-align: right">1.0</td><td style="text-align: right">All 3 agree (Increase)</td></tr><tr><td style="text-align: left">Green Algae</td><td style="text-align: right">0.32</td><td style="text-align: right">0.331</td><td style="text-align: right">0.094</td><td style="text-align: right">All 3 agree (Decrease)</td></tr><tr><td style="text-align: left">Biofilm</td><td style="text-align: right">0.32</td><td style="text-align: right">0.359</td><td style="text-align: right">0.094</td><td style="text-align: right">All 3 agree (Decrease)</td></tr><tr><td style="text-align: left">Coralline Algae</td><td style="text-align: right">0.608</td><td style="text-align: right">0.601</td><td style="text-align: right">0.984</td><td style="text-align: right">All 3 agree (Increase)</td></tr><tr><td style="text-align: left">Fucoid Algae</td><td style="text-align: right">0.536</td><td style="text-align: right">0.534</td><td style="text-align: right">0.984</td><td style="text-align: right">All 3 agree (Increase)</td></tr></table><p>This comparison pinpoints <strong>both</strong> robust consensus and sharp structural sensitivity across the three quantitative formalisms:</p><ul><li><strong>Cross-paradigm agreement (7 of 9 nodes):</strong> removing dogwhelks consistently releases <strong>limpets</strong> and <strong>barnacles</strong>, intensifies grazing that depresses <strong>green algae</strong> and <strong>biofilm</strong>, and indirectly releases <strong>coralline algae</strong> and <strong>fucoid algae</strong> across Stafford <code>bbnet</code>, exact <code>BayesianNetworks</code>, and continuous <code>HillCube</code> ODEs.</li><li><strong>Structural divergence on <code>topshell</code>:</strong> <code>bbnet</code> (<code>0.580</code>) and <code>HillCube</code> (<code>0.904</code>) predict an increase, whereas the exact <code>BayesianNetwork</code> predicts a slight decrease (<code>0.493</code>). Breaking the 3-grazer competition cycle deterministically removed <code>topshell -&gt; limpet (-1)</code> and <code>topshell -&gt; periwinkle (-1)</code> while retaining <code>limpet -&gt; topshell (-2)</code> and <code>periwinkle -&gt; topshell (-1)</code>, allowing indirect competition from released limpets to outweigh weak direct predation release (<code>-1</code>).</li><li><strong>Structural divergence on <code>periwinkle</code>:</strong> <code>bbnet</code> (<code>0.660</code>) and the exact DAG (<code>0.603</code>) predict an increase, whereas the continuous <code>HillCube</code> ODE (<code>0.122</code>) drives periwinkles down once limpets and topshells saturate near <code>1.0</code> and jointly suppress periwinkles under all 19 intact links.</li></ul><pre><code class="language-julia hljs">d_bbnet = prop_dw.final_probs[rev_idx] .- 0.5
+d_bn = bn_probs[rev_idx] .- 0.5
+y_sp = collect(1:length(sp_lbls))
+
+t1 = Plots.bar(
+    y_sp .- 0.18,
+    d_bbnet;
+    orientation = :h,
+    bar_width = 0.34,
+    color = &quot;#0072B2&quot;,
+    label = &quot;Stafford bbnet (P - 0.5)&quot;,
+    yticks = (y_sp, sp_lbls),
+    ylims = (-1.6, length(sp_lbls) + 0.7),
+    xlims = (-0.56, 0.42),
+    xlabel = &quot;Shift from neutral baseline (0.5)&quot;,
+    title = &quot;Dogwhelk Removal: bbnet vs. Exact BN&quot;,
+    legend = :bottomleft,
+)
+Plots.bar!(
+    t1,
+    y_sp .+ 0.18,
+    d_bn;
+    orientation = :h,
+    bar_width = 0.34,
+    color = &quot;#E69F00&quot;,
+    alpha = 0.90,
+    label = &quot;Exact BayesModel (P - 0.5)&quot;,
+)
+Plots.plot!(t1, [0.0, 0.0], [-1.6, length(sp_lbls) + 0.7]; color = &quot;#1A202C&quot;, linewidth = 1, label = false)
+
+focal = [
+    (:dogwhelk, &quot;Dogwhelk&quot;, &quot;#1A202C&quot;, :dash, 2),
+    (:limpet, &quot;Limpet&quot;, &quot;#009E73&quot;, :solid, 3),
+    (:periwinkle, &quot;Periwinkle&quot;, &quot;#E69F00&quot;, :solid, 2),
+    (:green_algae, &quot;Green Algae&quot;, &quot;#D55E00&quot;, :dashdot, 2),
+    (:coralline_algae, &quot;Coralline Algae&quot;, &quot;#CC79A7&quot;, :dot, 3),
+]
+t2 = Plots.plot(;
+    xlabel = &quot;Simulation time (t)&quot;,
+    ylabel = &quot;Normalised abundance x(t)&quot;,
+    title = &quot;HillCube ODE Response (Dogwhelk Removed)&quot;,
+    yticks = 0.0:0.25:1.0,
+    ylims = (-0.04, 1.42),
+    legend = :top,
+    legend_columns = 2,
+)
+for (sym, lbl, col, ls, lw) in focal
+    Plots.plot!(
+        t2,
+        traj_hc.t,
+        species_trajectory(traj_hc, sym);
+        label = lbl,
+        color = col,
+        linestyle = ls,
+        linewidth = lw,
+    )
+end
+
+fig2 = Plots.plot(
+    t1,
+    t2;
+    layout = (1, 2),
+    size = (980, 450),
+    left_margin = 9Plots.mm,
+    right_margin = 5Plots.mm,
+    bottom_margin = 7Plots.mm,
+    top_margin = 5Plots.mm,
+)
+png_figure(fig2)</code></pre><p><img src="../03_rocky_shore_intertidal_bbnet_kg_files/figure-commonmark/fig-rocky-shore-triangulation-output-1.png" alt/></p><p>Figure 3: Left: directional response under dogwhelk removal comparing Stafford et al. (2015) heuristic <code>bbnet_propagate</code> (<code>P - 0.5</code>) against exact Bayesian inference on the cycle-broken Rocky Shore DAG (<code>P(:high | do(dogwhelk=:low)) - 0.5</code>), highlighting the structural reversal on topshell. Right: continuous <code>HillCube</code> ODE trajectories (<code>LogicalEcologicalNetworks.jl</code>) following dogwhelk removal, exposing nonlinear competitive suppression of periwinkle.</p><h2 id="5.-Per-Entry-W3C-PROV-O-Export"><a class="docs-heading-anchor" href="#5.-Per-Entry-W3C-PROV-O-Export">5. Per-Entry W3C PROV-O Export</a><a id="5.-Per-Entry-W3C-PROV-O-Export-1"></a><a class="docs-heading-anchor-permalink" href="#5.-Per-Entry-W3C-PROV-O-Export" title="Permalink"></a></h2><p>Exporting <code>rs_kg</code> via <code>export_prov_o</code> preserves the <code>:expert_elicitation</code> grade and Stafford et al. (2015) DOI on every entity and edge:</p><pre><code class="language-julia hljs">prov_rs = export_prov_o(rs_kg)
+println(&quot;Rocky Shore PROV-O: &quot;, length(split(prov_rs, &#39;\n&#39;)), &quot; lines (&quot;, length(prov_rs), &quot; bytes)\n&quot;)
+prov_lines = split(prov_rs, &#39;\n&#39;)
+idx = findfirst(l -&gt; startswith(l, &quot;ekg:dogwhelk a prov:Entity&quot;), prov_lines)
+if idx !== nothing
+    for line in prov_lines[idx:min(idx + 12, length(prov_lines))]
+        println(&quot;  &quot;, line)
+    end
+end</code></pre><pre><code class="nohighlight hljs">Rocky Shore PROV-O: 2045 lines (100812 bytes)
+
+  ekg:dogwhelk a prov:Entity ;
+      rdfs:label &quot;Dogwhelk&quot; ;
+      prov:wasDerivedFrom ekg:prov_entity_dogwhelk ;
+      eco:evidenceGrade &quot;expert_elicitation&quot; ;
+      eco:uncertaintyAxis &quot;epistemic&quot; ;
+      eco:citationKey &quot;StaffordEtAl2015&quot; ;
+      eco:doi &quot;10.1111/2041-210X.12411&quot; ;
+      eco:source &quot;Stafford et al. (2015) Methods in Ecology and Evolution (bbnet::my_BBN)&quot; ;
+      eco:note &quot;Expert-elicited qualitative rocky shore intertidal interaction scores on -4..+4 ordinal scale&quot; .
+  
+  ekg:prov_entity_dogwhelk a prov:Entity, eco:EntryProvenance ;
+      eco:evidenceGrade &quot;expert_elicitation&quot; ;
+      eco:uncertaintyAxis &quot;epistemic&quot; ;</code></pre><h2 id="6.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation"><a class="docs-heading-anchor" href="#6.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation">6. Limitations of This Model Class &amp; Open-Set Multi-Model Triangulation</a><a id="6.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation-1"></a><a class="docs-heading-anchor-permalink" href="#6.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation" title="Permalink"></a></h2><p>Even when triangulated across five formalisms, every model above shares the same expert-elicited 9-species qualitative interaction graph and therefore omits physical and demographic mechanisms central to real rocky intertidal ecology:</p><ul><li><strong>Tidal-height zonation and physical stress gradients:</strong> upper, mid, and lower littoral zones partition barnacles, limpets, fucoids, and coralline crusts across steep emersion gradients collapsed here into a single well-mixed patch.</li><li><strong>Recruitment pulses and larval connectivity:</strong> barnacle and gastropod abundance often tracks pelagic larval supply and settlement stochasticity rather than local adult predation alone.</li><li><strong>Nonlinear thermal performance curves and desiccation thresholds:</strong> intertidal heatwaves during low spring tides trigger sharp physiological mortality thresholds absent from static <code>-4..+4</code> scores.</li><li><strong>Wave-exposure and facilitation context dependence:</strong> canopy-forming fucoids can switch between shading competitors and ameliorating desiccation stress depending on exposure and shore aspect (Newman and Peres-Neto 2026).</li></ul><p>Consequently, <code>rocky_shore_bbnet()</code> should be used as an <strong>interactive qualitative screening benchmark</strong>, paired in an open-set workflow with complementary <code>ecorecipes</code> packages:</p><ul><li><code>FoodWebDynamics.jl</code> for continuous bioenergetic predator–prey and grazing functional responses;</li><li><code>LogicalEcologicalNetworks.jl</code> and <code>CausalLoopDiagrams.jl</code> for systematic ensemble sensitivity over feedback topologies and ordinal interaction weights;</li><li><code>MatrixCommunityModels.jl</code> for community-matrix press perturbations and sign-stability diagnostics;</li><li><code>DynamicalResilience.jl</code> for nonlinear thermal/desiccation tipping thresholds and alternative barnacle–algal states; and</li><li><code>ExpertElicitation.jl</code> for structured multi-expert elicitation protocols (IDEA / Cooke’s classical method) with explicit inter-expert disagreement intervals rather than a single consensus <code>-4..+4</code> matrix.</li></ul><h2 id="References"><a class="docs-heading-anchor" href="#References">References</a><a id="References-1"></a><a class="docs-heading-anchor-permalink" href="#References" title="Permalink"></a></h2><ul><li>Abiteboul, Serge, Richard Hull, and Victor Vianu. 1995. <em>Foundations of Databases</em>. Addison-Wesley.</li></ul><ul><li>De Raedt, Luc, Angelika Kimmig, and Hannu Toivonen. 2007. “ProbLog: A Probabilistic Prolog and Its Application in Link Discovery.” <em>Proceedings of the 20th International Joint Conference on Artificial Intelligence (IJCAI)</em>, 2468–73.</li></ul><ul><li>Newman, Erica A., and Pedro R. Peres-Neto. 2026. “Essentially Contested Concepts in Ecology.” <em>Ecological Monographs</em>, ahead of print. <a href="https://doi.org/10.1002/ecm.70098">https://doi.org/10.1002/ecm.70098</a>.</li></ul><ul><li>Stafford, Richard, Rachel L. Williams, and Roger J. H. Herbert. 2015. “Simple, Intuitive and Accessible Bayesian Belief Network Software for Non-Specialists.” <em>Methods in Ecology and Evolution</em> 6 (9): 1065–71. <a href="https://doi.org/10.1111/2041-210X.12411">https://doi.org/10.1111/2041-210X.12411</a>.</li></ul></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../02_uk_ash_dieback_knowledge_graph/">« UK Ash Dieback Knowledge Graph: Disease Triage and Conditional Policy Analysis</a><a class="docs-footer-nextpage" href="../04_mpa_socioecological_bbnet_kg/">Marine Protected Area Socio-Ecological Network Knowledge Graph »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Thursday 10 December 2026 03:43">Thursday 10 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>

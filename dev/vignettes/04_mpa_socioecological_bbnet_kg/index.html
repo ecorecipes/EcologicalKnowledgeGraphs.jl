@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Marine Protected Area Socio-Ecological Network Knowledge Graph · EcologicalKnowledgeGraphs.jl</title><meta name="title" content="Marine Protected Area Socio-Ecological Network Knowledge Graph · EcologicalKnowledgeGraphs.jl"/><meta property="og:title" content="Marine Protected Area Socio-Ecological Network Knowledge Graph · EcologicalKnowledgeGraphs.jl"/><meta property="twitter:title" content="Marine Protected Area Socio-Ecological Network Knowledge Graph · EcologicalKnowledgeGraphs.jl"/><meta name="description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="og:description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="twitter:description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="og:url" content="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/04_mpa_socioecological_bbnet_kg/"/><meta property="twitter:url" content="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/04_mpa_socioecological_bbnet_kg/"/><link rel="canonical" href="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/04_mpa_socioecological_bbnet_kg/"/><script data-outdated-warner src="../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../assets/documenter.js"></script><script src="../../search_index.js"></script><script src="../../siteinfo.js"></script><script src="../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href="../../">EcologicalKnowledgeGraphs.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../">Home</a></li><li><a class="tocitem" href="../../guide/">User Guide</a></li><li><span class="tocitem">Vignettes</span><ul><li><a class="tocitem" href="../01_marine_food_web_knowledge_graph/">Northeastern Atlantic Marine Food Web Knowledge Graph</a></li><li><a class="tocitem" href="../02_uk_ash_dieback_knowledge_graph/">UK Ash Dieback Knowledge Graph: Disease Triage and Conditional Policy Analysis</a></li><li><a class="tocitem" href="../03_rocky_shore_intertidal_bbnet_kg/">Rocky Shore Intertidal Community Knowledge Graph: Five-Paradigm Triangulation</a></li><li class="is-active"><a class="tocitem" href>Marine Protected Area Socio-Ecological Network Knowledge Graph</a><ul class="internal"><li><a class="tocitem" href="#1.-Loading-the-MPA-Network-and-Per-Entry-Provenance-Audit"><span>1. Loading the MPA Network &amp; Per-Entry Provenance Audit</span></a></li><li><a class="tocitem" href="#2.-Datalog-Governance-and-Spillover-Cascades"><span>2. Datalog Governance &amp; Spillover Cascades</span></a></li><li><a class="tocitem" href="#3.-Stafford-bbnet_propagate-Scenarios-and-Sign-Corrected-Exact-ProbLog"><span>3. Stafford <code>bbnet_propagate</code> Scenarios &amp; Sign-Corrected Exact ProbLog</span></a></li><li><a class="tocitem" href="#4.-Feedback-Loops,-ODE-Dynamics-and-Exact-Bayesian-Counterfactuals"><span>4. Feedback Loops, ODE Dynamics &amp; Exact Bayesian Counterfactuals</span></a></li><li><a class="tocitem" href="#5.-Per-Entry-W3C-PROV-O-Export"><span>5. Per-Entry W3C PROV-O Export</span></a></li><li><a class="tocitem" href="#6.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation"><span>6. Limitations of This Model Class &amp; Open-Set Multi-Model Triangulation</span></a></li><li><a class="tocitem" href="#References"><span>References</span></a></li></ul></li><li><a class="tocitem" href="../05_oak_woodland_immunity_and_rnai_kg/">UK Oak Woodland Immunity &amp; RNAi Off-Target Screening Knowledge Graph</a></li><li><a class="tocitem" href="../06_flowering_time_and_seed_priming_kg/">Tree Flowering-Time Regulatory Network &amp; Seed-Priming Knowledge Graph</a></li><li><a class="tocitem" href="../07_shield_amphibian_holobiont_kg/">SHIELD Amphibian Skin-Holobiont &amp; Chytrid Biosafety Knowledge Graph</a></li><li><a class="tocitem" href="../08_pollinator_multistressor_and_spillover_kg/">UK Pollinator Multi-Stressor, Viral Spillover &amp; Immunity Knowledge Graph</a></li><li><a class="tocitem" href="../09_futuremoss_peatland_sphagnum_kg/">FutureMoss Peatland Sphagnum Drought Resilience &amp; Carbon Knowledge Graph</a></li><li><a class="tocitem" href="../10_marram_dune_and_biosafety_kg/">Marram Grass Coastal Dune Adaptation &amp; TA5 Biosafety Governance Knowledge Graph</a></li></ul></li><li><a class="tocitem" href="../../api/">API Reference</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Vignettes</a></li><li class="is-active"><a href>Marine Protected Area Socio-Ecological Network Knowledge Graph</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Marine Protected Area Socio-Ecological Network Knowledge Graph</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/ecorecipes/EcologicalKnowledgeGraphs.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/ecorecipes/EcologicalKnowledgeGraphs.jl/blob/main/docs/src/vignettes/04_mpa_socioecological_bbnet_kg.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="Marine-Protected-Area-Socio-Ecological-Network-Knowledge-Graph"><a class="docs-heading-anchor" href="#Marine-Protected-Area-Socio-Ecological-Network-Knowledge-Graph">Marine Protected Area Socio-Ecological Network Knowledge Graph</a><a id="Marine-Protected-Area-Socio-Ecological-Network-Knowledge-Graph-1"></a><a class="docs-heading-anchor-permalink" href="#Marine-Protected-Area-Socio-Ecological-Network-Knowledge-Graph" title="Permalink"></a></h1><p>Simon Frost</p><ul><li><a href="#1-loading-the-mpa-network--per-entry-provenance-audit">1. Loading the MPA Network &amp; Per-Entry Provenance Audit</a></li><li><a href="#2-datalog-governance--spillover-cascades">2. Datalog Governance &amp; Spillover Cascades</a></li><li><a href="#3-stafford-bbnet_propagate-scenarios--sign-corrected-exact-problog">3. Stafford <code>bbnet_propagate</code> Scenarios &amp; Sign-Corrected Exact ProbLog</a></li><li><a href="#4-feedback-loops-ode-dynamics--exact-bayesian-counterfactuals">4. Feedback Loops, ODE Dynamics &amp; Exact Bayesian Counterfactuals</a></li><li><a href="#5-per-entry-w3c-prov-o-export">5. Per-Entry W3C PROV-O Export</a></li><li><a href="#6-limitations-of-this-model-class--open-set-multi-model-triangulation">6. Limitations of This Model Class &amp; Open-Set Multi-Model Triangulation</a></li></ul><blockquote><p><strong>Scope and Epistemic Status.</strong> Every single entity and relation in <code>bbnet_to_kg(mpa_bbnet())</code> — all 39 entities (11 socio-ecological nodes plus 28 reified interactions) and all 112 directed edges — carries <code>ModelProvenance</code> evidence grade <code>:expert_elicitation</code> (Stafford et al. 2015 qualitative <code>-4..+4</code> ordinal scores, DOI <code>10.1111/2041-210X.12411</code>, (Stafford et al. 2015)). It encodes <strong>one stylised stakeholder mental model</strong> of temperate Marine Protected Area (MPA) governance and food-web trade-offs — <strong>not</strong> an empirical bioeconomic stock assessment, a fisheries yield forecast, or a legal policy prescription. Because this 11-node graph contains <strong>25 feedback loops</strong>, evaluating the same elicited interaction matrix across <code>Datalog</code>, <code>bbnet_propagate</code>, exact <code>ProbLog</code>, <code>CausalLoopDiagrams</code>, <code>LogicalEcologicalNetworks</code>, and cycle-broken <code>BayesianNetworks</code> dramatically reveals how structural modelling assumptions (such as cycle breaking, monotone heuristic updates, or un-clamped nonlinear ODE feedbacks) can attenuate or even reverse predicted ecological and revenue outcomes.</p></blockquote><p>Evaluating Marine Protected Area closures involves tightly coupled ecological and socio-economic feedback loops: restricting lobster potting or finfish trawling alters predator abundance (finfish and seals), crustacean recruitment, invertebrate grazing, recreational diving demand, and local fishery revenue simultaneously (Stafford et al. 2015). This standalone vignette audits and triangulates the <strong>11-node, 28-interaction MPA socio-ecological network</strong> (<code>mpa_bbnet()</code>) across six complementary analyses:</p><ol><li><strong>Per-entry provenance audit &amp; SHACL contract validation</strong>  (<code>provenance_audit</code>, <code>assert_complete_provenance</code>, <code>validate_graph</code>  with <code>require_provenance = true</code>);</li><li><strong>Stratified <code>Datalog.jl</code> governance &amp; spillover cascades</strong>  (<code>reason_datalog</code>, <code>explain_derivation</code>, <code>materialize_datalog!</code>;  (Abiteboul et al. 1995));</li><li><strong>Stafford <code>bbnet_propagate</code> policy scenarios</strong> contrasting <strong>No  Potting</strong>, <strong>No Take Zone</strong>, <strong>No Take + Dive-Tourism Engagement</strong>,  and <strong>Intense Fishing Pressure</strong>;</li><li><strong>Sign-corrected exact <code>Rational{BigInt}</code> <code>ProbLog.jl</code> cascades</strong>  (<code>bbnet_to_problog</code>; (De Raedt et al. 2007));</li><li><strong><code>CausalLoopDiagrams.jl</code> &amp; <code>LogicalEcologicalNetworks.jl</code></strong>  feedback-loop structure (25 loops), order-polytope sampling, Boolean  attractors, continuous <code>HillCube</code> ODEs, and a signed ODE ensemble;  and</li><li><strong>Exact <code>BayesianNetworks.jl</code> <code>do_intervention</code> counterfactuals</strong> on  the explicitly cycle-broken DAG (<code>acyclic_bbnet</code>,  <code>to_bayesian_network</code>), contrasted side by side against  <code>bbnet_propagate</code> and <code>HillCube</code> dynamics.</li></ol><h2 id="1.-Loading-the-MPA-Network-and-Per-Entry-Provenance-Audit"><a class="docs-heading-anchor" href="#1.-Loading-the-MPA-Network-and-Per-Entry-Provenance-Audit">1. Loading the MPA Network &amp; Per-Entry Provenance Audit</a><a id="1.-Loading-the-MPA-Network-and-Per-Entry-Provenance-Audit-1"></a><a class="docs-heading-anchor-permalink" href="#1.-Loading-the-MPA-Network-and-Per-Entry-Provenance-Audit" title="Permalink"></a></h2><pre><code class="language-julia hljs">using BayesianNetworkInference: posterior
+using BayesianNetworks: do_intervention, is_acyclic
+using CausalLoopDiagrams: loops, nfactors, nlinks, order_polytope_constraints,
+    sample_rank_magnitudes, verify_rank_order
+using Datalog: Datalog
+using EcologicalKnowledgeGraphs
+using LogicalEcologicalNetworks: final_abundance, fixed_points, hill_cube,
+    realize_signed_ensemble, simulate_realization, species_trajectory
+using Random: Xoshiro
+
+mpa = mpa_bbnet()
+mpa_kg = bbnet_to_kg(mpa)
+sm = graph_summary(mpa_kg)
+prov_audit = assert_complete_provenance(mpa_kg)
+
+println(&quot;MPA KG: &quot;, sm.n_entities, &quot; entities (&quot;, sm.entity_counts[:Node], &quot; nodes + &quot;, sm.entity_counts[:Interaction], &quot; reified interactions), &quot;, sm.n_relations, &quot; directed edges.&quot;)
+println(prov_audit)
+provenance_audit_table(mpa_kg)</code></pre><pre><code class="nohighlight hljs">MPA KG: 39 entities (11 nodes + 28 reified interactions), 112 directed edges.
+ProvenanceAudit(:mpa_management, entities=39/39, edges=112/112, complete=true)</code></pre><table><tr><th style="text-align: left">Evidence Grade</th><th style="text-align: right">Entities</th><th style="text-align: right">Edges</th><th style="text-align: right">Total Entries</th><th style="text-align: right">Share (%)</th></tr><tr><td style="text-align: left"><code>:empirical</code></td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">0.0%</td></tr><tr><td style="text-align: left"><code>:meta_analysis</code></td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">0.0%</td></tr><tr><td style="text-align: left"><code>:proxy_taxon</code></td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">0.0%</td></tr><tr><td style="text-align: left"><code>:expert_elicitation</code></td><td style="text-align: right">39</td><td style="text-align: right">112</td><td style="text-align: right">151</td><td style="text-align: right">100.0%</td></tr><tr><td style="text-align: left"><code>:knowledge_gap</code></td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">0.0%</td></tr><tr><td style="text-align: left"><strong>Total (attributed)</strong></td><td style="text-align: right">39/39</td><td style="text-align: right">112/112</td><td style="text-align: right">151/151</td><td style="text-align: right">100.0% (<code>complete = true</code>)</td></tr></table><pre><code class="language-julia hljs">png_figure(provenance_breakdown_plot(mpa_kg; title = &quot;MPA Socio-Ecological bbnet KG: Per-Entry Provenance&quot;))</code></pre><p><img src="../04_mpa_socioecological_bbnet_kg_files/figure-commonmark/fig-mpa-provenance-output-1.png" alt/></p><p>Figure 1: Per-entry <code>ModelProvenance</code> evidence-grade breakdown for <code>bbnet_to_kg(mpa_bbnet())</code>. Every one of the 39 entities and 112 directed edges is graded <code>:expert_elicitation</code> (100% attributed, zero <code>:empirical</code> stock parameters), documenting transparently that all downstream inference is conditional on a single expert-elicited mental model.</p><p>Spot checks via <code>entity_provenance</code>, <code>edge_provenance</code>, and provenance-enforced <code>validate_graph</code> confirm complete attribution and fail-closed detection of both invalid weights and unattributed entries:</p><pre><code class="language-julia hljs">spot_mpa = [
+    (&quot;Node `:lobster_fishery`&quot;, entity_provenance(mpa_kg, :lobster_fishery)),
+    (&quot;Node `:revenue`&quot;, entity_provenance(mpa_kg, :revenue)),
+    (&quot;Edge `lobster_fishery --facilitates--&gt; revenue`&quot;, edge_provenance(mpa_kg, :lobster_fishery, :facilitates, :revenue)),
+    (&quot;Edge `lobster_fishery --suppresses--&gt; lobster`&quot;, edge_provenance(mpa_kg, :lobster_fishery, :suppresses, :lobster)),
+]
+md_table(
+    [&quot;Graph Entry&quot;, &quot;Grade&quot;, &quot;Uncertainty Axis&quot;, &quot;Citation Key&quot;, &quot;DOI&quot;],
+    [[lbl, p.grade, p.uncertainty_axis, p.citation_key, p.doi] for (lbl, p) in spot_mpa],
+)
+
+mpa_bad = copy(mpa_kg)
+set_property!(mpa_bad, :interaction_1, :weight, 6)
+add_entity!(mpa_bad, :unattributed_patrol, :Node; label = &quot;Unattributed Patrol&quot;, properties = (role = :Governance,))
+rep_bad = validate_graph(mpa_bad)
+println(&quot;Baseline MPA KG conforms: &quot;, validate_graph(mpa_kg).conforms)
+println(&quot;Perturbed MPA KG conforms: &quot;, rep_bad.conforms, &quot; (&quot;, length(rep_bad.violations), &quot; violations):&quot;)
+for v in rep_bad.violations
+    println(&quot;  - [&quot;, v.constraint_name, &quot;] &quot;, v.message)
+end</code></pre><pre><code class="nohighlight hljs">Baseline MPA KG conforms: true
+Perturbed MPA KG conforms: false (2 violations):
+  - [weight] Property :weight on :interaction_1 = 6 exceeds max_value 4.0
+  - [provenance] Entity :unattributed_patrol is missing required EntryProvenance</code></pre><h2 id="2.-Datalog-Governance-and-Spillover-Cascades"><a class="docs-heading-anchor" href="#2.-Datalog-Governance-and-Spillover-Cascades">2. Datalog Governance &amp; Spillover Cascades</a><a id="2.-Datalog-Governance-and-Spillover-Cascades-1"></a><a class="docs-heading-anchor-permalink" href="#2.-Datalog-Governance-and-Spillover-Cascades" title="Permalink"></a></h2><p>Stratified <code>Datalog.jl</code> traces two-step facilitation and suppression pathways connecting fishery levers to non-target ecological and recreational stakeholders, with minimal-depth proof trees and conservative <code>:expert_elicitation</code> provenance inheritance upon materialisation:</p><pre><code class="language-julia hljs">mpa_rules = &quot;&quot;&quot;
+indirect_facilitates(X, Z) :- facilitates(X, Y), facilitates(Y, Z), X != Z.
+indirect_facilitates(X, Z) :- suppresses(X, Y), suppresses(Y, Z), X != Z.
+indirect_suppresses(X, Z) :- facilitates(X, Y), suppresses(Y, Z), X != Z.
+indirect_suppresses(X, Z) :- suppresses(X, Y), facilitates(Y, Z), X != Z.
+fishery_spillover_suppression(F, Target) :- role(F, Fishery), indirect_suppresses(F, Target).
+&quot;&quot;&quot;
+
+dl_mpa = reason_datalog(mpa_kg, mpa_rules; track_provenance = true)
+lob_supp = sort([t[2] for t in Datalog.facts(dl_mpa, :indirect_suppresses) if t[1] === :lobster_fishery])
+lob_fac = sort([t[2] for t in Datalog.facts(dl_mpa, :indirect_facilitates) if t[1] === :lobster_fishery])
+fin_fac = sort([t[2] for t in Datalog.facts(dl_mpa, :indirect_facilitates) if t[1] === :finfish_fishery])
+
+println(&quot;Lobster fishery indirect suppressions: &quot;, join(lob_supp, &quot;, &quot;))
+println(&quot;Lobster fishery indirect facilitations: &quot;, join(lob_fac, &quot;, &quot;))
+println(&quot;Finfish fishery indirect facilitations: &quot;, join(fin_fac, &quot;, &quot;))
+println(&quot;\nProof tree for indirect_suppresses(lobster_fishery, divers):&quot;)
+println(explain_derivation(dl_mpa, :indirect_suppresses, :lobster_fishery, :divers))
+
+mpa_mat = copy(mpa_kg)
+n_is = materialize_datalog!(mpa_mat, dl_mpa, :indirect_suppresses)
+p_is = edge_provenance(mpa_mat, :lobster_fishery, :indirect_suppresses, :divers)
+println(&quot;Materialised &quot;, n_is, &quot; :indirect_suppresses edges; lobster_fishery -&gt; divers grade = &quot;, p_is.grade, &quot; (complete = &quot;, provenance_audit(mpa_mat).complete, &quot;).&quot;)</code></pre><pre><code class="nohighlight hljs">Lobster fishery indirect suppressions: divers
+Lobster fishery indirect facilitations: lobster, snails, spiny_lobster
+Finfish fishery indirect facilitations: lobster_recruitment
+
+Proof tree for indirect_suppresses(lobster_fishery, divers):
+indirect_suppresses(lobster_fishery, divers) [rule 4]
+  suppresses(lobster_fishery, spiny_lobster) [EDB]
+  facilitates(spiny_lobster, divers) [EDB]
+Materialised 18 :indirect_suppresses edges; lobster_fishery -&gt; divers grade = expert_elicitation (complete = true).</code></pre><h2 id="3.-Stafford-bbnet_propagate-Scenarios-and-Sign-Corrected-Exact-ProbLog"><a class="docs-heading-anchor" href="#3.-Stafford-bbnet_propagate-Scenarios-and-Sign-Corrected-Exact-ProbLog">3. Stafford <code>bbnet_propagate</code> Scenarios &amp; Sign-Corrected Exact ProbLog</a><a id="3.-Stafford-bbnet_propagate-Scenarios-and-Sign-Corrected-Exact-ProbLog-1"></a><a class="docs-heading-anchor-permalink" href="#3.-Stafford-bbnet_propagate-Scenarios-and-Sign-Corrected-Exact-ProbLog" title="Permalink"></a></h2><p>We evaluate four contrasting MPA governance scenarios under Stafford et al. (2015) <code>bbnet_propagate</code>:</p><ul><li><strong>No Potting</strong> (<code>lobster_fishery = -4</code>),</li><li><strong>No Take Zone</strong> (<code>lobster_fishery = -4, finfish_fishery = -4</code>),</li><li><strong>No Take + Dive-Tourism Promotion</strong> (<code>lobster_fishery = -4, finfish_fishery = -4, divers = +3</code>),</li><li><strong>Intense Fishing Pressure</strong> (<code>lobster_fishery = +3, finfish_fishery = +3</code>).</li></ul><p>Alongside the heuristic propagation, sign-corrected exact <code>ProbLog</code> (<code>bbnet_to_problog</code>) quantifies direct and multi-hop signed pathway probabilities without the naive <code>scale_to_prob</code> sign inversion:</p><pre><code class="language-julia hljs">mpa_sc = Dict(mpa_scenarios())
+res_nopot = bbnet_propagate(mpa, mpa_sc[:no_potting]; iterations = 4)
+res_notake = bbnet_propagate(mpa, mpa_sc[:no_take]; iterations = 4)
+res_ecotour = bbnet_propagate(
+    mpa,
+    Dict(:lobster_fishery =&gt; -4, :finfish_fishery =&gt; -4, :divers =&gt; 3);
+    iterations = 4,
+)
+res_pressure = bbnet_propagate(
+    mpa,
+    Dict(:lobster_fishery =&gt; 3, :finfish_fishery =&gt; 3);
+    iterations = 4,
+)
+
+md_table(
+    [&quot;MPA Node&quot;, &quot;No Potting (Δ)&quot;, &quot;No Take (Δ)&quot;, &quot;No Take + Divers (Δ)&quot;, &quot;Fishing Pressure (Δ)&quot;],
+    [
+        [
+            mpa.node_labels[i],
+            res_nopot.delta_scale[i],
+            res_notake.delta_scale[i],
+            res_ecotour.delta_scale[i],
+            res_pressure.delta_scale[i],
+        ] for i in 1:length(mpa.node_ids)
+    ];
+    digits = 2,
+)</code></pre><table><tr><th style="text-align: left">MPA Node</th><th style="text-align: right">No Potting (Δ)</th><th style="text-align: right">No Take (Δ)</th><th style="text-align: right">No Take + Divers (Δ)</th><th style="text-align: right">Fishing Pressure (Δ)</th></tr><tr><td style="text-align: left">Lobster fishery</td><td style="text-align: right">-8</td><td style="text-align: right">-8</td><td style="text-align: right">-8</td><td style="text-align: right">6</td></tr><tr><td style="text-align: left">Finfish fishery</td><td style="text-align: right">0</td><td style="text-align: right">-8</td><td style="text-align: right">-8</td><td style="text-align: right">6</td></tr><tr><td style="text-align: left">Fish density</td><td style="text-align: right">0</td><td style="text-align: right">4.8</td><td style="text-align: right">4.8</td><td style="text-align: right">-3.6</td></tr><tr><td style="text-align: left">Seals</td><td style="text-align: right">0</td><td style="text-align: right">2.88</td><td style="text-align: right">2.88</td><td style="text-align: right">-2.16</td></tr><tr><td style="text-align: left">Lobster Recruitment</td><td style="text-align: right">0</td><td style="text-align: right">-1.92</td><td style="text-align: right">-1.92</td><td style="text-align: right">1.44</td></tr><tr><td style="text-align: left">Divers</td><td style="text-align: right">4.73</td><td style="text-align: right">4.73</td><td style="text-align: right">6</td><td style="text-align: right">-3.65</td></tr><tr><td style="text-align: left">Spiny lobster</td><td style="text-align: right">4.8</td><td style="text-align: right">4.8</td><td style="text-align: right">4.49</td><td style="text-align: right">-3.6</td></tr><tr><td style="text-align: left">Lobster</td><td style="text-align: right">6.4</td><td style="text-align: right">6.4</td><td style="text-align: right">5.97</td><td style="text-align: right">-4.8</td></tr><tr><td style="text-align: left">Snails</td><td style="text-align: right">-4.73</td><td style="text-align: right">-4.73</td><td style="text-align: right">-4.45</td><td style="text-align: right">3.65</td></tr><tr><td style="text-align: left">Algae</td><td style="text-align: right">1.89</td><td style="text-align: right">1.89</td><td style="text-align: right">1.78</td><td style="text-align: right">-1.46</td></tr><tr><td style="text-align: left">Revenue</td><td style="text-align: right">-6.4</td><td style="text-align: right">-7.26</td><td style="text-align: right">-6.77</td><td style="text-align: right">5.74</td></tr></table><pre><code class="language-julia hljs">mpa_queries = [
+    &quot;facilitates(lobster_fishery, revenue)&quot;,
+    &quot;suppresses(lobster_fishery, lobster)&quot;,
+    &quot;suppresses(lobster_fishery, spiny_lobster)&quot;,
+    &quot;indirect_suppression(lobster_fishery, divers)&quot;,
+    &quot;indirect_facilitation(lobster_fishery, snails)&quot;,
+    &quot;three_step_suppression(lobster_fishery, algae)&quot;,
+    &quot;indirect_facilitation(finfish_fishery, lobster_recruitment)&quot;,
+    &quot;indirect_suppression(finfish_fishery, seals)&quot;,
+]
+mpa_pl = bbnet_to_problog(mpa; queries = mpa_queries)
+mpa_pl_res = evaluate_cascade(mpa_pl; exact = true)
+
+md_table(
+    [&quot;Signed MPA Pathway Query&quot;, &quot;Exact Rational Probability&quot;],
+    [[q, mpa_pl_res[q]] for q in mpa_queries];
+    digits = 4,
+)</code></pre><table><tr><th style="text-align: left">Signed MPA Pathway Query</th><th style="text-align: right">Exact Rational Probability</th></tr><tr><td style="text-align: left">facilitates(lobster_fishery, revenue)</td><td style="text-align: right">4/5 (0.8)</td></tr><tr><td style="text-align: left">suppresses(lobster_fishery, lobster)</td><td style="text-align: right">4/5 (0.8)</td></tr><tr><td style="text-align: left">suppresses(lobster<em>fishery, spiny</em>lobster)</td><td style="text-align: right">3/5 (0.6)</td></tr><tr><td style="text-align: left">indirect<em>suppression(lobster</em>fishery, divers)</td><td style="text-align: right">417/625 (0.6672)</td></tr><tr><td style="text-align: left">indirect<em>facilitation(lobster</em>fishery, snails)</td><td style="text-align: right">417/625 (0.6672)</td></tr><tr><td style="text-align: left">three<em>step</em>suppression(lobster_fishery, algae)</td><td style="text-align: right">834/3125 (0.2669)</td></tr><tr><td style="text-align: left">indirect<em>facilitation(finfish</em>fishery, lobster_recruitment)</td><td style="text-align: right">6/25 (0.24)</td></tr><tr><td style="text-align: left">indirect<em>suppression(finfish</em>fishery, seals)</td><td style="text-align: right">9/25 (0.36)</td></tr></table><pre><code class="language-julia hljs">m_rev = collect(length(mpa.node_ids):-1:1)
+m_lbls = mpa.node_labels[m_rev]
+ym = collect(1:length(m_lbls))
+
+u1 = Plots.bar(
+    ym .- 0.27,
+    res_nopot.delta_scale[m_rev];
+    orientation = :h,
+    bar_width = 0.22,
+    color = &quot;#0072B2&quot;,
+    label = &quot;No Potting&quot;,
+    yticks = (ym, m_lbls),
+    ylims = (0.2, length(m_lbls) + 3.1),
+    xlims = (-9.2, 8.6),
+    xlabel = &quot;Stafford Δ Scale&quot;,
+    title = &quot;MPA Governance Scenarios (bbnet)&quot;,
+    legend = :top,
+    legend_columns = 2,
+)
+Plots.bar!(u1, ym, res_notake.delta_scale[m_rev]; orientation = :h, bar_width = 0.22, color = &quot;#009E73&quot;, label = &quot;No Take&quot;)
+Plots.bar!(u1, ym .+ 0.27, res_pressure.delta_scale[m_rev]; orientation = :h, bar_width = 0.22, color = &quot;#D55E00&quot;, alpha = 0.88, label = &quot;Fishing +3&quot;)
+Plots.plot!(u1, [0.0, 0.0], [0.2, length(m_lbls) + 0.6]; color = &quot;#1A202C&quot;, linewidth = 1, label = false)
+
+pl_short = [
+    &quot;LobF → Rev (+)&quot;,
+    &quot;LobF → Lob (-)&quot;,
+    &quot;LobF → SpLob (-)&quot;,
+    &quot;LobF → Div (2-)&quot;,
+    &quot;LobF → Sna (2+)&quot;,
+    &quot;LobF → Alg (3-)&quot;,
+    &quot;FinF → LobR (2+)&quot;,
+    &quot;FinF → Seal (2-)&quot;,
+]
+pl_vals = [Float64(mpa_pl_res[q]) for q in reverse(mpa_queries)]
+pl_lbls = reverse(pl_short)
+yp = collect(1:length(pl_lbls))
+
+u2 = Plots.bar(
+    yp,
+    pl_vals;
+    orientation = :h,
+    bar_width = 0.62,
+    color = &quot;#4A6FA5&quot;,
+    alpha = 0.90,
+    legend = false,
+    yticks = (yp, pl_lbls),
+    ylims = (0.3, length(pl_lbls) + 0.7),
+    xlims = (0.0, 1.02),
+    xlabel = &quot;Exact ProbLog probability&quot;,
+    title = &quot;Sign-Corrected MPA Cascade Pathways&quot;,
+)
+for (idx, val) in enumerate(pl_vals)
+    Plots.annotate!(u2, val + 0.02, idx, Plots.text(string(round(val; digits = 3)), 8, :left, &quot;#1A202C&quot;))
+end
+
+fig1 = Plots.plot(
+    u1,
+    u2;
+    layout = (1, 2),
+    size = (980, 470),
+    left_margin = 10Plots.mm,
+    right_margin = 5Plots.mm,
+    bottom_margin = 7Plots.mm,
+    top_margin = 5Plots.mm,
+)
+png_figure(fig1)</code></pre><p><img src="../04_mpa_socioecological_bbnet_kg_files/figure-commonmark/fig-mpa-scenarios-and-problog-output-1.png" alt/></p><p>Figure 2: Left: Stafford et al. (2015) <code>bbnet_propagate</code> Δ-scale responses across four stylised MPA governance scenarios, illustrating the trade-off between crustacean/fish recovery and short-term fishery revenue. Right: exact sign-corrected <code>ProbLog</code> pathway probabilities linking fishing pressure to ecological and stakeholder outcomes.</p><h2 id="4.-Feedback-Loops,-ODE-Dynamics-and-Exact-Bayesian-Counterfactuals"><a class="docs-heading-anchor" href="#4.-Feedback-Loops,-ODE-Dynamics-and-Exact-Bayesian-Counterfactuals">4. Feedback Loops, ODE Dynamics &amp; Exact Bayesian Counterfactuals</a><a id="4.-Feedback-Loops,-ODE-Dynamics-and-Exact-Bayesian-Counterfactuals-1"></a><a class="docs-heading-anchor-permalink" href="#4.-Feedback-Loops,-ODE-Dynamics-and-Exact-Bayesian-Counterfactuals" title="Permalink"></a></h2><p>Unlike a simple food chain, <code>mpa_bbnet()</code> is densely cyclic: <code>CausalLoopDiagrams.jl</code> identifies <strong>25 distinct directed feedback loops</strong> across the 11 nodes and 28 links (including predator–prey loops between <code>fish_density</code> and <code>seals</code>, bidirectional crustacean–diver–snail–algae loops, and the <code>algae -&gt; lobster_fishery (+3)</code> habitat feedback). Consequently:</p><ul><li>Converting <code>mpa_bbnet()</code> to a static acyclic <code>BayesianNetwork</code> via <code>acyclic_bbnet</code> must remove <strong>8 of the 28 edges (28.6%)</strong> — explicitly reported below;</li><li>Preserving all 28 edges in <code>LogicalEcologicalNetworks.jl</code> (<code>BooleanNetwork</code> + continuous <code>HillCube</code> ODEs) allows strong reinforcing and balancing loops (particularly <code>fish_density -&gt; seals (+3)</code> and <code>fish_density -&gt; lobster_recruitment (-2)</code>) to operate continuously without Stafford’s monotone update clamp.</li></ul><pre><code class="language-julia hljs"># 1. CausalLoopDiagrams: enumerate all feedback loops and sample order polytope
+cld_mpa = to_causal_loop_diagram(mpa)
+rcld_mpa = to_ranked_causal_loop_diagram(mpa; scale_to_3 = true)
+op_mpa = sample_rank_magnitudes(rcld_mpa; n_samples = 20, rng = Xoshiro(42))
+println(
+    &quot;MPA CLD: factors = &quot;, nfactors(cld_mpa),
+    &quot;, links = &quot;, nlinks(cld_mpa),
+    &quot;, feedback loops = &quot;, length(loops(cld_mpa)),
+    &quot;, order-polytope constraints = &quot;, length(order_polytope_constraints(rcld_mpa)),
+    &quot;, all 20 samples rank-valid = &quot;, all(W -&gt; verify_rank_order(rcld_mpa, W), op_mpa),
+)
+
+# 2. Fail-closed acyclicity check + exact BayesianNetwork counterfactuals
+mpa_dag, dropped_mpa = acyclic_bbnet(mpa)
+println(&quot;\nFeedback edges dropped to form MPA DAG (&quot;, length(dropped_mpa), &quot; of 28):&quot;)
+for (s, t, w) in dropped_mpa
+    println(&quot;  - &quot;, s, &quot; -&gt; &quot;, t, &quot; (w = &quot;, w, &quot;)&quot;)
+end
+
+bm_mpa = to_bayesian_network(mpa_dag)
+println(&quot;Cycle-broken MPA BayesModel is acyclic: &quot;, is_acyclic(bm_mpa))
+bm_nopot = do_intervention(bm_mpa, :lobster_fishery =&gt; :low)
+bm_notake = do_intervention(bm_nopot, :finfish_fishery =&gt; :low)
+bn_nt_probs = [posterior(bm_notake, id)[:high] for id in mpa.node_ids]
+bn_np_probs = [posterior(bm_nopot, id)[:high] for id in mpa.node_ids]
+
+# 3. LogicalEcologicalNetworks: Boolean fixed point, HillCube ODE, and signed ensemble
+bn_mpa = to_boolean_network(mpa)
+fps_mpa = fixed_points(bn_mpa)
+hc_mpa = hill_cube(bn_mpa; n = 4.0, k = 0.5)
+u0_notake = Float64[id in (:lobster_fishery, :finfish_fishery) ? 0.05 : 0.50 for id in mpa.node_ids]
+traj_nt = simulate_realization(hc_mpa, u0_notake, (0.0, 12.0))
+srn_mpa = to_signed_ranked_network(mpa)
+ens_mpa = realize_signed_ensemble(srn_mpa; family = :sigmoid_additive, n_samples = 20, rng = Xoshiro(42))
+println(&quot;Boolean fixed points = &quot;, length(fps_mpa), &quot;; signed ODE ensemble draws = &quot;, length(ens_mpa.realizations))
+
+md_table(
+    [&quot;MPA Node&quot;, &quot;bbnet No-Take P(↑)&quot;, &quot;Exact BN No-Take P(:high)&quot;, &quot;Exact BN No-Potting P(:high)&quot;, &quot;HillCube No-Take x(12)&quot;],
+    [
+        [
+            mpa.node_labels[i],
+            res_notake.final_probs[i],
+            bn_nt_probs[i],
+            bn_np_probs[i],
+            final_abundance(traj_nt, mpa.node_ids[i]),
+        ] for i in 1:length(mpa.node_ids)
+    ];
+    digits = 3,
+)</code></pre><pre><code class="nohighlight hljs">MPA CLD: factors = 11, links = 28, feedback loops = 25, order-polytope constraints = 22, all 20 samples rank-valid = true
+
+Feedback edges dropped to form MPA DAG (8 of 28):
+  - spiny_lobster -&gt; lobster (w = -1)
+  - lobster -&gt; spiny_lobster (w = -1)
+  - divers -&gt; spiny_lobster (w = -1)
+  - snails -&gt; algae (w = -2)
+  - seals -&gt; fish_density (w = -2)
+  - divers -&gt; lobster (w = -2)
+  - spiny_lobster -&gt; snails (w = -3)
+  - snails -&gt; lobster (w = 3)
+Cycle-broken MPA BayesModel is acyclic: true
+Boolean fixed points = 1; signed ODE ensemble draws = 20</code></pre><table><tr><th style="text-align: left">MPA Node</th><th style="text-align: right">bbnet No-Take P(↑)</th><th style="text-align: right">Exact BN No-Take P(:high)</th><th style="text-align: right">Exact BN No-Potting P(:high)</th><th style="text-align: right">HillCube No-Take x(12)</th></tr><tr><td style="text-align: left">Lobster fishery</td><td style="text-align: right">0.1</td><td style="text-align: right">0.0</td><td style="text-align: right">0.0</td><td style="text-align: right">0.497</td></tr><tr><td style="text-align: left">Finfish fishery</td><td style="text-align: right">0.1</td><td style="text-align: right">0.0</td><td style="text-align: right">0.5</td><td style="text-align: right">0.0</td></tr><tr><td style="text-align: left">Fish density</td><td style="text-align: right">0.74</td><td style="text-align: right">0.8</td><td style="text-align: right">0.5</td><td style="text-align: right">1.0</td></tr><tr><td style="text-align: left">Seals</td><td style="text-align: right">0.644</td><td style="text-align: right">0.68</td><td style="text-align: right">0.5</td><td style="text-align: right">1.0</td></tr><tr><td style="text-align: left">Lobster Recruitment</td><td style="text-align: right">0.404</td><td style="text-align: right">0.38</td><td style="text-align: right">0.5</td><td style="text-align: right">0.0</td></tr><tr><td style="text-align: left">Divers</td><td style="text-align: right">0.736</td><td style="text-align: right">0.551</td><td style="text-align: right">0.639</td><td style="text-align: right">0.007</td></tr><tr><td style="text-align: left">Spiny lobster</td><td style="text-align: right">0.74</td><td style="text-align: right">0.513</td><td style="text-align: right">0.61</td><td style="text-align: right">0.122</td></tr><tr><td style="text-align: left">Lobster</td><td style="text-align: right">0.82</td><td style="text-align: right">0.603</td><td style="text-align: right">0.705</td><td style="text-align: right">0.122</td></tr><tr><td style="text-align: left">Snails</td><td style="text-align: right">0.264</td><td style="text-align: right">0.454</td><td style="text-align: right">0.41</td><td style="text-align: right">0.493</td></tr><tr><td style="text-align: left">Algae</td><td style="text-align: right">0.595</td><td style="text-align: right">0.5</td><td style="text-align: right">0.5</td><td style="text-align: right">0.484</td></tr><tr><td style="text-align: left">Revenue</td><td style="text-align: right">0.137</td><td style="text-align: right">0.058</td><td style="text-align: right">0.275</td><td style="text-align: right">0.524</td></tr></table><p>Comparing the columns of that table exposes <strong>three major structural divergences</strong> that would remain invisible if a single formalism were treated as authoritative:</p><ol><li><strong>Divergence on <code>algae</code> under cycle breaking:</strong> removing  <code>snails -&gt; algae (-2)</code> during DAG construction leaves <code>algae</code> with  zero incoming edges in the Bayesian network, rendering  <code>P(algae = :high) = 0.500</code> completely invariant to fishery closures  — whereas <code>bbnet_propagate</code> predicts an algal increase (<code>0.595</code>) via  reduced snail grazing.</li><li><strong>Attenuation of crustacean recovery under No Take vs. No Potting in  the Exact BN:</strong> in <code>bbnet_propagate</code>, closing finfish trawling in  addition to lobster potting leaves <code>lobster</code> (<code>0.820</code>) and  <code>spiny_lobster</code> (<code>0.740</code>) unchanged; in the calibrated exact  Bayesian network, however, closing finfish trawling raises  <code>fish_density</code> (<code>0.800</code>) and <code>seals</code> (<code>0.680</code>) while lowering  <code>lobster_recruitment</code> (<code>0.380</code>), pulling <code>spiny_lobster</code> down from  <code>0.610</code> (No Potting) to <code>0.513</code> (No Take) and <code>lobster</code> from <code>0.705</code>  to <code>0.603</code>.</li><li><strong>Full reversal of <code>lobster</code>, <code>spiny_lobster</code>, and <code>divers</code> in  un-clamped <code>HillCube</code> ODEs:</strong> when all 28 edges evolve continuously  without clamping <code>lobster_fishery</code> externally, <code>fish_density</code> and  <code>seals</code> saturate at <code>1.0</code>, <code>lobster_recruitment</code> drops to <code>0.0</code>, and  the <code>algae -&gt; lobster_fishery (+3)</code> link pulls <code>lobster_fishery</code>  back to <code>0.497</code>, driving <code>lobster</code> (<code>0.122</code>), <code>spiny_lobster</code>  (<code>0.122</code>), and <code>divers</code> (<code>0.007</code>) strongly downward!</li></ol><pre><code class="language-julia hljs">d_bb_nt = res_notake.final_probs[m_rev] .- 0.5
+d_bn_nt = bn_nt_probs[m_rev] .- 0.5
+
+v1 = Plots.bar(
+    ym .- 0.18,
+    d_bb_nt;
+    orientation = :h,
+    bar_width = 0.34,
+    color = &quot;#0072B2&quot;,
+    label = &quot;Stafford bbnet (P - 0.5)&quot;,
+    yticks = (ym, m_lbls),
+    ylims = (0.2, length(m_lbls) + 3.1),
+    xlims = (-0.58, 0.45),
+    xlabel = &quot;Shift from neutral baseline (0.5)&quot;,
+    title = &quot;No Take Zone: bbnet vs. Exact BN&quot;,
+    legend = :top,
+    legend_columns = 1,
+)
+Plots.bar!(
+    v1,
+    ym .+ 0.18,
+    d_bn_nt;
+    orientation = :h,
+    bar_width = 0.34,
+    color = &quot;#E69F00&quot;,
+    alpha = 0.90,
+    label = &quot;Exact BayesModel (P - 0.5)&quot;,
+)
+Plots.plot!(v1, [0.0, 0.0], [0.2, length(m_lbls) + 0.6]; color = &quot;#1A202C&quot;, linewidth = 1, label = false)
+
+mpa_focal = [
+    (:fish_density, &quot;Fish density&quot;, &quot;#0072B2&quot;, :solid, 3),
+    (:seals, &quot;Seals&quot;, &quot;#009E73&quot;, :dash, 2),
+    (:lobster, &quot;Lobster&quot;, &quot;#D55E00&quot;, :solid, 3),
+    (:divers, &quot;Divers&quot;, &quot;#CC79A7&quot;, :dashdot, 2),
+    (:revenue, &quot;Revenue&quot;, &quot;#1A202C&quot;, :dot, 3),
+]
+v2 = Plots.plot(;
+    xlabel = &quot;Simulation time (t)&quot;,
+    ylabel = &quot;Normalised state x(t)&quot;,
+    title = &quot;HillCube ODE Response (All 28 Edges Intact)&quot;,
+    yticks = 0.0:0.25:1.0,
+    ylims = (-0.04, 1.42),
+    legend = :top,
+    legend_columns = 2,
+)
+for (sym, lbl, col, ls, lw) in mpa_focal
+    Plots.plot!(
+        v2,
+        traj_nt.t,
+        species_trajectory(traj_nt, sym);
+        label = lbl,
+        color = col,
+        linestyle = ls,
+        linewidth = lw,
+    )
+end
+
+fig2 = Plots.plot(
+    v1,
+    v2;
+    layout = (1, 2),
+    size = (980, 460),
+    left_margin = 10Plots.mm,
+    right_margin = 5Plots.mm,
+    bottom_margin = 7Plots.mm,
+    top_margin = 5Plots.mm,
+)
+png_figure(fig2)</code></pre><p><img src="../04_mpa_socioecological_bbnet_kg_files/figure-commonmark/fig-mpa-triangulation-output-1.png" alt/></p><p>Figure 3: Left: No Take Zone directional shifts relative to neutral baseline (<code>0.5</code>) comparing Stafford <code>bbnet_propagate</code> against exact <code>BayesianNetworks</code> inference on the cycle-broken MPA DAG (<code>8</code> feedback edges removed). Right: un-clamped continuous <code>HillCube</code> ODE trajectories (<code>LogicalEcologicalNetworks.jl</code>) initialised at low fishery pressure, illustrating how intact predator–recruitment and algal–fishery feedbacks reverse lobster and diver trajectories.</p><h2 id="5.-Per-Entry-W3C-PROV-O-Export"><a class="docs-heading-anchor" href="#5.-Per-Entry-W3C-PROV-O-Export">5. Per-Entry W3C PROV-O Export</a><a id="5.-Per-Entry-W3C-PROV-O-Export-1"></a><a class="docs-heading-anchor-permalink" href="#5.-Per-Entry-W3C-PROV-O-Export" title="Permalink"></a></h2><p>Every node and reified interaction in <code>mpa_kg</code> exports its <code>:expert_elicitation</code> grade and primary Stafford et al. (2015) DOI to W3C PROV-O Turtle:</p><pre><code class="language-julia hljs">prov_mpa = export_prov_o(mpa_kg)
+println(&quot;MPA PROV-O export: &quot;, length(split(prov_mpa, &#39;\n&#39;)), &quot; lines (&quot;, length(prov_mpa), &quot; bytes)\n&quot;)
+prov_lines = split(prov_mpa, &#39;\n&#39;)
+idx = findfirst(l -&gt; startswith(l, &quot;ekg:lobster_fishery a prov:Entity&quot;), prov_lines)
+if idx !== nothing
+    for line in prov_lines[idx:min(idx + 12, length(prov_lines))]
+        println(&quot;  &quot;, line)
+    end
+end</code></pre><pre><code class="nohighlight hljs">MPA PROV-O export: 2963 lines (152449 bytes)
+
+  ekg:lobster_fishery a prov:Entity ;
+      rdfs:label &quot;Lobster fishery&quot; ;
+      prov:wasDerivedFrom ekg:prov_entity_lobster_fishery ;
+      eco:evidenceGrade &quot;expert_elicitation&quot; ;
+      eco:uncertaintyAxis &quot;epistemic&quot; ;
+      eco:citationKey &quot;StaffordEtAl2015&quot; ;
+      eco:doi &quot;10.1111/2041-210X.12411&quot; ;
+      eco:source &quot;Stafford et al. (2015) Methods in Ecology and Evolution (bbnet::MPANetwork)&quot; ;
+      eco:note &quot;Expert-elicited qualitative Marine Protected Area socio-ecological interaction scores on -4..+4 ordinal scale&quot; .
+  
+  ekg:prov_entity_lobster_fishery a prov:Entity, eco:EntryProvenance ;
+      eco:evidenceGrade &quot;expert_elicitation&quot; ;
+      eco:uncertaintyAxis &quot;epistemic&quot; ;</code></pre><h2 id="6.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation"><a class="docs-heading-anchor" href="#6.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation">6. Limitations of This Model Class &amp; Open-Set Multi-Model Triangulation</a><a id="6.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation-1"></a><a class="docs-heading-anchor-permalink" href="#6.-Limitations-of-This-Model-Class-and-Open-Set-Multi-Model-Triangulation" title="Permalink"></a></h2><p>Because <code>mpa_bbnet()</code> represents one qualitative stakeholder diagram (<code>-4..+4</code>), it omits fundamental bioeconomic, spatial, and institutional mechanisms that determine whether a real Marine Protected Area succeeds:</p><ul><li><strong>Age- and size-structured fish and crustacean stocks:</strong> spillover and reproductive output depend strongly on big, old, fat, fecund female fish (BOFFFFs) and moulting/size classes of <em>Homarus gammarus</em> and <em>Palinurus elephas</em>, which cannot be collapsed into scalar binary states.</li><li><strong>Larval export and spatial spillover kernels:</strong> oceanographic advection and reserve geometry determine whether recruitment benefits remain inside the reserve or subsidise adjacent fished grounds.</li><li><strong>Displaced fishing effort and spatial leakage:</strong> closing a reserve frequently concentrates potting and trawling effort along MPA boundaries (“fishing the line”), altering both regional revenue and benthic mortality outside the zone.</li><li><strong>Compliance and enforcement dynamics:</strong> poaching probability depends dynamically on patrol budgets, fine structures, co-management legitimacy, and vessel monitoring rather than an exogenous switch.</li><li><strong>Heterogeneous stakeholder value frames and essentially contested objectives:</strong> fishers, recreational divers, conservation NGOs, and statutory regulators weigh short-term income, seal recovery, benthic integrity, and equity differently — a textbook instance of essentially contested ecological concepts (Newman and Peres-Neto 2026).</li></ul><p>In an open-set multi-model governance workflow, <code>mpa_bbnet()</code> serves best as a <strong>transparent stakeholder scoping artefact</strong>, triangulated against complementary <code>ecorecipes</code> packages:</p><ul><li><code>AdaptiveManagement.jl</code> for sequential closed-loop quota/closure control under learning;</li><li><code>DecisionAnalysis.jl</code> for explicit multi-criteria trade-offs, VOI, and precautionary guardrails across competing stakeholder utility functions;</li><li><code>PopulationViability.jl</code> and <code>MatrixProjectionModels.jl</code> for stage- and age-structured fishery stock and marine-mammal demography;</li><li><code>EcologicalCausalInference.jl</code> for quasi-experimental Before–After–Control–Impact (BACI) evaluation of real MPA monitoring datasets; and</li><li><code>ExpertElicitation.jl</code> for structured elicitation capturing inter-stakeholder disagreement rather than collapsing diverse mental models into a single weight matrix.</li></ul><h2 id="References"><a class="docs-heading-anchor" href="#References">References</a><a id="References-1"></a><a class="docs-heading-anchor-permalink" href="#References" title="Permalink"></a></h2><ul><li>Abiteboul, Serge, Richard Hull, and Victor Vianu. 1995. <em>Foundations of Databases</em>. Addison-Wesley.</li></ul><ul><li>De Raedt, Luc, Angelika Kimmig, and Hannu Toivonen. 2007. “ProbLog: A Probabilistic Prolog and Its Application in Link Discovery.” <em>Proceedings of the 20th International Joint Conference on Artificial Intelligence (IJCAI)</em>, 2468–73.</li></ul><ul><li>Newman, Erica A., and Pedro R. Peres-Neto. 2026. “Essentially Contested Concepts in Ecology.” <em>Ecological Monographs</em>, ahead of print. <a href="https://doi.org/10.1002/ecm.70098">https://doi.org/10.1002/ecm.70098</a>.</li></ul><ul><li>Stafford, Richard, Rachel L. Williams, and Roger J. H. Herbert. 2015. “Simple, Intuitive and Accessible Bayesian Belief Network Software for Non-Specialists.” <em>Methods in Ecology and Evolution</em> 6 (9): 1065–71. <a href="https://doi.org/10.1111/2041-210X.12411">https://doi.org/10.1111/2041-210X.12411</a>.</li></ul></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../03_rocky_shore_intertidal_bbnet_kg/">« Rocky Shore Intertidal Community Knowledge Graph: Five-Paradigm Triangulation</a><a class="docs-footer-nextpage" href="../05_oak_woodland_immunity_and_rnai_kg/">UK Oak Woodland Immunity &amp; RNAi Off-Target Screening Knowledge Graph »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Thursday 10 December 2026 03:43">Thursday 10 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
