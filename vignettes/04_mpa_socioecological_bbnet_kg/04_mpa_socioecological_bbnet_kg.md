@@ -1,6 +1,8 @@
 # Marine Protected Area Socio-Ecological Network Knowledge Graph
 Simon Frost
 
+- [Ecological question](#ecological-question)
+  - [Key terms used in this vignette](#key-terms-used-in-this-vignette)
 - [1. Loading the MPA Network & Per-Entry Provenance
   Audit](#1-loading-the-mpa-network--per-entry-provenance-audit)
 - [2. Datalog Governance & Spillover
@@ -13,52 +15,63 @@ Simon Frost
 - [6. Limitations of This Model Class & Open-Set Multi-Model
   Triangulation](#6-limitations-of-this-model-class--open-set-multi-model-triangulation)
 
-> **Scope and Epistemic Status.** Every single entity and relation in
+## Ecological question
+
+> **If managers restrict lobster potting or finfish trawling inside a
+> Marine Protected Area (MPA), how do those rules ripple through
+> predators, prey, recreational diving, and local fishery income—and how
+> strongly do our conclusions depend on which mathematical model we use
+> to propagate the same stakeholder network?**
+
+Closing or restricting a fishery triggers tightly coupled ecological and
+social feedback loops: fewer traps or trawls change predator abundance
+(finfish and seals), crustacean recruitment, invertebrate grazing,
+recreational diving demand, and local revenue all at once (Stafford et
+al. 2015).
+
+> **Scope and Epistemic Status.** Every entity and link in
 > `bbnet_to_kg(mpa_bbnet())` — all 39 entities (11 socio-ecological
-> nodes plus 28 reified interactions) and all 112 directed edges —
-> carries `ModelProvenance` evidence grade `:expert_elicitation`
-> (Stafford et al. 2015 qualitative `-4..+4` ordinal scores, DOI
-> `10.1111/2041-210X.12411`, (Stafford et al. 2015)). It encodes **one
-> stylised stakeholder mental model** of temperate Marine Protected Area
-> (MPA) governance and food-web trade-offs — **not** an empirical
-> bioeconomic stock assessment, a fisheries yield forecast, or a legal
-> policy prescription. Because this 11-node graph contains **25 feedback
-> loops**, evaluating the same elicited interaction matrix across
-> `Datalog`, `bbnet_propagate`, exact `ProbLog`, `CausalLoopDiagrams`,
-> `LogicalEcologicalNetworks`, and cycle-broken `BayesianNetworks`
-> dramatically reveals how structural modelling assumptions (such as
-> cycle breaking, monotone heuristic updates, or un-clamped nonlinear
-> ODE feedbacks) can attenuate or even reverse predicted ecological and
-> revenue outcomes.
+> nodes plus 28 interaction records) and 112 directed edges — carries
+> evidence grade `:expert_elicitation` (Stafford et al. 2015 qualitative
+> `-4..+4` scores, DOI `10.1111/2041-210X.12411`, (Stafford et al.
+> 2015)). It encodes **one stylised stakeholder mental model**, **not**
+> an empirical stock assessment or legal policy prescription. Because
+> the 11-node graph contains **25 feedback loops**, running the exact
+> same elicited weights across six different formalisms shows clearly
+> where modelling choices (breaking cycles, heuristic belief updates, or
+> nonlinear ODE feedbacks) agree or diverge.
 
-Evaluating Marine Protected Area closures involves tightly coupled
-ecological and socio-economic feedback loops: restricting lobster
-potting or finfish trawling alters predator abundance (finfish and
-seals), crustacean recruitment, invertebrate grazing, recreational
-diving demand, and local fishery revenue simultaneously (Stafford et al.
-2015). This standalone vignette audits and triangulates the **11-node,
-28-interaction MPA socio-ecological network** (`mpa_bbnet()`) across six
-complementary analyses:
+### Key terms used in this vignette
 
-1.  **Per-entry provenance audit & SHACL contract validation**
-    (`provenance_audit`, `assert_complete_provenance`, `validate_graph`
-    with `require_provenance = true`);
-2.  **Stratified `Datalog.jl` governance & spillover cascades**
-    (`reason_datalog`, `explain_derivation`, `materialize_datalog!`;
-    (Abiteboul et al. 1995));
-3.  **Stafford `bbnet_propagate` policy scenarios** contrasting **No
-    Potting**, **No Take Zone**, **No Take + Dive-Tourism Engagement**,
-    and **Intense Fishing Pressure**;
-4.  **Sign-corrected exact `Rational{BigInt}` `ProbLog.jl` cascades**
-    (`bbnet_to_problog`; (De Raedt et al. 2007));
-5.  **`CausalLoopDiagrams.jl` & `LogicalEcologicalNetworks.jl`**
-    feedback-loop structure (25 loops), order-polytope sampling, Boolean
-    attractors, continuous `HillCube` ODEs, and a signed ODE ensemble;
-    and
-6.  **Exact `BayesianNetworks.jl` `do_intervention` counterfactuals** on
-    the explicitly cycle-broken DAG (`acyclic_bbnet`,
-    `to_bayesian_network`), contrasted side by side against
-    `bbnet_propagate` and `HillCube` dynamics.
+| Term | Plain-language meaning |
+|:---|:---|
+| **`bbnet` (Bayesian belief network heuristic)** | Stafford et al.’s (2015) qualitative scoring framework where experts score each interaction from `-4` (strong suppression) to `+4` (strong facilitation) and iteratively update node beliefs (`bbnet_propagate`). |
+| **Reified interaction** | Representing a weighted arrow (`A -> B`) as its own entity node so we can attach an ordinal score, polarity, and citation directly to the link. |
+| **Provenance grade (`:expert_elicitation`)** | A `ModelProvenance` label distinguishing expert scores from empirical field data (`:empirical`) or uncalibrated placeholders (`:knowledge_gap`). |
+| **SHACL-style contract validation** | Automated checks (`validate_graph`) verifying that every weight stays in `-4..+4` and every record carries provenance. |
+| **Stratified Datalog** | A declarative logic language (`reason_datalog`) that derives multi-step indirect effects and prints exact step-by-step proof trees (`explain_derivation`). |
+| **ProbLog (`Rational{BigInt}`)** | Exact probabilistic logic programming (`bbnet_to_problog`) that computes exact rational cascade probabilities using reduced ordered binary decision diagrams (ROBDDs). |
+| **Order polytope & HillCube ODE** | Tools from `CausalLoopDiagrams.jl` and `LogicalEcologicalNetworks.jl` that convert ranked link strengths into continuous differential-equation ensembles (`hill_cube`) and Boolean attractors (`fixed_points`). |
+| **Cycle-broken DAG & `do`-intervention** | Removing feedback cycles (`acyclic_bbnet`) so the network can be compiled into a Bayesian network (`to_bayesian_network`) for Pearl causal `do_intervention` queries. |
+
+This vignette evaluates the 11-node MPA network (`mpa_bbnet()`) in six
+steps:
+
+1.  **Provenance and schema audit** (`provenance_audit`,
+    `assert_complete_provenance`, `validate_graph`);
+2.  **Datalog governance and spillover rules** (`reason_datalog`,
+    `explain_derivation`, `materialize_datalog!`; (Abiteboul et al.
+    1995));
+3.  **Stafford `bbnet_propagate` policy scenarios** comparing No
+    Potting, No Take Zone, No Take + Dive-Tourism Engagement, and
+    Intense Fishing Pressure;
+4.  **Exact rational `ProbLog.jl` cascades** (`bbnet_to_problog`; (De
+    Raedt et al. 2007));
+5.  **Feedback-loop, Boolean, and continuous ODE dynamics** via
+    `CausalLoopDiagrams.jl` and `LogicalEcologicalNetworks.jl`; and
+6.  **Bayesian network `do_intervention` counterfactuals** on the
+    cycle-broken DAG (`acyclic_bbnet`, `to_bayesian_network`), compared
+    directly against `bbnet_propagate` and `HillCube`.
 
 ## 1. Loading the MPA Network & Per-Entry Provenance Audit
 

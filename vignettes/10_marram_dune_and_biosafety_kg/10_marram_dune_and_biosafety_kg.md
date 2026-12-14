@@ -1,6 +1,7 @@
 # Marram Grass Coastal Dune Adaptation & TA5 Biosafety Governance Knowledge Graph
 Simon Frost
 
+- [Ecological question](#ecological-question)
 - [1. Loading the Marram Dune & TA5 KG & Per-Entry Provenance
   Audit](#1-loading-the-marram-dune--ta5-kg--per-entry-provenance-audit)
 - [2. SHACL Contract Validation, Trait Asymmetry & TA5 Datalog
@@ -33,21 +34,31 @@ Simon Frost
 > coastal-protection / invasion-hazard priors (**29 of 84 entries, 34.5%
 > `:knowledge_gap`**).
 
+## Ecological question
+
+> **The same rapid sand-trapping traits that make European marram grass
+> (*Ammophila arenaria*) an effective native coastal flood barrier in
+> the UK make it a destructive invasive species in North America,
+> Australia, and New Zealand. How can a provenance-tracked knowledge
+> graph enforce strict geographic-containment biosafety rules and
+> evaluate storm-protection versus invasion-hazard trade-offs?**
+
 European marram grass (*Ammophila arenaria*) is a classic dual-context
 ecosystem engineer. Across its native UK and North Sea Atlantic range,
 its ability to tolerate up to 100 cm yr⁻¹ of vertical wind-blown sand
-burial and spread clonally at ~2.5 m yr⁻¹ builds resilient mobile
-foredunes that buffer coastal communities from extreme storm surges
-(Kattge et al. 2020; Kleyer et al. 2008). Outside Europe — notably along
-the US Pacific Northwest, southeastern Australia, and New Zealand —
-those exact same traits make *A. arenaria* a destructive invasive
-species that steepens foredunes and displaces native coastal flora and
-beach-nesting wildlife (Sabatini et al. 2021). Moreover, within European
-dunes *A. arenaria* naturally hybridises with wood small-reed
-(*Calamagrostis epigejos*) to form sterile hybrid *× Calammophila
-baltica*, underscoring why any adapted-marram proposal requires explicit
-biogeographic and gene-flow containment under public ARIA TA1
-*ResilientCoastlines* and TA5 risk-governance concepts.
+burial (Huiskes 1979, *Biological Flora of the British Isles*) and
+spread clonally at ~2.5 m yr⁻¹ builds resilient mobile foredunes that
+buffer coastal communities from extreme storm surges (Kattge et al.
+2020; Kleyer et al. 2008). Outside Europe — notably along the US Pacific
+Northwest, southeastern Australia, and New Zealand — those exact same
+traits make *A. arenaria* a destructive invasive species that steepens
+foredunes and displaces native coastal flora and beach-nesting wildlife
+(Wiedemann & Pickart 1996; Hilton 2006). Moreover, within European dunes
+*A. arenaria* naturally hybridises with wood small-reed (*Calamagrostis
+epigejos*) to form sterile hybrid *× Calammophila baltica*, underscoring
+why any adapted-marram proposal requires explicit biogeographic and
+gene-flow containment under public ARIA TA1 *ResilientCoastlines* and
+TA5 risk-governance concepts.
 
 This standalone vignette focuses exclusively on `marram_dune_kg()` and
 demonstrates:
@@ -134,9 +145,7 @@ png_figure(provenance_breakdown_plot(g_mr; title = "Marram Grass Dune & TA5 KG: 
 
 <div id="fig-marram-provenance">
 
-<img
-src="10_marram_dune_and_biosafety_kg_files/figure-commonmark/fig-marram-provenance-output-1.png"
-width="1716" height="836" />
+![](10_marram_dune_and_biosafety_kg_files/figure-commonmark/fig-marram-provenance-output-1.png)
 
 Figure 1: Per-entry `ModelProvenance` evidence-grade breakdown for
 `marram_dune_kg()` across all 24 entities and 60 directed edges (84
@@ -425,9 +434,7 @@ png_figure(fig_mr1)
 
 <div id="fig-marram-traits-and-ranges">
 
-<img
-src="10_marram_dune_and_biosafety_kg_files/figure-commonmark/fig-marram-traits-and-ranges-output-1.png"
-width="2156" height="968" />
+![](10_marram_dune_and_biosafety_kg_files/figure-commonmark/fig-marram-traits-and-ranges-output-1.png)
 
 Figure 2: Left: TRY v5 / LEDA Traitbase vertical sand-burial capacity
 vs. lateral clonal spread across six UK coastal dune plants, showing why
@@ -655,9 +662,7 @@ png_figure(fig_mr2)
 
 <div id="fig-marram-problog-ta5">
 
-<img
-src="10_marram_dune_and_biosafety_kg_files/figure-commonmark/fig-marram-problog-ta5-output-1.png"
-width="2156" height="990" />
+![](10_marram_dune_and_biosafety_kg_files/figure-commonmark/fig-marram-problog-ta5-output-1.png)
 
 Figure 3: Left: exact ProbLog coastal flood protection vs. off-range
 invasion risk across Marram grass regimes under baseline illustrative

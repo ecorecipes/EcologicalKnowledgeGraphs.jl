@@ -83,10 +83,11 @@ evaluate_cascade(pl; exact = true)
 
 ## Vignettes
 
-Each of the 10 built-in ecological knowledge graphs has its own standalone, executed
-Quarto vignette with live per-entry provenance auditing, sensitivity analysis, W3C PROV-O
-export, and explicit epistemic-humility / open-set multi-model framing:
+Start with the hands-on introductory tutorial, followed by 10 domain case studies (each
+rendered as a standalone executed Quarto vignette with live per-entry provenance auditing,
+sensitivity analysis, W3C PROV-O export, and explicit epistemic-humility framing):
 
+0. **Building Your Own Ecological Knowledge Graph from a Species Table** ([`00_building_a_knowledge_graph`](vignettes/00_building_a_knowledge_graph/00_building_a_knowledge_graph.md)) — build a graph from scratch (`EcoSchema`, `ingest_table!`, `add_relation!`, `validate_graph`, `path_query`, `reason_datalog`, and tabular / RDF / PROV-O / DOT export)
 1. **Northeastern Atlantic Marine Food Web Knowledge Graph** ([`01_marine_food_web_knowledge_graph`](vignettes/01_marine_food_web_knowledge_graph/01_marine_food_web_knowledge_graph.md)) — `marine_food_web_kg()` (121 entries)
 2. **UK Ash Dieback Knowledge Graph: Disease Triage and Conditional Policy Analysis** ([`02_uk_ash_dieback_knowledge_graph`](vignettes/02_uk_ash_dieback_knowledge_graph/02_uk_ash_dieback_knowledge_graph.md)) — `ash_dieback_kg()` (129 entries)
 3. **Rocky Shore Intertidal Community Knowledge Graph: Five-Paradigm Triangulation** ([`03_rocky_shore_intertidal_bbnet_kg`](vignettes/03_rocky_shore_intertidal_bbnet_kg/03_rocky_shore_intertidal_bbnet_kg.md)) — `rocky_shore_bbnet()` (104 entries)

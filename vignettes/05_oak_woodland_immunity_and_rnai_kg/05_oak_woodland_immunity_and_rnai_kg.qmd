@@ -10,50 +10,59 @@ engine: julia
 include(joinpath(@__DIR__, "..", "_common.jl"))
 ```
 
-> **Scope and Epistemic Status.** This vignette analyses a single static knowledge-graph,
-> stratified Datalog, and propositional ProbLog screening model built around
-> `oak_woodland_kg()`. It is **not** a clinical field-trial endorsement, an ecological risk
-> forecast, or a regulatory biosafety clearance for foliar dsRNA or systemic immune-priming
-> deployment in UK woodlands. The graph integrates published UK oak biodiversity, fungal
-> guild, and pathogen-effector databases (`:empirical` and `:meta_analysis`, grounded in
-> **OakEcol** [@MitchellEtAl2019OakEcol], **FungalTraits** [@PolmeEtAl2020], and
-> **PHI-base** [@UrbanEtAl2025]) alongside cross-taxon ectomycorrhizal ortholog conservation
-> proxies (`:proxy_taxon`), conceptual immune-priming links aligned with public ARIA TA1
-> *IMPULSA*, *Cardiff RNAi*, and *Syntato* programme descriptions (`:expert_elicitation`),
-> and exploratory candidate RNAi interventions, illustrative site-level pathogen presence
-> placeholders, and uncalibrated ProbLog efficacy/off-target priors and budget costs
-> (`:knowledge_gap`). Every entity and relation carries a machine-auditable
-> `EntryProvenance` annotation so published database facts remain clearly separated from
-> exploratory hypotheses.
+## Ecological question
 
-Native British oaks (*Quercus robur* and *Quercus petraea*) support over 2,300 associated
-biodiversity species — including 326 obligate oak specialists — whilst facing compounding
-pressures from powdery mildew (*Erysiphe alphitoides*), Acute Oak Decline (*Brenneria
-goodwinii* complexes), *Phytophthora ramorum*, honey fungus (*Armillaria mellea*), and
-summer drought [@MitchellEtAl2019OakEcol]. Public ARIA TA1 plant-health concepts such as
-systemic innate immune priming (*IMPULSA*), cross-kingdom foliar dsRNA silencing (*Cardiff
-RNAi*), and landscape-scale resilience screening (*Syntato*) motivate structured,
-biosafety-first screening before field deployment.
+> **Native British oaks support over 2,300 wildlife species—including 326 oak specialists—yet
+> face severe fungal and bacterial diseases. Before testing new interventions such as foliar
+> RNA-interference sprays or immune priming in real woodlands, how can we screen treatments
+> for off-target risks to beneficial root fungi while keeping published ecological facts
+> strictly separated from exploratory assumptions?**
 
-This standalone vignette focuses exclusively on `oak_woodland_kg()` and demonstrates:
+British *Quercus robur* and *Q. petraea* woodlands experience compounding pressures from
+powdery mildew (*Erysiphe alphitoides*), Acute Oak Decline (*Brenneria goodwinii*
+complexes), *Phytophthora ramorum*, honey fungus (*Armillaria mellea*), and summer drought
+[@MitchellEtAl2019OakEcol]. Public ARIA TA1 plant-health concepts—systemic immune priming
+(*IMPULSA*), foliar double-stranded RNA silencing (*Cardiff RNAi*), and resilience
+screening (*Syntato*)—motivate transparent, biosafety-first screening before field trials.
 
-1. **Per-entry scientific provenance auditing** across all five `ModelProvenance` grades
-   (`:empirical`, `:meta_analysis`, `:proxy_taxon`, `:expert_elicitation`,
-   `:knowledge_gap`);
-2. **Declarative SHACL-inspired schema & provenance validation** (`validate_graph` with
-   `require_provenance = true`) catching missing ecological links and unattributed
-   interventions;
-3. **Multi-hop property-path queries** tracing candidate dsRNA targets to ectomycorrhizal
-   orthologs and quantifying OakEcol replacement-tree biodiversity overlap;
-4. **Stratified `Datalog.jl` off-target screening, conservation triage, and weakest-premise
-   provenance materialisation** (`oak_rnai_safety_rules`, `explain_derivation`,
-   `materialize_datalog!`; [@AbiteboulEtAl1995]);
-5. **Exact `Rational{BigInt}` `ProbLog.jl` policy pathways & off-target sensitivity
-   sweeps** (`oak_impulsa_problog`; [@DeRaedtEtAl2007]) comparing no intervention, foliar
-   RNAi spray, systemic immune priming, and combined regimes; and
-6. **Model-conditional `DecisionAnalysis.jl` VOI and ECM biosafety guardrails** (`evpi`,
-   `evsi`, `ChanceGuardrail`), followed by per-entry W3C PROV-O export and an explicit
-   review of mechanisms omitted by static graphs.
+> **Scope and Epistemic Status.** This vignette demonstrates one static knowledge-graph,
+> Datalog, and ProbLog screening workflow built around `oak_woodland_kg()`. It is **not** a
+> field-trial endorsement, an ecological forecast, or a regulatory biosafety clearance. The
+> graph combines published biodiversity, fungal-trait, and pathogen-gene databases
+> (`:empirical` and `:meta_analysis`, from **OakEcol** [@MitchellEtAl2019OakEcol],
+> **FungalTraits** [@PolmeEtAl2020], and **PHI-base** [@UrbanEtAl2025]) with cross-taxon
+> gene-conservation proxies (`:proxy_taxon`), conceptual programme links
+> (`:expert_elicitation`), and illustrative site placeholders plus uncalibrated efficacy and
+> off-target priors (`:knowledge_gap`). Every entity and link carries an explicit
+> `EntryProvenance` tag so empirical facts stay separate from exploratory assumptions.
+
+### Key terms used in this vignette
+
+| Term | Plain-language meaning |
+|:--|:--|
+| **dsRNA / RNAi (RNA interference)** | Short double-stranded RNA molecules sprayed onto leaves to silence a specific pathogen gene—requiring checks that the same gene family is not conserved in beneficial fungi. |
+| **Ectomycorrhizal (ECM) fungi** | Beneficial root-symbiotic fungi that supply oak trees with water and nutrients; unintended silencing of ECM genes is a primary biosafety hazard. |
+| **Ortholog** | A gene in another species (here a beneficial ECM fungus) sharing common evolutionary ancestry and sequence similarity with the targeted pathogen gene. |
+| **Five provenance grades** | Evidence tiers ordered from strongest to weakest: `:empirical` (direct data), `:meta_analysis`, `:proxy_taxon` (related species), `:expert_elicitation`, and `:knowledge_gap` (placeholder/uncalibrated prior). |
+| **Weakest-premise propagation** | When `materialize_datalog!` derives a new warning from several graph facts, the derived conclusion automatically inherits the *weakest* provenance grade among its premises. |
+| **Property-path query** | A multi-hop graph traversal (`path_query`) linking candidate treatments through targeted gene families to potentially affected ECM symbionts. |
+| **EVPI, EVSI & `ChanceGuardrail`** | Value-of-Information metrics from `DecisionAnalysis.jl` quantifying how much resolving uncertainty is worth (`evpi`, `evsi`), paired with a probabilistic safety cap (`ChanceGuardrail`) on off-target ECM harm. |
+
+This vignette walks through `oak_woodland_kg()` in six steps:
+
+1. **Per-entry provenance audit** across all five `ModelProvenance` evidence grades;
+2. **SHACL-style schema and provenance checks** (`validate_graph` with
+   `require_provenance = true`);
+3. **Multi-hop property-path queries** tracing candidate dsRNA targets to ECM orthologs
+   and comparing OakEcol replacement-tree biodiversity overlap;
+4. **Stratified Datalog safety screening and proof trees** (`oak_rnai_safety_rules`,
+   `explain_derivation`, `materialize_datalog!`; [@AbiteboulEtAl1995]);
+5. **Exact rational ProbLog policy sensitivity sweeps** (`oak_impulsa_problog`;
+   [@DeRaedtEtAl2007]) comparing no action, foliar RNAi, immune priming, and combined
+   regimes; and
+6. **Decision-theoretic VOI and biosafety guardrails** (`evpi`, `evsi`,
+   `ChanceGuardrail`), W3C PROV-O export, and a review of mechanisms omitted by static
+   graphs.
 
 ## 1. Loading the Oak Woodland KG & Per-Entry Provenance Audit
 

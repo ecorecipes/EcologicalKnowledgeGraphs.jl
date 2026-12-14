@@ -26,18 +26,27 @@ include(joinpath(@__DIR__, "..", "_common.jl"))
 > :governance_value_frame`), and uncalibrated ProbLog coastal-protection / invasion-hazard
 > priors (**29 of 84 entries, 34.5% `:knowledge_gap`**).
 
+## Ecological question
+
+> **The same rapid sand-trapping traits that make European marram grass (*Ammophila
+> arenaria*) an effective native coastal flood barrier in the UK make it a destructive
+> invasive species in North America, Australia, and New Zealand. How can a provenance-tracked
+> knowledge graph enforce strict geographic-containment biosafety rules and evaluate
+> storm-protection versus invasion-hazard trade-offs?**
+
 European marram grass (*Ammophila arenaria*) is a classic dual-context ecosystem engineer.
 Across its native UK and North Sea Atlantic range, its ability to tolerate up to
-100 cm yr⁻¹ of vertical wind-blown sand burial and spread clonally at ~2.5 m yr⁻¹ builds
-resilient mobile foredunes that buffer coastal communities from extreme storm surges
-[@KattgeEtAl2020; @KleyerEtAl2008]. Outside Europe — notably along the US Pacific
-Northwest, southeastern Australia, and New Zealand — those exact same traits make
-*A. arenaria* a destructive invasive species that steepens foredunes and displaces native
-coastal flora and beach-nesting wildlife (Wiedemann & Pickart 1996; Hilton 2006). Moreover, within European
-dunes *A. arenaria* naturally hybridises with wood small-reed (*Calamagrostis epigejos*)
-to form sterile hybrid *× Calammophila baltica*, underscoring why any adapted-marram
-proposal requires explicit biogeographic and gene-flow containment under public ARIA TA1
-*ResilientCoastlines* and TA5 risk-governance concepts.
+100 cm yr⁻¹ of vertical wind-blown sand burial (Huiskes 1979, *Biological Flora of the
+British Isles*) and spread clonally at ~2.5 m yr⁻¹ builds resilient mobile foredunes that
+buffer coastal communities from extreme storm surges [@KattgeEtAl2020; @KleyerEtAl2008].
+Outside Europe — notably along the US Pacific Northwest, southeastern Australia, and New
+Zealand — those exact same traits make *A. arenaria* a destructive invasive species that
+steepens foredunes and displaces native coastal flora and beach-nesting wildlife (Wiedemann
+& Pickart 1996; Hilton 2006). Moreover, within European dunes *A. arenaria* naturally
+hybridises with wood small-reed (*Calamagrostis epigejos*) to form sterile hybrid *×
+Calammophila baltica*, underscoring why any adapted-marram proposal requires explicit
+biogeographic and gene-flow containment under public ARIA TA1 *ResilientCoastlines* and TA5
+risk-governance concepts.
 
 This standalone vignette focuses exclusively on `marram_dune_kg()` and demonstrates:
 
