@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Building Your Own Ecological Knowledge Graph from a Species Table · EcologicalKnowledgeGraphs.jl</title><meta name="title" content="Building Your Own Ecological Knowledge Graph from a Species Table · EcologicalKnowledgeGraphs.jl"/><meta property="og:title" content="Building Your Own Ecological Knowledge Graph from a Species Table · EcologicalKnowledgeGraphs.jl"/><meta property="twitter:title" content="Building Your Own Ecological Knowledge Graph from a Species Table · EcologicalKnowledgeGraphs.jl"/><meta name="description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="og:description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="twitter:description" content="Documentation for EcologicalKnowledgeGraphs.jl."/><meta property="og:url" content="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/00_building_a_knowledge_graph/"/><meta property="twitter:url" content="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/00_building_a_knowledge_graph/"/><link rel="canonical" href="https://ecorecipes.github.io/EcologicalKnowledgeGraphs.jl/vignettes/00_building_a_knowledge_graph/"/><script data-outdated-warner src="../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../assets/documenter.js"></script><script src="../../search_index.js"></script><script src="../../siteinfo.js"></script><script src="../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href="../../">EcologicalKnowledgeGraphs.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../">Home</a></li><li><a class="tocitem" href="../../guide/">User Guide</a></li><li><span class="tocitem">Vignettes</span><ul><li class="is-active"><a class="tocitem" href>Building Your Own Ecological Knowledge Graph from a Species Table</a><ul class="internal"><li><a class="tocitem" href="#Ecological-question"><span>Ecological question</span></a></li><li><a class="tocitem" href="#1.-Define-a-typed-schema-(EcoSchema)"><span>1. Define a typed schema (<code>EcoSchema</code>)</span></a></li><li><a class="tocitem" href="#2.-Ingest-a-species-table-and-survey-records-(ingest_table!)"><span>2. Ingest a species table and survey records (<code>ingest_table!</code>)</span></a></li><li><a class="tocitem" href="#3.-Validate-data-quality-with-SHACL-style-contracts-(validate_graph)"><span>3. Validate data quality with SHACL-style contracts (<code>validate_graph</code>)</span></a></li><li><a class="tocitem" href="#4.-Query-the-graph-(path_query,-filter_entities,-aggregate_by,-reason_datalog)"><span>4. Query the graph (<code>path_query</code>, <code>filter_entities</code>, <code>aggregate_by</code>, <code>reason_datalog</code>)</span></a></li><li><a class="tocitem" href="#5.-Export-to-tables,-W3C-Semantic-Web-formats,-and-GraphViz-DOT"><span>5. Export to tables, W3C Semantic Web formats, and GraphViz DOT</span></a></li><li><a class="tocitem" href="#Next-steps"><span>Next steps</span></a></li></ul></li><li><a class="tocitem" href="../01_marine_food_web_knowledge_graph/">Northeastern Atlantic Marine Food Web Knowledge Graph</a></li><li><a class="tocitem" href="../02_uk_ash_dieback_knowledge_graph/">UK Ash Dieback Knowledge Graph: Disease Triage and Conditional Policy Analysis</a></li><li><a class="tocitem" href="../03_rocky_shore_intertidal_bbnet_kg/">Rocky Shore Intertidal Community Knowledge Graph: Five-Paradigm Triangulation</a></li><li><a class="tocitem" href="../04_mpa_socioecological_bbnet_kg/">Marine Protected Area Socio-Ecological Network Knowledge Graph</a></li><li><a class="tocitem" href="../05_oak_woodland_immunity_and_rnai_kg/">UK Oak Woodland Immunity &amp; RNAi Off-Target Screening Knowledge Graph</a></li><li><a class="tocitem" href="../06_flowering_time_and_seed_priming_kg/">Tree Flowering-Time Regulatory Network &amp; Seed-Priming Knowledge Graph</a></li><li><a class="tocitem" href="../07_shield_amphibian_holobiont_kg/">SHIELD Amphibian Skin-Holobiont &amp; Chytrid Biosafety Knowledge Graph</a></li><li><a class="tocitem" href="../08_pollinator_multistressor_and_spillover_kg/">UK Pollinator Multi-Stressor, Viral Spillover &amp; Immunity Knowledge Graph</a></li><li><a class="tocitem" href="../09_futuremoss_peatland_sphagnum_kg/">FutureMoss Peatland Sphagnum Drought Resilience &amp; Carbon Knowledge Graph</a></li><li><a class="tocitem" href="../10_marram_dune_and_biosafety_kg/">Marram Grass Coastal Dune Adaptation &amp; TA5 Biosafety Governance Knowledge Graph</a></li></ul></li><li><a class="tocitem" href="../../api/">API Reference</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Vignettes</a></li><li class="is-active"><a href>Building Your Own Ecological Knowledge Graph from a Species Table</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Building Your Own Ecological Knowledge Graph from a Species Table</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/ecorecipes/EcologicalKnowledgeGraphs.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/ecorecipes/EcologicalKnowledgeGraphs.jl/blob/main/docs/src/vignettes/00_building_a_knowledge_graph.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="Building-Your-Own-Ecological-Knowledge-Graph-from-a-Species-Table"><a class="docs-heading-anchor" href="#Building-Your-Own-Ecological-Knowledge-Graph-from-a-Species-Table">Building Your Own Ecological Knowledge Graph from a Species Table</a><a id="Building-Your-Own-Ecological-Knowledge-Graph-from-a-Species-Table-1"></a><a class="docs-heading-anchor-permalink" href="#Building-Your-Own-Ecological-Knowledge-Graph-from-a-Species-Table" title="Permalink"></a></h1><p>Simon Frost</p><ul><li><a href="#ecological-question">Ecological question</a><ul><li><a href="#key-terms-used-in-this-tutorial">Key terms used in this tutorial</a></li></ul></li><li><a href="#1-define-a-typed-schema-ecoschema">1. Define a typed schema (<code>EcoSchema</code>)</a></li><li><a href="#2-ingest-a-species-table-and-survey-records-ingest_table">2. Ingest a species table and survey records (<code>ingest_table!</code>)</a></li><li><a href="#3-validate-data-quality-with-shacl-style-contracts-validate_graph">3. Validate data quality with SHACL-style contracts (<code>validate_graph</code>)</a></li><li><a href="#4-query-the-graph-path_query-filter_entities-aggregate_by-reason_datalog">4. Query the graph (<code>path_query</code>, <code>filter_entities</code>, <code>aggregate_by</code>, <code>reason_datalog</code>)</a></li><li><a href="#5-export-to-tables-w3c-semantic-web-formats-and-graphviz-dot">5. Export to tables, W3C Semantic Web formats, and GraphViz DOT</a></li><li><a href="#next-steps">Next steps</a></li></ul><h2 id="Ecological-question"><a class="docs-heading-anchor" href="#Ecological-question">Ecological question</a><a id="Ecological-question-1"></a><a class="docs-heading-anchor-permalink" href="#Ecological-question" title="Permalink"></a></h2><p>Suppose a coastal monitoring team has a spreadsheet of field survey records—species observed across rocky reef and seagrass sites, their mean body sizes, IUCN conservation statuses, and survey counts—together with a list of known feeding and habitat links.</p><blockquote><p><strong>How do we turn a plain ecological table into a typed, provenance-tracked knowledge graph, automatically check that every record obeys our data-quality rules, answer multi-hop food-web questions, and export the graph for collaborators and Semantic Web tools?</strong></p></blockquote><p>Every built-in dataset in <code>EcologicalKnowledgeGraphs.jl</code> (vignettes 01–10) comes pre-assembled. This introductory tutorial builds a small coastal food-web knowledge graph <strong>from scratch</strong> using only your own tables and rules.</p><h3 id="Key-terms-used-in-this-tutorial"><a class="docs-heading-anchor" href="#Key-terms-used-in-this-tutorial">Key terms used in this tutorial</a><a id="Key-terms-used-in-this-tutorial-1"></a><a class="docs-heading-anchor-permalink" href="#Key-terms-used-in-this-tutorial" title="Permalink"></a></h3><table><tr><th style="text-align: left">Term</th><th style="text-align: left">Plain-language meaning</th></tr><tr><td style="text-align: left"><strong>Knowledge graph</strong> (<code>EcoKnowledgeGraph</code>)</td><td style="text-align: left">A network of named <strong>entities</strong> (species, habitats, survey records) connected by labelled <strong>relations</strong> (<code>feeds_on</code>, <code>inhabits</code>) and annotated with key–value <strong>properties</strong> (<code>size_cm</code>, <code>count</code>).</td></tr><tr><td style="text-align: left"><strong>Schema</strong> (<code>EcoSchema</code>)</td><td style="text-align: left">A blueprint listing allowed entity classes, valid source/target classes for each relation, and expected property types or numeric ranges.</td></tr><tr><td style="text-align: left"><strong>Provenance</strong> (<code>EntryProvenance</code>)</td><td style="text-align: left">A record attached to each entity or link stating where the fact came from and its evidence grade (<code>:empirical</code>, <code>:meta_analysis</code>, <code>:proxy_taxon</code>, <code>:expert_elicitation</code>, or <code>:knowledge_gap</code>).</td></tr><tr><td style="text-align: left"><strong>SHACL-style validation</strong> (<code>ValidationSchema</code>, <code>validate_graph</code>)</td><td style="text-align: left">Declarative data-contract rules (inspired by the W3C SHACL standard) that flag missing links, out-of-range measurements, invalid category labels, or unattributed entries.</td></tr><tr><td style="text-align: left"><strong>Property-path query</strong> (<code>path_query</code>)</td><td style="text-align: left">A multi-hop graph traversal such as “follow one or more <code>feeds_on</code> links” (<code>one_or_more(:feeds_on)</code>) to find every prey species in a predator’s food chain.</td></tr><tr><td style="text-align: left"><strong>Turtle / JSON-LD / PROV-O</strong></td><td style="text-align: left">Standard W3C Semantic Web text formats for sharing graphs and their scientific provenance outside Julia.</td></tr></table><h2 id="1.-Define-a-typed-schema-(EcoSchema)"><a class="docs-heading-anchor" href="#1.-Define-a-typed-schema-(EcoSchema)">1. Define a typed schema (<code>EcoSchema</code>)</a><a id="1.-Define-a-typed-schema-(EcoSchema)-1"></a><a class="docs-heading-anchor-permalink" href="#1.-Define-a-typed-schema-(EcoSchema)" title="Permalink"></a></h2><p>We start by declaring three entity classes (<code>:Species</code>, <code>:Habitat</code>, <code>:SurveyRecord</code>), four relation types (<code>:feeds_on</code>, symmetric <code>:competes_with</code>, <code>:inhabits</code>, and <code>:observed_species</code>), and property constraints (<code>size_cm</code>, <code>iucn_status</code>, <code>count</code>, <code>site_name</code>).</p><pre><code class="language-julia hljs">using Datalog: Datalog
+using EcologicalKnowledgeGraphs
+using Plots
+using Tables: Tables
+
+schema = EcoSchema(
+    :coastal_survey_schema,
+    [
+        EntitySpec(:Species; description = &quot;Coastal marine taxon&quot;),
+        EntitySpec(:Habitat; description = &quot;Benthic habitat type&quot;),
+        EntitySpec(:SurveyRecord; description = &quot;Field observation event&quot;),
+    ],
+    [
+        RelationSpec(:feeds_on, :Species, :Species; description = &quot;Predator-prey link&quot;),
+        RelationSpec(:competes_with, :Species, :Species; symmetric = true, description = &quot;Resource competition&quot;),
+        RelationSpec(:inhabits, :Species, :Habitat; description = &quot;Primary habitat association&quot;),
+        RelationSpec(:observed_species, :SurveyRecord, :Species; description = &quot;Species recorded in survey&quot;),
+    ],
+    [
+        PropertySpec(:size_cm, :Species, Float64; min_value = 0.0, max_value = 500.0),
+        PropertySpec(:iucn_status, :Species, String; allowed_values = [&quot;LC&quot;, &quot;NT&quot;, &quot;VU&quot;, &quot;EN&quot;]),
+        PropertySpec(:count, :SurveyRecord, Int; min_value = 0),
+        PropertySpec(:site_name, :SurveyRecord, String),
+    ];
+    base_iri = &quot;https://ecorecipes.org/kg/coastal_tutorial/&quot;,
+)
+
+g = EcoKnowledgeGraph(:coastal_tutorial; schema = schema)
+println(schema)</code></pre><pre><code class="nohighlight hljs">EcoSchema(:coastal_survey_schema, 3 entities, 4 relations, 4 properties)</code></pre><h2 id="2.-Ingest-a-species-table-and-survey-records-(ingest_table!)"><a class="docs-heading-anchor" href="#2.-Ingest-a-species-table-and-survey-records-(ingest_table!)">2. Ingest a species table and survey records (<code>ingest_table!</code>)</a><a id="2.-Ingest-a-species-table-and-survey-records-(ingest_table!)-1"></a><a class="docs-heading-anchor-permalink" href="#2.-Ingest-a-species-table-and-survey-records-(ingest_table!)" title="Permalink"></a></h2><p>First we ingest a plain <code>Tables.jl</code>-compatible table of species traits and habitat links using <code>TableMapping</code>, <code>EntityRefCol</code> (automatically creating referenced <code>:Habitat</code> nodes), and <code>PropertyCol</code>. Each entry receives an <code>EntryProvenance</code> tag recording whether it comes from field data (<code>:empirical</code>) or expert judgement (<code>:expert_elicitation</code>).</p><pre><code class="language-julia hljs">prov_trait = EntryProvenance(;
+    grade = :empirical,
+    citation_key = &quot;CoastalSurvey2025&quot;,
+    source = &quot;Illustrative regional reef &amp; seagrass monitoring ledger&quot;,
+    note = &quot;Species body lengths and IUCN statuses&quot;,
+)
+prov_survey = EntryProvenance(;
+    grade = :empirical,
+    citation_key = &quot;CoastalSurvey2025&quot;,
+    source = &quot;2025 summer transect counts&quot;,
+    note = &quot;Standardised visual belt transects&quot;,
+)
+prov_diet = EntryProvenance(;
+    grade = :expert_elicitation,
+    citation_key = &quot;FoodWebPanel2025&quot;,
+    source = &quot;Qualitative trophic link matrix&quot;,
+    note = &quot;Established temperate reef feeding links&quot;,
+)
+
+species_table = [
+    (id = &quot;otter&quot;, name = &quot;Sea Otter&quot;, habitat = &quot;kelp_forest&quot;, size_cm = 125.0, status = &quot;EN&quot;),
+    (id = &quot;crab&quot;, name = &quot;Edible Crab&quot;, habitat = &quot;rocky_reef&quot;, size_cm = 18.0, status = &quot;LC&quot;),
+    (id = &quot;urchin&quot;, name = &quot;Purple Urchin&quot;, habitat = &quot;kelp_forest&quot;, size_cm = 7.5, status = &quot;LC&quot;),
+    (id = &quot;limpet&quot;, name = &quot;Common Limpet&quot;, habitat = &quot;rocky_reef&quot;, size_cm = 4.5, status = &quot;LC&quot;),
+    (id = &quot;kelp&quot;, name = &quot;Oarweed Kelp&quot;, habitat = &quot;kelp_forest&quot;, size_cm = 180.0, status = &quot;LC&quot;),
+    (id = &quot;seagrass&quot;, name = &quot;Eelgrass&quot;, habitat = &quot;seagrass_bed&quot;, size_cm = 60.0, status = &quot;VU&quot;),
+]
+
+species_mapping = TableMapping(
+    :Species,
+    :id;
+    label_col = :name,
+    relations = [
+        EntityRefCol(:inhabits, :habitat; target_kind = :Habitat, create_missing = true),
+    ],
+    properties = [
+        PropertyCol(:size_cm, :size_cm),
+        PropertyCol(:iucn_status, :status),
+    ],
+    default_provenance = prov_trait,
+)
+
+rep_sp = ingest_table!(g, species_table, species_mapping)
+
+survey_table = [
+    (obs_id = 1, sp = &quot;otter&quot;, site = &quot;North Bay&quot;, count = 4),
+    (obs_id = 2, sp = &quot;urchin&quot;, site = &quot;North Bay&quot;, count = 38),
+    (obs_id = 3, sp = &quot;kelp&quot;, site = &quot;North Bay&quot;, count = 95),
+    (obs_id = 4, sp = &quot;crab&quot;, site = &quot;South Cove&quot;, count = 16),
+    (obs_id = 5, sp = &quot;limpet&quot;, site = &quot;South Cove&quot;, count = 64),
+    (obs_id = 6, sp = &quot;seagrass&quot;, site = &quot;East Lagoon&quot;, count = 42),
+]
+
+survey_mapping = TableMapping(
+    :SurveyRecord,
+    :obs_id;
+    id_prefix = &quot;obs_&quot;,
+    label_col = :site,
+    relations = [EntityRefCol(:observed_species, :sp; target_kind = :Species)],
+    properties = [PropertyCol(:site_name, :site), PropertyCol(:count, :count)],
+    default_provenance = prov_survey,
+)
+
+rep_obs = ingest_table!(g, survey_table, survey_mapping)
+
+md_table(
+    [&quot;Ingestion step&quot;, &quot;Rows processed&quot;, &quot;Entities added&quot;, &quot;Relations added&quot;],
+    [
+        [&quot;Species &amp; habitats&quot;, rep_sp.rows_processed, rep_sp.entities_added, rep_sp.relations_added],
+        [&quot;Survey transects&quot;, rep_obs.rows_processed, rep_obs.entities_added, rep_obs.relations_added],
+    ],
+)</code></pre><table><tr><th style="text-align: left">Ingestion step</th><th style="text-align: right">Rows processed</th><th style="text-align: right">Entities added</th><th style="text-align: right">Relations added</th></tr><tr><td style="text-align: left">Species &amp; habitats</td><td style="text-align: right">6</td><td style="text-align: right">9</td><td style="text-align: right">6</td></tr><tr><td style="text-align: left">Survey transects</td><td style="text-align: right">6</td><td style="text-align: right">6</td><td style="text-align: right">6</td></tr></table><p>Next we add ecological feeding and competition interactions with <code>add_relation!</code> (using <code>strict = true</code> so the schema immediately rejects invalid source/target classes). Because <code>:competes_with</code> was declared <code>symmetric = true</code>, adding <code>(:urchin, :competes_with, :limpet)</code> automatically creates the reverse edge too.</p><pre><code class="language-julia hljs">trophic_links = [
+    (:otter, :feeds_on, :urchin),
+    (:otter, :feeds_on, :crab),
+    (:crab, :feeds_on, :limpet),
+    (:urchin, :feeds_on, :kelp),
+    (:limpet, :feeds_on, :kelp),
+    (:urchin, :competes_with, :limpet),
+]
+
+for (src, rel, dst) in trophic_links
+    add_relation!(g, src, rel, dst; strict = true, provenance = prov_diet)
+end
+
+# Attach provenance to auto-created habitat entities so the entire graph is 100% attributed
+for hab in entities(g; kind = :Habitat)
+    set_entity_provenance!(g, hab.id, prov_trait)
+end
+# Also attribute the auto-generated reverse symmetric competition edge
+set_edge_provenance!(g, :limpet, :competes_with, :urchin, prov_diet)
+
+sm = graph_summary(g)
+audit = assert_complete_provenance(g)
+println(&quot;Graph summary: $(sm.n_entities) entities, $(sm.n_relations) directed edges.&quot;)
+println(audit)</code></pre><pre><code class="nohighlight hljs">Graph summary: 15 entities, 19 directed edges.
+ProvenanceAudit(:coastal_tutorial, entities=15/15, edges=19/19, complete=true)</code></pre><h2 id="3.-Validate-data-quality-with-SHACL-style-contracts-(validate_graph)"><a class="docs-heading-anchor" href="#3.-Validate-data-quality-with-SHACL-style-contracts-(validate_graph)">3. Validate data quality with SHACL-style contracts (<code>validate_graph</code>)</a><a id="3.-Validate-data-quality-with-SHACL-style-contracts-(validate_graph)-1"></a><a class="docs-heading-anchor-permalink" href="#3.-Validate-data-quality-with-SHACL-style-contracts-(validate_graph)" title="Permalink"></a></h2><p>A <code>ValidationSchema</code> enforces domain rules beyond basic types: every <code>:SurveyRecord</code> must link to exactly one <code>:Species</code>, have a nonnegative integer <code>:count</code>, and carry scientific provenance (<code>require_provenance = true</code>). Let’s verify our clean graph passes, then inject a corrupted record into a copy to see the validator catch every violation:</p><pre><code class="language-julia hljs">vschema = ValidationSchema(
+    [
+        NodeShape(
+            :Species;
+            relations = [RelationConstraint(:inhabits; min_count = 1, target_kind = :Habitat)],
+            properties = [
+                PropertyConstraint(:size_cm; min_count = 1, value_type = Float64, min_value = 0.0, max_value = 500.0),
+                PropertyConstraint(:iucn_status; min_count = 1, value_type = String, allowed_values = [&quot;LC&quot;, &quot;NT&quot;, &quot;VU&quot;, &quot;EN&quot;]),
+            ],
+        ),
+        NodeShape(
+            :SurveyRecord;
+            relations = [RelationConstraint(:observed_species; min_count = 1, max_count = 1, target_kind = :Species)],
+            properties = [
+                PropertyConstraint(:count; min_count = 1, value_type = Int, min_value = 0),
+                PropertyConstraint(:site_name; min_count = 1, value_type = String),
+            ],
+        ),
+    ];
+    require_provenance = true,
+)
+
+rep_clean = validate_graph(g, vschema)
+
+# Test failure detection on a copy with a negative count, missing species link, and no provenance
+g_bad = copy(g)
+add_entity!(g_bad, :obs_bad, :SurveyRecord; properties = (site_name = &quot;North Bay&quot;, count = -3))
+rep_bad = validate_graph(g_bad, vschema)
+
+md_table(
+    [&quot;Check&quot;, &quot;Conforms?&quot;, &quot;Violation count&quot;],
+    [
+        [&quot;Clean coastal graph&quot;, rep_clean.conforms, length(rep_clean.violations)],
+        [&quot;Copy with corrupted `:obs_bad`&quot;, rep_bad.conforms, length(rep_bad.violations)],
+    ],
+)</code></pre><table><tr><th style="text-align: left">Check</th><th style="text-align: right">Conforms?</th><th style="text-align: right">Violation count</th></tr><tr><td style="text-align: left">Clean coastal graph</td><td style="text-align: right">yes</td><td style="text-align: right">0</td></tr><tr><td style="text-align: left">Copy with corrupted <code>:obs_bad</code></td><td style="text-align: right">no</td><td style="text-align: right">3</td></tr></table><h2 id="4.-Query-the-graph-(path_query,-filter_entities,-aggregate_by,-reason_datalog)"><a class="docs-heading-anchor" href="#4.-Query-the-graph-(path_query,-filter_entities,-aggregate_by,-reason_datalog)">4. Query the graph (<code>path_query</code>, <code>filter_entities</code>, <code>aggregate_by</code>, <code>reason_datalog</code>)</a><a id="4.-Query-the-graph-(path_query,-filter_entities,-aggregate_by,-reason_datalog)-1"></a><a class="docs-heading-anchor-permalink" href="#4.-Query-the-graph-(path_query,-filter_entities,-aggregate_by,-reason_datalog)" title="Permalink"></a></h2><p>Now we can answer ecological questions directly from the graph:</p><ul><li>Which species lie anywhere downstream in the sea otter’s food chain (<code>one_or_more(:feeds_on)</code>)?</li><li>Which habitats does the sea otter indirectly depend on (<code>path_seq(one_or_more(:feeds_on), :inhabits)</code>)?</li><li>Which species are threatened (<code>iucn_status in (&quot;VU&quot;, &quot;EN&quot;)</code>)?</li><li>What is the total individual count recorded at each monitoring site (<code>aggregate_by</code>)?</li><li>Why does <code>:otter</code> indirectly depend on <code>:kelp</code> (<code>reason_datalog</code> + <code>explain_derivation</code>)?</li></ul><pre><code class="language-julia hljs">otter_prey_chain = path_query(g, :otter, one_or_more(:feeds_on))
+otter_habitats = path_query(g, :otter, path_seq(one_or_more(:feeds_on), :inhabits))
+threatened = [e.label for e in filter_entities(g, :Species; iucn_status = s -&gt; s in (&quot;VU&quot;, &quot;EN&quot;))]
+site_totals = aggregate_by(g, :SurveyRecord, :site_name, :count; agg = sum)
+
+dl = reason_datalog(
+    g,
+    &quot;&quot;&quot;
+    trophic_dep(X, Y) :- feeds_on(X, Y).
+    trophic_dep(X, Z) :- trophic_dep(X, Y), feeds_on(Y, Z).
+    &quot;&quot;&quot;,
+)
+proof = explain_derivation(dl, :trophic_dep, :otter, :kelp)
+
+md_table(
+    [&quot;Ecological query&quot;, &quot;Result&quot;],
+    [
+        [&quot;Transitive prey of `:otter`&quot;, join(string.(otter_prey_chain), &quot;, &quot;)],
+        [&quot;Habitats supporting `:otter` food chain&quot;, join(string.(otter_habitats), &quot;, &quot;)],
+        [&quot;Threatened species (VU/EN)&quot;, join(threatened, &quot;, &quot;)],
+        [&quot;Datalog derivation for `trophic_dep(:otter, :kelp)`&quot;, string(proof)],
+    ],
+)</code></pre><table><tr><th style="text-align: left">Ecological query</th><th style="text-align: right">Result</th></tr><tr><td style="text-align: left">Transitive prey of <code>:otter</code></td><td style="text-align: right">crab, kelp, limpet, urchin</td></tr><tr><td style="text-align: left">Habitats supporting <code>:otter</code> food chain</td><td style="text-align: right">kelp<em>forest, rocky</em>reef</td></tr><tr><td style="text-align: left">Threatened species (VU/EN)</td><td style="text-align: right">Sea Otter, Eelgrass</td></tr><tr><td style="text-align: left">Datalog derivation for <code>trophic_dep(:otter, :kelp)</code></td><td style="text-align: right">trophic_dep(otter, kelp) [rule 2]</td></tr></table><p>trophic<em>dep(otter, urchin) [rule 1] feeds</em>on(otter, urchin) [EDB] feeds_on(urchin, kelp) [EDB] \|</p><pre><code class="language-julia hljs">sites_sorted = sort(collect(keys(site_totals)))
+counts_sorted = [site_totals[s] for s in sites_sorted]
+p_sites = bar(
+    sites_sorted, counts_sorted;
+    legend = false, color = [:steelblue, :forestgreen, :darkorange],
+    ylabel = &quot;Total observed count&quot;, xlabel = &quot;Monitoring site&quot;,
+    title = &quot;Survey counts aggregated from the knowledge graph&quot;,
+)
+png_figure(p_sites)</code></pre><p><img src="../00_building_a_knowledge_graph_files/figure-commonmark/fig-tutorial-site-counts-output-1.png" alt/></p><p>Figure 1: Total individuals recorded per monitoring site aggregated directly from <code>:SurveyRecord</code> entities via <code>aggregate_by</code>.</p><h2 id="5.-Export-to-tables,-W3C-Semantic-Web-formats,-and-GraphViz-DOT"><a class="docs-heading-anchor" href="#5.-Export-to-tables,-W3C-Semantic-Web-formats,-and-GraphViz-DOT">5. Export to tables, W3C Semantic Web formats, and GraphViz DOT</a><a id="5.-Export-to-tables,-W3C-Semantic-Web-formats,-and-GraphViz-DOT-1"></a><a class="docs-heading-anchor-permalink" href="#5.-Export-to-tables,-W3C-Semantic-Web-formats,-and-GraphViz-DOT" title="Permalink"></a></h2><p>Finally, the graph exports without any external dependencies back to <code>Tables.jl</code> tables (<code>export_entity_table</code>, <code>export_relation_table</code>), W3C RDF Turtle (<code>export_turtle</code>), N-Triples (<code>export_ntriples</code>), JSON-LD (<code>export_jsonld</code>), W3C PROV-O provenance (<code>export_prov_o</code>), and GraphViz DOT (<code>to_dot</code>):</p><pre><code class="language-julia hljs">sp_tbl = export_entity_table(g, :Species)
+feed_tbl = export_relation_table(g, :feeds_on)
+ttl = export_turtle(g)
+jld = export_jsonld(g)
+prov_ttl = export_prov_o(g)
+dot_str = to_dot(g; relations = [:feeds_on, :inhabits], title = &quot;Coastal Food Web&quot;)
+
+md_table(
+    [&quot;Export format&quot;, &quot;Function&quot;, &quot;Size / preview&quot;],
+    [
+        [&quot;Species table (`Tables.jl`)&quot;, &quot;`export_entity_table`&quot;, &quot;$(length(sp_tbl)) rows&quot;],
+        [&quot;Feeding links table (`Tables.jl`)&quot;, &quot;`export_relation_table`&quot;, &quot;$(length(feed_tbl)) rows&quot;],
+        [&quot;RDF Turtle&quot;, &quot;`export_turtle`&quot;, &quot;$(length(split(ttl, &#39;\n&#39;))) lines&quot;],
+        [&quot;JSON-LD&quot;, &quot;`export_jsonld`&quot;, &quot;$(ncodeunits(jld)) bytes&quot;],
+        [&quot;W3C PROV-O&quot;, &quot;`export_prov_o`&quot;, &quot;$(length(split(prov_ttl, &#39;\n&#39;))) lines&quot;],
+        [&quot;GraphViz DOT&quot;, &quot;`to_dot`&quot;, &quot;$(length(split(dot_str, &#39;\n&#39;))) lines&quot;],
+    ],
+)</code></pre><table><tr><th style="text-align: left">Export format</th><th style="text-align: right">Function</th><th style="text-align: right">Size / preview</th></tr><tr><td style="text-align: left">Species table (<code>Tables.jl</code>)</td><td style="text-align: right"><code>export_entity_table</code></td><td style="text-align: right">6 rows</td></tr><tr><td style="text-align: left">Feeding links table (<code>Tables.jl</code>)</td><td style="text-align: right"><code>export_relation_table</code></td><td style="text-align: right">5 rows</td></tr><tr><td style="text-align: left">RDF Turtle</td><td style="text-align: right"><code>export_turtle</code></td><td style="text-align: right">414 lines</td></tr><tr><td style="text-align: left">JSON-LD</td><td style="text-align: right"><code>export_jsonld</code></td><td style="text-align: right">18469 bytes</td></tr><tr><td style="text-align: left">W3C PROV-O</td><td style="text-align: right"><code>export_prov_o</code></td><td style="text-align: right">603 lines</td></tr><tr><td style="text-align: left">GraphViz DOT</td><td style="text-align: right"><code>to_dot</code></td><td style="text-align: right">28 lines</td></tr></table><h2 id="Next-steps"><a class="docs-heading-anchor" href="#Next-steps">Next steps</a><a id="Next-steps-1"></a><a class="docs-heading-anchor-permalink" href="#Next-steps" title="Permalink"></a></h2><p>With the core build–validate–query–export workflow in hand, explore the ten domain case studies—starting with the <a href="../01_marine_food_web_knowledge_graph/">Northeastern Atlantic Marine Food Web Knowledge Graph</a> or the <a href="../02_uk_ash_dieback_knowledge_graph/">UK Ash Dieback Knowledge Graph</a>.</p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../../guide/">« User Guide</a><a class="docs-footer-nextpage" href="../01_marine_food_web_knowledge_graph/">Northeastern Atlantic Marine Food Web Knowledge Graph »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Monday 14 December 2026 06:37">Monday 14 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
